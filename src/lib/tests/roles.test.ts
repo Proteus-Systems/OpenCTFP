@@ -33,7 +33,7 @@ describe("Test roles helper for required player", () => {
 
 describe("Test roles helper none pass", () => {
   test.each([null, undefined, "", "admin", "Owner"])(
-    "hasRole(%s, required) -> false",
+    "hasRole(%j, any role) is false",
     (input) => {
       for (const role of ROLES) {
         expect(hasRole(input, role)).toBe(false);
