@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import * as Dialog from "@/components/ui/dialog";
 import * as Dropdown from "@/components/ui/dropdown-menu";
 import * as RadioGroup from "@/components/ui/radio-group";
+import { Spinner } from "@/components/ui/spinner";
 import { type Role, ROLES } from "@/lib/roles";
 import { MoreHorizontalIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -22,6 +23,9 @@ export function UserActions({
   banned: boolean | null;
 }) {
   const router = useRouter();
+
+  const [isSaving, setIsSaving] = useState(false);
+
   const [roleDialogOpen, setRoleDialogOpen] = useState(false);
   const [selectedRole, setSelectedRole] = useState<Role>(role);
   return (
@@ -71,13 +75,18 @@ export function UserActions({
         </RadioGroup.RadioGroup>
         <Dialog.DialogFooter>
           <Dialog.DialogClose asChild>
-            <Button variant="outline" className="cursor-pointer">
+            <Button
+              variant="outline"
+              disabled={isSaving}
+              className="cursor-pointer"
+            >
               Cancel
             </Button>
           </Dialog.DialogClose>
           <Button
             type="submit"
             onClick={async () => {
+              setIsSaving(true);
               const { success, message } = await updateRole({
                 targetId: userId,
                 newRole: selectedRole,
@@ -89,10 +98,18 @@ export function UserActions({
               } else {
                 toast.error(message);
               }
+              setIsSaving(false);
             }}
+            disabled={isSaving}
             className="cursor-pointer"
           >
-            Save changes
+            {isSaving ? (
+              <>
+                <Spinner /> <span>Saving...</span>
+              </>
+            ) : (
+              "Save changes"
+            )}
           </Button>
         </Dialog.DialogFooter>
       </Dialog.DialogContent>
