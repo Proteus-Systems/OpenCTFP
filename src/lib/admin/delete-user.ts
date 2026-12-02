@@ -4,9 +4,11 @@ import { requireRole } from "@/lib/authz";
 import { db } from "@/lib/db";
 import { OWNER_PROTECTION_LOCK_ID } from "@/lib/locks";
 
-export async function deleteUser(
-  targetId: string,
-): Promise<{ success: boolean; message: string }> {
+export async function deleteUser({
+  targetId,
+}: {
+  targetId: string;
+}): Promise<{ success: boolean; message: string }> {
   const session = await requireRole("owner");
   const actorId = session.user.id;
 
