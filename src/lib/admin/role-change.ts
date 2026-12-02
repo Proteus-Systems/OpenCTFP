@@ -2,9 +2,8 @@ import "server-only";
 
 import { requireRole } from "@/lib/authz";
 import { db } from "@/lib/db";
+import { OWNER_PROTECTION_LOCK_ID } from "@/lib/locks";
 import { isRole, type Role } from "@/lib/roles";
-
-import { ROLE_CHANGE_LOCK_ID } from "../locks";
 
 export async function changeRole({
   targetId,
@@ -21,7 +20,7 @@ export async function changeRole({
   }
 
   const result = await db.$transaction(async (tx) => {
-    await tx.$executeRaw`SELECT pg_advisory_xact_lock(${ROLE_CHANGE_LOCK_ID}::BIGINT)`;
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(${OWNER_PROTECTION_LOCK_ID}::BIGINT)`;
 
     const targetUser = await tx.user.findUnique({
       where: {
