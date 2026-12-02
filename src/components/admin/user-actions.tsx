@@ -87,18 +87,25 @@ export function UserActions({
             type="submit"
             onClick={async () => {
               setIsSaving(true);
-              const { success, message } = await updateRole({
-                targetId: userId,
-                newRole: selectedRole,
-              });
-              if (success) {
-                toast.success(message);
-                setRoleDialogOpen(false);
-                router.refresh();
-              } else {
-                toast.error(message);
+              try {
+                const { success, message } = await updateRole({
+                  targetId: userId,
+                  newRole: selectedRole,
+                });
+                if (success) {
+                  toast.success(message);
+                  setRoleDialogOpen(false);
+                  router.refresh();
+                } else {
+                  toast.error(message);
+                }
+              } catch {
+                toast.error(
+                  "An unexpected error occurred, please try again later",
+                );
+              } finally {
+                setIsSaving(false);
               }
-              setIsSaving(false);
             }}
             disabled={isSaving}
             className="cursor-pointer"
