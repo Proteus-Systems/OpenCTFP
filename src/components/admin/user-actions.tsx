@@ -1,5 +1,5 @@
 "use client";
-import { updateRole } from "@/app/admin/users/actions";
+import { changeRoleAction } from "@/app/admin/users/actions";
 import { Button } from "@/components/ui/button";
 import * as Dialog from "@/components/ui/dialog";
 import * as Dropdown from "@/components/ui/dropdown-menu";
@@ -88,7 +88,7 @@ export function UserActions({
             onClick={async () => {
               setIsSaving(true);
               try {
-                const { success, message } = await updateRole({
+                const { success, message } = await changeRoleAction({
                   targetId: userId,
                   newRole: selectedRole,
                 });
