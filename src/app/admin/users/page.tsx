@@ -16,7 +16,7 @@ export default function UsersAdminPage({
   return (
     <>
       <div className="mb-10 flex justify-end">
-        <Search placeholder="Search users..." />
+        <Search placeholder="Search users by name..." />
       </div>
       <Suspense fallback={<UsersTableSkeleton />}>
         <UsersTable searchParams={searchParams} />
