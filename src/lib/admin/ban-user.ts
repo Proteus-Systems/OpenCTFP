@@ -44,13 +44,15 @@ export async function banUser({
       }
     }
 
+    const banReason = reason?.trim() || null;
+
     await tx.user.update({
       where: {
         id: targetId,
       },
       data: {
         banned: true,
-        banReason: reason?.trim() || null,
+        banReason,
         banExpires: null,
       },
     });
@@ -67,7 +69,7 @@ export async function banUser({
         targetId,
         actionType: "USER_BANNED",
         action: {
-          reason: reason?.trim() || null,
+          reason: banReason,
         },
       },
     });
