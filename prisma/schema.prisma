@@ -78,3 +78,18 @@ model Verification {
   @@index([identifier], map: "verification_identifier_idx")
   @@map("verification")
 }
+
+model AuditLog {
+  id String @id @default(cuid())
+  actorId String
+  targetId String
+  actionType String
+  action Json
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([actorId])
+  @@index([targetId])
+  @@index([actionType])
+  @@index([createdAt])
+  @@map("audit_log")
+}
