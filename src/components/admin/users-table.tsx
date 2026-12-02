@@ -12,7 +12,7 @@ import {
 } from "@/lib/admin/users-params";
 import { auth } from "@/lib/auth";
 import { isRole } from "@/lib/roles";
-import { UsersRound } from "lucide-react";
+import { Check, UsersRound } from "lucide-react";
 import { headers } from "next/headers";
 
 import { UserActions } from "./user-actions";
@@ -75,6 +75,7 @@ export async function UsersTable({
               <Table.TableHead>Email</Table.TableHead>
               <Table.TableHead>Role</Table.TableHead>
               <Table.TableHead>Account created</Table.TableHead>
+              <Table.TableHead>Banned</Table.TableHead>
               <Table.TableHead>Actions</Table.TableHead>
             </Table.TableRow>
           </Table.TableHeader>
@@ -94,6 +95,7 @@ export async function UsersTable({
                 <Table.TableCell>
                   {new Date(user.createdAt).toLocaleString("en-GB")}
                 </Table.TableCell>
+                <Table.TableCell>{user.banned && <Check />}</Table.TableCell>
                 <Table.TableCell>
                   <UserActions
                     name={user.name}
@@ -172,6 +174,7 @@ export function UsersTableSkeleton() {
           <Table.TableHead>Email</Table.TableHead>
           <Table.TableHead>Role</Table.TableHead>
           <Table.TableHead>Account created</Table.TableHead>
+          <Table.TableHead>Banned</Table.TableHead>
           <Table.TableHead>Actions</Table.TableHead>
         </Table.TableRow>
       </Table.TableHeader>
@@ -190,6 +193,9 @@ export function UsersTableSkeleton() {
             </Table.TableCell>
             <Table.TableCell>
               <Skeleton className="h-4 w-36" />
+            </Table.TableCell>
+            <Table.TableCell>
+              <Skeleton className="h-8 w-8" />
             </Table.TableCell>
             <Table.TableCell>
               <Skeleton className="h-8 w-8" />
