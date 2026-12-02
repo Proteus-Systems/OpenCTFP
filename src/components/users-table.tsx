@@ -52,6 +52,7 @@ export async function UsersTable({
   const users = await auth.api.listUsers({
     headers: await headers(),
     query: {
+      searchField: "name",
       searchValue: q,
       limit: PAGE_SIZE,
       offset: (page - 1) * PAGE_SIZE,
