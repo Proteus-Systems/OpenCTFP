@@ -17,6 +17,7 @@ export async function banUser({
   if (actorId === targetId) {
     return { success: false, message: "You cannot ban yourself" };
   }
+
   const result = await db.$transaction(async (tx) => {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(${OWNER_PROTECTION_LOCK_ID}::BIGINT)`;
 
