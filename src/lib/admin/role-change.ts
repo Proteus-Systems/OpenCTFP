@@ -35,10 +35,11 @@ export async function changeRole({
       return { success: true, message: "Requested user already has this role" };
     }
     // If code gets here and targetUser's role is owner they must be getting demoted as previous check established they were not assigned owner again
-    if (targetUser.role === "owner") {
+    if (targetUser.role === "owner" && !targetUser.banned) {
       const ownerCount = await tx.user.count({
         where: {
           role: "owner",
+          OR: [{ banned: false }, { banned: null }],
         },
       });
       if (ownerCount <= 1) {
