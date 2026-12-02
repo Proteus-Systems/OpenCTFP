@@ -16,7 +16,6 @@ services:
       start_period: 10s
   platform:
     image: ghcr.io/proteus-systems/openctfp:latest
-    build: .
     restart: unless-stopped
     env_file: .env
     environment:
