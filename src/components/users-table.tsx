@@ -14,6 +14,34 @@ import { auth } from "@/lib/auth";
 import { UsersRound } from "lucide-react";
 import { headers } from "next/headers";
 
+function getPaginationPages(currentPage: number, totalPages: number) {
+  if (totalPages <= 5) {
+    return Array.from({ length: totalPages }, (_, i) => i + 1);
+  }
+
+  const pages = [1];
+
+  if (currentPage > 3) {
+    pages.push(-1);
+  }
+
+  for (
+    let i = Math.max(2, currentPage - 1);
+    i <= Math.min(totalPages - 1, currentPage + 1);
+    i++
+  ) {
+    pages.push(i);
+  }
+
+  if (currentPage < totalPages - 2) {
+    pages.push(-1);
+  }
+
+  pages.push(totalPages);
+
+  return pages;
+}
+
 export async function UsersTable({
   searchParams,
 }: {
@@ -29,7 +57,10 @@ export async function UsersTable({
       offset: (page - 1) * PAGE_SIZE,
     },
   });
+
   const totalPages = Math.ceil(users.total / PAGE_SIZE);
+  const paginationPages = getPaginationPages(page, totalPages);
+
   if (users.users.length > 0) {
     return (
       <>
@@ -77,9 +108,11 @@ export async function UsersTable({
               />
             </Pagination.PaginationItem>
 
-            {Array.from({ length: totalPages }, (_, i) => i + 1).map(
-              (pageNumber) => (
-                <Pagination.PaginationItem key={pageNumber}>
+            {paginationPages.map((pageNumber, index) => (
+              <Pagination.PaginationItem key={`${pageNumber}-${index}`}>
+                {pageNumber === -1 ? (
+                  <Pagination.PaginationEllipsis />
+                ) : (
                   <Pagination.PaginationLink
                     href={`?${new URLSearchParams({
                       ...(q && { q }),
@@ -89,9 +122,9 @@ export async function UsersTable({
                   >
                     {pageNumber}
                   </Pagination.PaginationLink>
-                </Pagination.PaginationItem>
-              ),
-            )}
+                )}
+              </Pagination.PaginationItem>
+            ))}
 
             <Pagination.PaginationItem>
               <Pagination.PaginationNext
