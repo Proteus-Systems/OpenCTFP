@@ -3,7 +3,10 @@ export const ROLES = ["owner", "organiser", "player"] as const;
 
 export type Role = (typeof ROLES)[number];
 
-export function isRole(role: string): role is Role {
+export function isRole(role: string | null | undefined): role is Role {
+  if (typeof role !== "string") {
+    return false;
+  }
   return (ROLES as readonly string[]).includes(role);
 }
 
