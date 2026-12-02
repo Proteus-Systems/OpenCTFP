@@ -50,7 +50,7 @@ export async function banUser({
       },
       data: {
         banned: true,
-        banReason: reason ?? null,
+        banReason: reason?.trim() || null,
         banExpires: null,
       },
     });
@@ -67,7 +67,7 @@ export async function banUser({
         targetId,
         actionType: "USER_BANNED",
         action: {
-          reason: reason ?? null,
+          reason: reason?.trim() || null,
         },
       },
     });
