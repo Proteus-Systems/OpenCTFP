@@ -1,5 +1,5 @@
+import { UsersTable, UsersTableSkeleton } from "@/components/admin/users-table";
 import { Search } from "@/components/search";
-import { UsersTable, UsersTableSkeleton } from "@/components/users-table";
 import type { SearchParams } from "@/lib/admin/users-params";
 import type { Metadata } from "next";
 import { Suspense } from "react";
