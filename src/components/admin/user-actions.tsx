@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import * as Dialog from "@/components/ui/dialog";
 import * as Dropdown from "@/components/ui/dropdown-menu";
 import * as RadioGroup from "@/components/ui/radio-group";
-import type { Role } from "@/lib/roles";
+import { type Role, ROLES } from "@/lib/roles";
 import { MoreHorizontalIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -56,30 +56,18 @@ export function UserActions({
           value={selectedRole}
           onValueChange={(value) => setSelectedRole(value as Role)}
         >
-          <div className="flex items-center gap-2">
-            <RadioGroup.RadioGroupItem
-              value="player"
-              id="player"
-              className="cursor-pointer"
-            />
-            <label htmlFor="player">Player</label>
-          </div>
-          <div className="flex items-center gap-2">
-            <RadioGroup.RadioGroupItem
-              value="organiser"
-              id="organiser"
-              className="cursor-pointer"
-            />
-            <label htmlFor="organiser">Organiser</label>
-          </div>
-          <div className="flex items-center gap-2">
-            <RadioGroup.RadioGroupItem
-              value="owner"
-              id="owner"
-              className="cursor-pointer"
-            />
-            <label htmlFor="owner">Owner</label>
-          </div>
+          {ROLES.map((role) => (
+            <div className="flex items-center gap-2" key={role}>
+              <RadioGroup.RadioGroupItem
+                value={role}
+                id={role}
+                className="cursor-pointer"
+              />
+              <label htmlFor={role} className="cursor-pointer capitalize">
+                {role}
+              </label>
+            </div>
+          ))}
         </RadioGroup.RadioGroup>
         <Dialog.DialogFooter>
           <Dialog.DialogClose asChild>
