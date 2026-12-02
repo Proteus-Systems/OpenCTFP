@@ -28,7 +28,7 @@ export function UserActions({
     <Dialog.Dialog open={roleDialogOpen} onOpenChange={setRoleDialogOpen}>
       <Dropdown.DropdownMenu>
         <Dropdown.DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="icon" className="size-8">
+          <Button variant="ghost" size="icon" className="size-8 cursor-pointer">
             <MoreHorizontalIcon />
             <span className="sr-only">Open menu</span>
           </Button>
@@ -39,6 +39,7 @@ export function UserActions({
               setSelectedRole(role);
               setRoleDialogOpen(true);
             }}
+            className="cursor-pointer"
           >
             Change Role
           </Dropdown.DropdownMenuItem>
@@ -56,21 +57,35 @@ export function UserActions({
           onValueChange={(value) => setSelectedRole(value as Role)}
         >
           <div className="flex items-center gap-2">
-            <RadioGroup.RadioGroupItem value="player" id="player" />
+            <RadioGroup.RadioGroupItem
+              value="player"
+              id="player"
+              className="cursor-pointer"
+            />
             <label htmlFor="player">Player</label>
           </div>
           <div className="flex items-center gap-2">
-            <RadioGroup.RadioGroupItem value="organiser" id="organiser" />
+            <RadioGroup.RadioGroupItem
+              value="organiser"
+              id="organiser"
+              className="cursor-pointer"
+            />
             <label htmlFor="organiser">Organiser</label>
           </div>
           <div className="flex items-center gap-2">
-            <RadioGroup.RadioGroupItem value="owner" id="owner" />
+            <RadioGroup.RadioGroupItem
+              value="owner"
+              id="owner"
+              className="cursor-pointer"
+            />
             <label htmlFor="owner">Owner</label>
           </div>
         </RadioGroup.RadioGroup>
         <Dialog.DialogFooter>
           <Dialog.DialogClose asChild>
-            <Button variant="outline">Cancel</Button>
+            <Button variant="outline" className="cursor-pointer">
+              Cancel
+            </Button>
           </Dialog.DialogClose>
           <Button
             type="submit"
@@ -87,6 +102,7 @@ export function UserActions({
                 toast.error(message);
               }
             }}
+            className="cursor-pointer"
           >
             Save changes
           </Button>
