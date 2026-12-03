@@ -2,6 +2,7 @@
 import {
   banUserAction,
   changeRoleAction,
+  deleteUserAction,
   unbanUserAction,
 } from "@/app/admin/users/actions";
 import { Button } from "@/components/ui/button";
@@ -37,6 +38,8 @@ export function UserActions({
 
   const [banDialogOpen, setBanDialogOpen] = useState(false);
   const [banReason, setBanReason] = useState("");
+
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   return (
     <>
       <Dropdown.DropdownMenu>
@@ -64,6 +67,16 @@ export function UserActions({
             className="cursor-pointer text-destructive"
           >
             {banned ? "Unban" : "Ban"}
+          </Dropdown.DropdownMenuItem>
+          <Dropdown.DropdownMenuSeparator />
+          <Dropdown.DropdownMenuItem
+            variant="destructive"
+            onSelect={() => {
+              setDeleteDialogOpen(true);
+            }}
+            className="cursor-pointer"
+          >
+            Delete
           </Dropdown.DropdownMenuItem>
         </Dropdown.DropdownMenuContent>
       </Dropdown.DropdownMenu>
@@ -212,6 +225,61 @@ export function UserActions({
                 "Unban"
               ) : (
                 "Ban"
+              )}
+            </Button>
+          </Dialog.DialogFooter>
+        </Dialog.DialogContent>
+      </Dialog.Dialog>
+      <Dialog.Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+        <Dialog.DialogContent>
+          <Dialog.DialogHeader>
+            <Dialog.DialogTitle>Delete {name}</Dialog.DialogTitle>
+          </Dialog.DialogHeader>
+          <Dialog.DialogDescription>
+            Are you sure you want to delete {name}? This cannot be undone.
+          </Dialog.DialogDescription>
+          <Dialog.DialogFooter>
+            <Dialog.DialogClose asChild>
+              <Button
+                variant="outline"
+                disabled={isSaving}
+                className="cursor-pointer"
+              >
+                Cancel
+              </Button>
+            </Dialog.DialogClose>
+            <Button
+              type="submit"
+              onClick={async () => {
+                setIsSaving(true);
+                try {
+                  const { success, message } = await deleteUserAction({
+                    targetId: userId,
+                  });
+                  if (success) {
+                    toast.success(message);
+                    setDeleteDialogOpen(false);
+                    router.refresh();
+                  } else {
+                    toast.error(message);
+                  }
+                } catch {
+                  toast.error(
+                    "An unexpected error occurred, please try again later",
+                  );
+                } finally {
+                  setIsSaving(false);
+                }
+              }}
+              disabled={isSaving}
+              className="cursor-pointer"
+            >
+              {isSaving ? (
+                <>
+                  <Spinner /> <span>Deleting...</span>
+                </>
+              ) : (
+                "Delete"
               )}
             </Button>
           </Dialog.DialogFooter>
