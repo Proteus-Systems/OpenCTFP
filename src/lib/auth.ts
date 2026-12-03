@@ -26,6 +26,9 @@ export const auth = betterAuth({
       roles: { owner, organiser, player },
       defaultRole: "player",
       adminRoles: ["owner"],
+      bannedUserMessage: (user) => {
+        return `You have been banned. ${user.banReason && `Reason: ${user.banReason}`} Please contact an owner.`;
+      },
     }),
     nextCookies(),
   ],
