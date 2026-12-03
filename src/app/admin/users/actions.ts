@@ -4,26 +4,75 @@ import { banUser } from "@/lib/admin/ban-user";
 import { changeRole } from "@/lib/admin/change-role";
 import { deleteUser } from "@/lib/admin/delete-user";
 import { unbanUser } from "@/lib/admin/unban-user";
-import type { Role } from "@/lib/roles";
+import { ROLES } from "@/lib/roles";
+import z from "zod";
 
-export async function changeRoleAction(params: {
-  targetId: string;
-  newRole: Role;
-}) {
-  return changeRole(params);
+const changeRoleSchema = z.object({
+  targetId: z.string("must be a valid ID").trim().min(1, "must be a valid ID"),
+  newRole: z.enum(ROLES, "must be a valid role"),
+});
+
+const banUserSchema = z.object({
+  targetId: z.string("must be a valid ID").trim().min(1, "must be a valid ID"),
+  reason: z
+    .string("must be a valid string")
+    .trim()
+    .max(500, "too long")
+    .optional(),
+});
+
+const unbanUserSchema = z.object({
+  targetId: z.string("must be a valid ID").trim().min(1, "must be a valid ID"),
+});
+
+const deleteUserSchema = z.object({
+  targetId: z.string("must be a valid ID").trim().min(1, "must be a valid ID"),
+});
+
+export async function changeRoleAction(
+  params: z.infer<typeof changeRoleSchema>,
+) {
+  const checkResult = changeRoleSchema.safeParse(params);
+  if (!checkResult.success) {
+    return {
+      success: false,
+      message: checkResult.error.issues[0]?.message ?? "Invalid input",
+    };
+  }
+  return changeRole(checkResult.data);
 }
 
-export async function banUserAction(params: {
-  targetId: string;
-  reason?: string;
-}) {
-  return banUser(params);
+export async function banUserAction(params: z.infer<typeof banUserSchema>) {
+  const checkResult = banUserSchema.safeParse(params);
+  if (!checkResult.success) {
+    return {
+      success: false,
+      message: checkResult.error.issues[0]?.message ?? "Invalid input",
+    };
+  }
+  return banUser(checkResult.data);
 }
 
-export async function unbanUserAction(params: { targetId: string }) {
-  return unbanUser(params);
+export async function unbanUserAction(params: z.infer<typeof unbanUserSchema>) {
+  const checkResult = unbanUserSchema.safeParse(params);
+  if (!checkResult.success) {
+    return {
+      success: false,
+      message: checkResult.error.issues[0]?.message ?? "Invalid input",
+    };
+  }
+  return unbanUser(checkResult.data);
 }
 
-export async function deleteUserAction(params: { targetId: string }) {
-  return deleteUser(params);
+export async function deleteUserAction(
+  params: z.infer<typeof deleteUserSchema>,
+) {
+  const checkResult = deleteUserSchema.safeParse(params);
+  if (!checkResult.success) {
+    return {
+      success: false,
+      message: checkResult.error.issues[0]?.message ?? "Invalid input",
+    };
+  }
+  return deleteUser(checkResult.data);
 }
