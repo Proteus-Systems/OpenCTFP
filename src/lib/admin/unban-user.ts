@@ -2,6 +2,7 @@ import "server-only";
 
 import { requireRole } from "@/lib/authz";
 import { db } from "@/lib/db";
+import { OWNER_PROTECTION_LOCK_ID } from "@/lib/locks";
 
 export async function unbanUser({
   targetId,
@@ -12,6 +13,8 @@ export async function unbanUser({
   const actorId = session.user.id;
 
   const result = await db.$transaction(async (tx) => {
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(${OWNER_PROTECTION_LOCK_ID}::BIGINT)`;
+
     const actor = await tx.user.findUnique({
       where: { id: actorId },
       select: { role: true, banned: true },
