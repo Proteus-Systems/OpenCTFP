@@ -5,6 +5,8 @@ import { Input } from "@/components/ui/input";
 import { cn } from "cn";
 import { SearchIcon, X } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useState } from "react";
+import { useDebouncedCallback } from "use-debounce";
 
 export function Search({
   className,
@@ -13,6 +15,8 @@ export function Search({
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+
+  const [value, setValue] = useState(searchParams.get("q") ?? "");
 
   function updateParams(value: string) {
     const params = new URLSearchParams(searchParams);
@@ -24,16 +28,22 @@ export function Search({
     }
     params.delete("page");
 
-    router.push(`${pathname}?${params.toString()}`);
+    router.replace(`${pathname}?${params.toString()}`);
   }
 
+  const debouncedUpdate = useDebouncedCallback((value: string) => {
+    updateParams(value);
+  }, 500);
+
   function clearParams() {
+    setValue("");
+    debouncedUpdate.cancel();
     const params = new URLSearchParams(searchParams);
 
     params.delete("q");
     params.delete("page");
 
-    router.push(`${pathname}?${params.toString()}`);
+    router.replace(`${pathname}?${params.toString()}`);
   }
 
   return (
@@ -41,8 +51,10 @@ export function Search({
       <Input
         type="text"
         {...props}
+        value={value}
         onChange={(e) => {
-          updateParams(e.target.value);
+          setValue(e.target.value);
+          debouncedUpdate(e.target.value);
         }}
         className={cn("pl-10", className)}
       />

@@ -2,11 +2,10 @@
 
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
+import { SETUP_LOCK_ID } from "@/lib/locks";
 import { markSetupDone } from "@/lib/setup";
 import { headers } from "next/headers";
 import z from "zod";
-
-const SETUP_LOCK_ID = 10;
 
 const ownerSchema = z.object({
   name: z.string("Invalid name").trim().min(1, "Invalid name"),

@@ -11,8 +11,12 @@ import {
   type SearchParams,
 } from "@/lib/admin/users-params";
 import { auth } from "@/lib/auth";
-import { UsersRound } from "lucide-react";
+import { isRole } from "@/lib/roles";
+import { Check, UsersRound } from "lucide-react";
 import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+
+import { UserActions } from "./user-actions";
 
 function getPaginationPages(currentPage: number, totalPages: number) {
   if (totalPages <= 5) {
@@ -62,6 +66,15 @@ export async function UsersTable({
   const totalPages = Math.ceil(users.total / PAGE_SIZE);
   const paginationPages = getPaginationPages(page, totalPages);
 
+  if (page > totalPages && page > 1) {
+    const params = new URLSearchParams();
+    if (q) {
+      params.set("q", q);
+    }
+    params.set("page", (totalPages >= 1 ? totalPages : 1).toString());
+    redirect(`/admin/users?${params}`);
+  }
+
   if (users.users.length > 0) {
     return (
       <>
@@ -72,6 +85,7 @@ export async function UsersTable({
               <Table.TableHead>Email</Table.TableHead>
               <Table.TableHead>Role</Table.TableHead>
               <Table.TableHead>Account created</Table.TableHead>
+              <Table.TableHead>Banned</Table.TableHead>
               <Table.TableHead>Actions</Table.TableHead>
             </Table.TableRow>
           </Table.TableHeader>
@@ -91,7 +105,15 @@ export async function UsersTable({
                 <Table.TableCell>
                   {new Date(user.createdAt).toLocaleString("en-GB")}
                 </Table.TableCell>
-                <Table.TableCell></Table.TableCell>
+                <Table.TableCell>{user.banned && <Check />}</Table.TableCell>
+                <Table.TableCell>
+                  <UserActions
+                    name={user.name}
+                    userId={user.id}
+                    role={isRole(user.role) ? user.role : "player"}
+                    banned={user.banned}
+                  />
+                </Table.TableCell>
               </Table.TableRow>
             ))}
           </Table.TableBody>
@@ -162,6 +184,7 @@ export function UsersTableSkeleton() {
           <Table.TableHead>Email</Table.TableHead>
           <Table.TableHead>Role</Table.TableHead>
           <Table.TableHead>Account created</Table.TableHead>
+          <Table.TableHead>Banned</Table.TableHead>
           <Table.TableHead>Actions</Table.TableHead>
         </Table.TableRow>
       </Table.TableHeader>
@@ -180,6 +203,9 @@ export function UsersTableSkeleton() {
             </Table.TableCell>
             <Table.TableCell>
               <Skeleton className="h-4 w-36" />
+            </Table.TableCell>
+            <Table.TableCell>
+              <Skeleton className="h-8 w-8" />
             </Table.TableCell>
             <Table.TableCell>
               <Skeleton className="h-8 w-8" />

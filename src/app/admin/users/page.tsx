@@ -1,5 +1,6 @@
+import { UsersTable, UsersTableSkeleton } from "@/components/admin/users-table";
+import { PageHeader } from "@/components/page-header";
 import { Search } from "@/components/search";
-import { UsersTable, UsersTableSkeleton } from "@/components/users-table";
 import type { SearchParams } from "@/lib/admin/users-params";
 import type { Metadata } from "next";
 import { Suspense } from "react";
@@ -15,6 +16,7 @@ export default function UsersAdminPage({
 }) {
   return (
     <>
+      <PageHeader title="Users" description="View and manage users here" />
       <div className="mb-10 flex justify-end">
         <Search placeholder="Search users by name..." />
       </div>
