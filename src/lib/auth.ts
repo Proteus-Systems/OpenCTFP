@@ -22,6 +22,11 @@ export const auth = betterAuth({
     "/admin/ban-user",
     "/admin/unban-user",
     "/admin/remove-user",
+    "/admin/create-user",
+    "/admin/update-user",
+    "/admin/set-user-password",
+    "/admin/impersonate-user",
+    "/admin/stop-impersonating",
   ],
   advanced: {
     cookiePrefix: "openctfp",
@@ -33,7 +38,7 @@ export const auth = betterAuth({
       defaultRole: "player",
       adminRoles: ["owner"],
       bannedUserMessage: (user) => {
-        return `You have been banned. ${user.banReason && `Reason: ${user.banReason}`} Please contact an owner.`;
+        return `You have been banned. ${user.banReason?.trim() ? `Reason: ${user.banReason.trim()}. ` : ""}Please contact an owner.`;
       },
     }),
     nextCookies(),
