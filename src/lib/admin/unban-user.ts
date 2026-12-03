@@ -12,6 +12,18 @@ export async function unbanUser({
   const actorId = session.user.id;
 
   const result = await db.$transaction(async (tx) => {
+    const actor = await tx.user.findUnique({
+      where: { id: actorId },
+      select: { role: true, banned: true },
+    });
+
+    if (!actor || actor.role !== "owner" || actor.banned) {
+      return {
+        success: false,
+        message: "You are no longer authorised to perform this action",
+      };
+    }
+
     const targetUser = await tx.user.findUnique({
       where: {
         id: targetId,

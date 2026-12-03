@@ -21,6 +21,18 @@ export async function banUser({
   const result = await db.$transaction(async (tx) => {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(${OWNER_PROTECTION_LOCK_ID}::BIGINT)`;
 
+    const actor = await tx.user.findUnique({
+      where: { id: actorId },
+      select: { role: true, banned: true },
+    });
+
+    if (!actor || actor.role !== "owner" || actor.banned) {
+      return {
+        success: false,
+        message: "You are no longer authorised to perform this action",
+      };
+    }
+
     const targetUser = await tx.user.findUnique({
       where: {
         id: targetId,
