@@ -14,6 +14,7 @@ import { auth } from "@/lib/auth";
 import { isRole } from "@/lib/roles";
 import { Check, UsersRound } from "lucide-react";
 import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 
 import { UserActions } from "./user-actions";
 
@@ -64,6 +65,15 @@ export async function UsersTable({
 
   const totalPages = Math.ceil(users.total / PAGE_SIZE);
   const paginationPages = getPaginationPages(page, totalPages);
+
+  if (page > totalPages && page > 1) {
+    const params = new URLSearchParams();
+    if (q) {
+      params.set("q", q);
+    }
+    params.set("page", (totalPages >= 1 ? totalPages : 1).toString());
+    redirect(`/admin/users?${params}`);
+  }
 
   if (users.users.length > 0) {
     return (
