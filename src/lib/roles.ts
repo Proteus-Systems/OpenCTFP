@@ -14,6 +14,6 @@ export function hasRole(
   role: string | null | undefined,
   required: Role,
 ): boolean {
-  if (!role || !isRole(role)) return false;
+  if (!isRole(role)) return false;
   return ROLES.indexOf(role) <= ROLES.indexOf(required);
 }
