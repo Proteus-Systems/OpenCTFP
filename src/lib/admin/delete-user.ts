@@ -69,7 +69,6 @@ export async function deleteUser({
         action: {
           id: targetId,
           name: targetUser.name,
-          email: targetUser.email,
           role: targetUser.role,
         },
       },
