@@ -52,7 +52,10 @@ export async function banUser({
         },
       });
       if (ownerCount <= 1) {
-        return { success: false, message: "This person is the last owner" };
+        return {
+          success: false,
+          message: "This person is the last active owner",
+        };
       }
     }
 
