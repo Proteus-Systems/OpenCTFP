@@ -80,12 +80,12 @@ model Verification {
 }
 
 model AuditLog {
-  id String @id @default(cuid())
-  actorId String
-  targetId String
+  id         String   @id @default(cuid())
+  actorId    String
+  targetId   String
   actionType String
-  action Json
-  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  action     Json
+  createdAt  DateTime @default(now()) @db.Timestamptz(3)
 
   @@index([actorId])
   @@index([targetId])
