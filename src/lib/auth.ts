@@ -17,6 +17,12 @@ export const auth = betterAuth({
     enabled: true,
     requireEmailVerification: false,
   },
+  disabledPaths: [
+    "/admin/set-role",
+    "/admin/ban-user",
+    "/admin/unban-user",
+    "/admin/remove-user",
+  ],
   advanced: {
     cookiePrefix: "openctfp",
   },
