@@ -28,6 +28,20 @@ export const auth = betterAuth({
     "/admin/impersonate-user",
     "/admin/stop-impersonating",
   ],
+  user: {
+    additionalFields: {
+      mustChangePassword: {
+        type: "boolean",
+        input: false,
+        defaultValue: false,
+      },
+      changePasswordExpiry: {
+        type: "date",
+        input: false,
+        required: false,
+      },
+    },
+  },
   advanced: {
     cookiePrefix: "openctfp",
   },
