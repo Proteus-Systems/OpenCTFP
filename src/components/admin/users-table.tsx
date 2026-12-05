@@ -11,6 +11,7 @@ import {
   type SearchParams,
 } from "@/lib/admin/users-params";
 import { auth } from "@/lib/auth";
+import { db } from "@/lib/db";
 import { isRole } from "@/lib/roles";
 import { Check, UsersRound } from "lucide-react";
 import { headers } from "next/headers";
@@ -63,6 +64,26 @@ export async function UsersTable({
     },
   });
 
+  const userIds = users.users.map((user) => {
+    return user.id;
+  });
+
+  const accounts = await db.account.findMany({
+    select: {
+      userId: true,
+    },
+    where: {
+      userId: { in: userIds },
+      providerId: "credential",
+    },
+  });
+
+  const accountUserIds = new Set(
+    accounts.map((account) => {
+      return account.userId;
+    }),
+  );
+
   const totalPages = Math.ceil(users.total / PAGE_SIZE);
   const paginationPages = getPaginationPages(page, totalPages);
 
@@ -112,6 +133,11 @@ export async function UsersTable({
                     userId={user.id}
                     role={isRole(user.role) ? user.role : "player"}
                     banned={user.banned}
+                    canResetPassword={
+                      user.role !== "owner" &&
+                      !user.banned &&
+                      accountUserIds.has(user.id)
+                    }
                   />
                 </Table.TableCell>
               </Table.TableRow>
