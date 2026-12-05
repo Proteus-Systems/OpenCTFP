@@ -66,7 +66,7 @@ export async function changeRole({
       where: {
         id: targetId,
       },
-      data: { role: newRole, updatedAt: new Date(Date.now()) },
+      data: { role: newRole, updatedAt: new Date() },
     });
 
     await tx.auditLog.create({

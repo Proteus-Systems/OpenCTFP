@@ -47,7 +47,7 @@ export async function unbanUser({
         banned: false,
         banReason: null,
         banExpires: null,
-        updatedAt: new Date(Date.now()),
+        updatedAt: new Date(),
       },
     });
 
