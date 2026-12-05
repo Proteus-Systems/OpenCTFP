@@ -69,6 +69,7 @@ export async function banUser({
         banned: true,
         banReason,
         banExpires: null,
+        updatedAt: new Date(Date.now()),
       },
     });
 
