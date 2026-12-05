@@ -1,99 +1,108 @@
 "use server";
 
-import { banUser } from "@/lib/admin/ban-user";
-import { changeRole } from "@/lib/admin/change-role";
-import { deleteUser } from "@/lib/admin/delete-user";
-import {
-  resetPassword,
-  type ResetPasswordResult,
-} from "@/lib/admin/reset-password";
-import { unbanUser } from "@/lib/admin/unban-user";
-import { ROLES } from "@/lib/roles";
+import { auth } from "@/lib/auth";
+import { db } from "@/lib/db";
+import { SETUP_LOCK_ID } from "@/lib/locks";
+import { markSetupDone } from "@/lib/setup";
+import { headers } from "next/headers";
 import z from "zod";
 
-const changeRoleSchema = z.object({
-  targetId: z.string("must be a valid ID").trim().min(1, "must be a valid ID"),
-  newRole: z.enum(ROLES, "must be a valid role"),
-});
-
-const resetPasswordSchema = z.object({
-  targetId: z.string("must be a valid ID").trim().min(1, "must be a valid ID"),
-});
-
-const banUserSchema = z.object({
-  targetId: z.string("must be a valid ID").trim().min(1, "must be a valid ID"),
-  reason: z
-    .string("must be a valid string")
+const ownerSchema = z.object({
+  name: z.string("Invalid name").trim().min(1, "Invalid name"),
+  email: z
+    .string("Invalid email")
     .trim()
-    .max(500, "too long")
-    .optional(),
+    .toLowerCase()
+    .pipe(z.email("Invalid email")),
+  password: z
+    .string("Invalid password")
+    .min(8, "Password too short")
+    .max(128, "Password too long"),
 });
 
-const unbanUserSchema = z.object({
-  targetId: z.string("must be a valid ID").trim().min(1, "must be a valid ID"),
-});
+export async function createOwner(input: {
+  name: string;
+  email: string;
+  password: string;
+}): Promise<{ success: boolean; message: string; loggedIn: boolean }> {
+  const checkResult = ownerSchema.safeParse(input);
 
-const deleteUserSchema = z.object({
-  targetId: z.string("must be a valid ID").trim().min(1, "must be a valid ID"),
-});
-
-export async function changeRoleAction(
-  params: z.infer<typeof changeRoleSchema>,
-) {
-  const checkResult = changeRoleSchema.safeParse(params);
   if (!checkResult.success) {
     return {
       success: false,
-      message: checkResult.error.issues[0]?.message ?? "Invalid input",
+      message: checkResult.error.issues[0]?.message ?? "Invalid input.",
+      loggedIn: false,
     };
   }
-  return changeRole(checkResult.data);
-}
 
-export async function resetPasswordAction(
-  params: z.infer<typeof resetPasswordSchema>,
-): Promise<ResetPasswordResult> {
-  const checkResult = resetPasswordSchema.safeParse(params);
-  if (!checkResult.success) {
+  const { name, email, password } = checkResult.data;
+
+  const ctx = await auth.$context;
+  const passwordHash = await ctx.password.hash(password);
+
+  const success = await db.$transaction(async (tx) => {
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(${SETUP_LOCK_ID}::BIGINT)`;
+
+    const user = await tx.user.findFirst({ select: { id: true } });
+    if (user) {
+      return false;
+    }
+    const userId = crypto.randomUUID();
+    const now = new Date();
+    await tx.user.create({
+      data: {
+        id: userId,
+        name,
+        email,
+        emailVerified: false,
+        role: "owner",
+        banned: false,
+        createdAt: now,
+        updatedAt: now,
+        accounts: {
+          create: {
+            id: crypto.randomUUID(),
+            providerId: "credential",
+            accountId: userId,
+            password: passwordHash,
+            createdAt: now,
+            updatedAt: now,
+          },
+        },
+      },
+    });
+
+    return true;
+  });
+
+  if (!success) {
     return {
       success: false,
-      message: checkResult.error.issues[0]?.message ?? "Invalid input",
+      message: "Setup has already been completed.",
+      loggedIn: false,
     };
   }
-  return resetPassword(checkResult.data);
-}
 
-export async function banUserAction(params: z.infer<typeof banUserSchema>) {
-  const checkResult = banUserSchema.safeParse(params);
-  if (!checkResult.success) {
+  markSetupDone();
+  try {
+    await auth.api.signInEmail({
+      body: {
+        email,
+        password,
+      },
+      headers: await headers(),
+    });
+  } catch {
     return {
-      success: false,
-      message: checkResult.error.issues[0]?.message ?? "Invalid input",
+      success: true,
+      message: "Owner created. Please log in.",
+      loggedIn: false,
     };
   }
-  return banUser(checkResult.data);
-}
 
-export async function unbanUserAction(params: z.infer<typeof unbanUserSchema>) {
-  const checkResult = unbanUserSchema.safeParse(params);
-  if (!checkResult.success) {
-    return {
-      success: false,
-      message: checkResult.error.issues[0]?.message ?? "Invalid input",
-    };
-  }
-  return unbanUser(checkResult.data);
-}
-
-export async function deleteUserAction(
-  params: z.infer<typeof deleteUserSchema>,
-) {
-  const checkResult = deleteUserSchema.safeParse(params);
-  if (!checkResult.success) {
-    return {
-      success: false,
-      message: checkResult.error.issues[0]?.message ?? "Invalid input",
-    };
-  }
-  return deleteUser(checkResult.data);
+  return {
+    success: true,
+    message: "Account created successfully.",
+    loggedIn: true,
+  };
 }
