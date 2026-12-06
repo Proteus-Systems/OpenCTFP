@@ -45,7 +45,7 @@ export function LogOutButton({
     <Button
       variant="destructive"
       disabled={pending}
-      onSelect={logOut}
+      onClick={logOut}
       className={cn("cursor-pointer", className)}
     >
       <LogOut />
