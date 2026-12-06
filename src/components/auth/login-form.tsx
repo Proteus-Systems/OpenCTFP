@@ -40,7 +40,11 @@ export function LoginForm() {
         },
         onSuccess: (ctx) => {
           toast.success(`Welcome back, ${ctx.data.user.name}`);
-          router.push("/");
+          if (ctx.data.user.mustChangePassword) {
+            router.push("/change-password");
+          } else {
+            router.push("/");
+          }
           router.refresh();
         },
       },
