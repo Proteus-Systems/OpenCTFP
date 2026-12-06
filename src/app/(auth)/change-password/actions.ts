@@ -1,9 +1,12 @@
 "use server";
 
-import { changePassword } from "@/lib/auth/change-temp-password";
+import {
+  changeTempPassword,
+  type ChangeTempPasswordResult,
+} from "@/lib/auth/change-temp-password";
 import z from "zod";
 
-const changePasswordSchema = z
+const changeTempPasswordSchema = z
   .object({
     currentPassword: z
       .string("Invalid password")
@@ -18,17 +21,18 @@ const changePasswordSchema = z
     path: ["newPassword"],
   });
 
-export async function changePasswordAction(
-  params: z.infer<typeof changePasswordSchema>,
-) {
-  const checkResult = changePasswordSchema.safeParse(params);
+export async function changeTempPasswordAction(
+  params: z.infer<typeof changeTempPasswordSchema>,
+): Promise<ChangeTempPasswordResult> {
+  const checkResult = changeTempPasswordSchema.safeParse(params);
 
   if (!checkResult.success) {
     return {
       success: false,
       message: checkResult.error.issues[0]?.message ?? "Invalid input",
+      reason: "error",
     };
   }
 
-  return changePassword(checkResult.data);
+  return changeTempPassword(checkResult.data);
 }
