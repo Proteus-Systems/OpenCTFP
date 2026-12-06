@@ -216,9 +216,11 @@ export function UserActions({
               : `${name}'s new password is shown below, provide it to them. This password will expire in 1 hour.`}
           </Dialog.DialogDescription>
           {passwordDialogState === "password" && tempPassword && (
-            <span className="font-mono break-all select-all">
-              {tempPassword}
-            </span>
+            <div className="flex justify-center">
+              <code className="w-fit rounded-md bg-muted px-1.5 py-0.5 text-center font-mono text-sm break-all select-all">
+                {tempPassword}
+              </code>
+            </div>
           )}
           <Dialog.DialogFooter>
             {passwordDialogState === "confirm" && (
