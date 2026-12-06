@@ -10,9 +10,11 @@ import { toast } from "sonner";
 
 export function LogOutButton({
   displayName,
+  signOutMessage,
   className,
 }: {
   displayName: string;
+  signOutMessage?: string;
   className?: string;
 }) {
   const router = useRouter();
@@ -31,9 +33,12 @@ export function LogOutButton({
         onSuccess: () => {
           if (displayName) {
             toast(`Sad to see you go, ${displayName}`);
+          } else if (signOutMessage) {
+            toast(signOutMessage);
           } else {
             toast(`Goodbye.`);
           }
+
           router.push("/");
           router.refresh();
         },
