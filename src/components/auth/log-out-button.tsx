@@ -2,12 +2,19 @@
 
 import { Button } from "@/components/ui/button";
 import { signOut } from "@/lib/auth-client";
+import { cn } from "cn";
 import { LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 
-export function LogOutButton({ displayName }: { displayName?: string }) {
+export function LogOutButton({
+  displayName,
+  className,
+}: {
+  displayName: string;
+  className?: string;
+}) {
   const router = useRouter();
 
   const [pending, setPending] = useState(false);
@@ -39,7 +46,7 @@ export function LogOutButton({ displayName }: { displayName?: string }) {
       variant="destructive"
       disabled={pending}
       onSelect={logOut}
-      className="cursor-pointer"
+      className={cn("cursor-pointer", className)}
     >
       <LogOut />
       {pending ? "Logging out..." : "Log out"}
