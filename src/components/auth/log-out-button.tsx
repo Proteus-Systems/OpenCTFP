@@ -31,10 +31,10 @@ export function LogOutButton({
           toast.error("Log out failed, please try again later.");
         },
         onSuccess: () => {
-          if (displayName) {
-            toast(`Sad to see you go, ${displayName}`);
-          } else if (signOutMessage) {
+          if (signOutMessage) {
             toast(signOutMessage);
+          } else if (displayName) {
+            toast(`Sad to see you go, ${displayName}`);
           } else {
             toast(`Goodbye.`);
           }
