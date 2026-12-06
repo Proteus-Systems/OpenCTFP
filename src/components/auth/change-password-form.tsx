@@ -33,22 +33,31 @@ export function ChangePasswordForm() {
 
     setPending(true);
 
-    const result = await changeTempPasswordAction({
-      currentPassword,
-      newPassword: password,
-    });
+    try {
+      const result = await changeTempPasswordAction({
+        currentPassword,
+        newPassword: password,
+      });
 
-    if (result.success) {
-      toast.success(result.message);
-      router.push("/");
-    } else {
-      if (result.reason === "expired") {
+      if (result.success) {
+        toast.success(result.message);
+        router.push("/");
         router.refresh();
       } else {
-        setError(result.message);
+        if (result.reason === "expired") {
+          router.refresh();
+        } else {
+          if (result.reason === "wrong password") {
+            setCurrentPassword("");
+          }
+          setError(result.message);
+        }
+        setPending(false);
       }
+    } catch {
+      toast.error("An unexpected error occurred, please try again later");
+      setPending(false);
     }
-    setPending(false);
   }
 
   return (
@@ -72,7 +81,6 @@ export function ChangePasswordForm() {
               placeholder="********"
               autoComplete="current-password"
               onChange={(e) => setCurrentPassword(e.target.value)}
-              minLength={8}
               required
             />
           </div>
@@ -86,6 +94,7 @@ export function ChangePasswordForm() {
               autoComplete="new-password"
               onChange={(e) => setPassword(e.target.value)}
               minLength={8}
+              maxLength={128}
               required
             />
           </div>
