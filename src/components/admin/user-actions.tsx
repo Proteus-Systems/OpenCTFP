@@ -3,6 +3,7 @@ import {
   banUserAction,
   changeRoleAction,
   deleteUserAction,
+  resetPasswordAction,
   unbanUserAction,
 } from "@/app/admin/users/actions";
 import { Button } from "@/components/ui/button";
@@ -15,7 +16,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { type Role, ROLES } from "@/lib/roles";
 import { MoreHorizontalIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 export function UserActions({
@@ -23,11 +24,13 @@ export function UserActions({
   userId,
   role,
   banned,
+  canResetPassword,
 }: {
   name: string;
   userId: string;
   role: Role;
   banned: boolean | null;
+  canResetPassword: boolean;
 }) {
   const router = useRouter();
 
@@ -36,10 +39,32 @@ export function UserActions({
   const [roleDialogOpen, setRoleDialogOpen] = useState(false);
   const [selectedRole, setSelectedRole] = useState<Role>(role);
 
+  const [passwordDialogState, setPasswordDialogState] = useState<
+    "confirm" | "password"
+  >("confirm");
+  const [passwordDialogOpen, setPasswordDialogOpen] = useState(false);
+  const [tempPassword, setTempPassword] = useState("");
+  const [passwordTimeout, setPasswordTimeout] = useState(0);
+
   const [banDialogOpen, setBanDialogOpen] = useState(false);
   const [banReason, setBanReason] = useState("");
 
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+
+  useEffect(() => {
+    if (passwordTimeout <= 0) {
+      return;
+    }
+
+    const timerInterval = setInterval(() => {
+      setPasswordTimeout((prev) => prev - 1);
+    }, 1000);
+
+    return () => {
+      clearInterval(timerInterval);
+    };
+  }, [passwordTimeout]);
+
   return (
     <>
       <Dropdown.DropdownMenu>
@@ -59,6 +84,19 @@ export function UserActions({
           >
             Change Role
           </Dropdown.DropdownMenuItem>
+          {canResetPassword && (
+            <Dropdown.DropdownMenuItem
+              onSelect={() => {
+                setPasswordDialogState("confirm");
+                setTempPassword("");
+                setPasswordTimeout(0);
+                setPasswordDialogOpen(true);
+              }}
+              className="cursor-pointer"
+            >
+              Reset password
+            </Dropdown.DropdownMenuItem>
+          )}
           <Dropdown.DropdownMenuItem
             onSelect={() => {
               setBanReason("");
@@ -153,6 +191,98 @@ export function UserActions({
           </Dialog.DialogFooter>
         </Dialog.DialogContent>
       </Dialog.Dialog>
+      <Dialog.Dialog
+        open={passwordDialogOpen}
+        onOpenChange={() => {
+          if (passwordDialogState === "confirm" && !isSaving) {
+            setPasswordDialogOpen(false);
+          }
+        }}
+      >
+        <Dialog.DialogContent
+          showCloseButton={!(passwordDialogState === "password")}
+          onCloseAutoFocus={() => {
+            setTempPassword("");
+          }}
+        >
+          <Dialog.DialogHeader>
+            <Dialog.DialogTitle>Reset password</Dialog.DialogTitle>
+          </Dialog.DialogHeader>
+          <Dialog.DialogDescription>
+            {passwordDialogState === "confirm"
+              ? `Are you sure you want to reset ${name}'s password? They will be
+            logged out of every device and will have to change their password
+            after signing back in.`
+              : `${name}'s new password is shown below, provide it to them. This password will expire in 1 hour.`}
+          </Dialog.DialogDescription>
+          {passwordDialogState === "password" && tempPassword && (
+            <span className="font-mono break-all select-all">
+              {tempPassword}
+            </span>
+          )}
+          <Dialog.DialogFooter>
+            {passwordDialogState === "confirm" && (
+              <Dialog.DialogClose asChild>
+                <Button
+                  variant="outline"
+                  disabled={isSaving}
+                  className="cursor-pointer"
+                >
+                  Cancel
+                </Button>
+              </Dialog.DialogClose>
+            )}
+            <Button
+              type="submit"
+              disabled={
+                isSaving ||
+                (passwordTimeout > 0 && passwordDialogState === "password")
+              }
+              className="cursor-pointer"
+              onClick={async () => {
+                if (passwordDialogState === "confirm") {
+                  setIsSaving(true);
+                  try {
+                    const result = await resetPasswordAction({
+                      targetId: userId,
+                    });
+
+                    if (result.success) {
+                      setTempPassword(result.tempPassword);
+                      setPasswordDialogState("password");
+                      setPasswordTimeout(3);
+                    } else {
+                      toast.error(result.message);
+                    }
+                  } catch {
+                    toast.error(
+                      "An unexpected error occurred, please try again later",
+                    );
+                  } finally {
+                    setIsSaving(false);
+                  }
+                } else {
+                  setPasswordDialogOpen(false);
+                  router.refresh();
+                }
+              }}
+            >
+              {isSaving ? (
+                <>
+                  <Spinner />
+                  <span>Resetting...</span>
+                </>
+              ) : passwordDialogState === "confirm" ? (
+                "Reset"
+              ) : passwordTimeout > 0 ? (
+                `Close (${passwordTimeout})`
+              ) : (
+                "Close"
+              )}
+            </Button>
+          </Dialog.DialogFooter>
+        </Dialog.DialogContent>
+      </Dialog.Dialog>
       <Dialog.Dialog open={banDialogOpen} onOpenChange={setBanDialogOpen}>
         <Dialog.DialogContent>
           <Dialog.DialogHeader>
@@ -218,7 +348,7 @@ export function UserActions({
             >
               {isSaving ? (
                 <>
-                  <Spinner />{" "}
+                  <Spinner />
                   <span>{banned ? "Unbanning..." : "Banning..."}</span>
                 </>
               ) : banned ? (
@@ -276,7 +406,8 @@ export function UserActions({
             >
               {isSaving ? (
                 <>
-                  <Spinner /> <span>Deleting...</span>
+                  <Spinner />
+                  <span>Deleting...</span>
                 </>
               ) : (
                 "Delete"
