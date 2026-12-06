@@ -44,10 +44,8 @@ export function ChangePasswordForm() {
     } else {
       if (result.reason === "expired") {
         router.refresh();
-      } else if (result.reason === "wrong password") {
-        setError(result.message);
       } else {
-        toast.error(result.message);
+        setError(result.message);
       }
     }
     setPending(false);
