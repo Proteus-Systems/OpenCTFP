@@ -92,7 +92,12 @@ export function ChangePasswordForm() {
               value={password}
               placeholder="********"
               autoComplete="new-password"
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={(e) => {
+                if (error === "Passwords must be the same.") {
+                  setError("");
+                }
+                setPassword(e.target.value);
+              }}
               minLength={8}
               maxLength={128}
               required
@@ -106,7 +111,12 @@ export function ChangePasswordForm() {
               value={passwordRep}
               placeholder="********"
               autoComplete="new-password"
-              onChange={(e) => setPasswordRep(e.target.value)}
+              onChange={(e) => {
+                if (error === "Passwords must be the same.") {
+                  setError("");
+                }
+                setPasswordRep(e.target.value);
+              }}
               required
             />
           </div>
