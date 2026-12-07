@@ -26,6 +26,8 @@ model User {
   banned                    Boolean?
   banReason                 String?
   banExpires                DateTime? @db.Timestamptz(3)
+  mustChangePassword        Boolean   @default(false)
+  changePasswordExpiry      DateTime? @db.Timestamptz(3)
   hideFromGlobalLeaderboard Boolean   @default(false)
 
   @@map("user")

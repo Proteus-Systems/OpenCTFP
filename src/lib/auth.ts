@@ -1,9 +1,10 @@
 import "server-only";
 
+import { isPasswordExpired } from "@/lib/auth/is-password-expired";
 import { config } from "@/lib/config";
 import { db } from "@/lib/db";
 import { ac, organiser, owner, player } from "@/lib/permissions";
-import { betterAuth } from "better-auth";
+import { APIError, betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
 import { admin } from "better-auth/plugins";
@@ -28,6 +29,50 @@ export const auth = betterAuth({
     "/admin/impersonate-user",
     "/admin/stop-impersonating",
   ],
+  user: {
+    additionalFields: {
+      mustChangePassword: {
+        type: "boolean",
+        input: false,
+        defaultValue: false,
+      },
+      changePasswordExpiry: {
+        type: "date",
+        input: false,
+        required: false,
+      },
+    },
+  },
+  databaseHooks: {
+    session: {
+      create: {
+        before: async (session) => {
+          const user = await db.user.findUnique({
+            where: {
+              id: session.userId,
+            },
+            select: {
+              mustChangePassword: true,
+              changePasswordExpiry: true,
+            },
+          });
+
+          if (!user) {
+            throw new APIError("INTERNAL_SERVER_ERROR");
+          }
+
+          if (
+            user.mustChangePassword &&
+            isPasswordExpired(user.changePasswordExpiry)
+          ) {
+            throw new APIError("FORBIDDEN", {
+              message: "This password has expired, please request a new one",
+            });
+          }
+        },
+      },
+    },
+  },
   advanced: {
     cookiePrefix: "openctfp",
   },
@@ -44,3 +89,5 @@ export const auth = betterAuth({
     nextCookies(),
   ],
 });
+
+export type User = typeof auth.$Infer.Session.user;
