@@ -1,6 +1,7 @@
 import "server-only";
 
 import { auth } from "@/lib/auth";
+import { isPasswordExpired } from "@/lib/auth/is-password-expired";
 import { requireFlaggedUser } from "@/lib/authz";
 import { db } from "@/lib/db";
 
@@ -62,10 +63,7 @@ export async function changeTempPassword({
         };
       }
 
-      if (
-        !user.changePasswordExpiry ||
-        user.changePasswordExpiry < new Date()
-      ) {
+      if (isPasswordExpired(user.changePasswordExpiry)) {
         return {
           success: false,
           message: "This password has expired, please request a new one",

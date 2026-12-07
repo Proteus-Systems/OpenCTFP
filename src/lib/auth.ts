@@ -1,5 +1,6 @@
 import "server-only";
 
+import { isPasswordExpired } from "@/lib/auth/is-password-expired";
 import { config } from "@/lib/config";
 import { db } from "@/lib/db";
 import { ac, organiser, owner, player } from "@/lib/permissions";
@@ -62,8 +63,7 @@ export const auth = betterAuth({
 
           if (
             user.mustChangePassword &&
-            (!user.changePasswordExpiry ||
-              user.changePasswordExpiry < new Date())
+            isPasswordExpired(user.changePasswordExpiry)
           ) {
             throw new APIError("FORBIDDEN", {
               message: "This password has expired, please request a new one",

@@ -3,6 +3,7 @@ import { LogOutButton } from "@/components/auth/log-out-button";
 import { PageHeader } from "@/components/page-header";
 import * as Card from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { isPasswordExpired } from "@/lib/auth/is-password-expired";
 import { requireFlaggedUser } from "@/lib/authz";
 import type { Metadata } from "next";
 import { Suspense } from "react";
@@ -22,10 +23,7 @@ export default function ChangePasswordPage() {
 async function ChangePasswordGate() {
   const session = await requireFlaggedUser();
 
-  if (
-    !session.user.changePasswordExpiry ||
-    session.user.changePasswordExpiry < new Date()
-  ) {
+  if (isPasswordExpired(session.user.changePasswordExpiry)) {
     return (
       <Card.Card>
         <Card.CardHeader>
