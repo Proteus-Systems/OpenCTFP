@@ -1,5 +1,6 @@
 import { LogOutItem } from "@/components/auth/log-out-item";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import * as Dropdown from "@/components/ui/dropdown-menu";
 import { getSession } from "@/lib/session";
@@ -34,14 +35,23 @@ export async function UserMenu() {
         </Button>
       </Dropdown.DropdownMenuTrigger>
       <Dropdown.DropdownMenuContent align="end" className="min-w-56">
-        <Dropdown.DropdownMenuLabel>
+        <Dropdown.DropdownMenuLabel className="flex flex-col gap-1">
           <p className="text-base font-medium text-foreground">{user.name}</p>
-          <p className="truncate font-mono text-xs text-muted-foreground">
-            {user.email}
-          </p>
+          {user.isAnonymous ? (
+            <Badge variant="secondary" className="font-mono uppercase">
+              Guest account
+            </Badge>
+          ) : (
+            <p className="truncate font-mono text-xs text-muted-foreground">
+              {user.email}
+            </p>
+          )}
         </Dropdown.DropdownMenuLabel>
         <Dropdown.DropdownMenuSeparator />
-        <LogOutItem displayName={user.name} />
+        <LogOutItem
+          displayName={user.name}
+          isAnonymous={user.isAnonymous ?? false}
+        />
       </Dropdown.DropdownMenuContent>
     </Dropdown.DropdownMenu>
   );
