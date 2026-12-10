@@ -36,7 +36,9 @@ export default function ErrorPage({
           </span>
         )}
         <div className="flex gap-2">
-          <Button onClick={reset}>Retry</Button>
+          <Button onClick={reset} className="cursor-pointer">
+            Retry
+          </Button>
           <Button asChild variant="outline">
             <Link href="/">Go home</Link>
           </Button>
