@@ -55,7 +55,7 @@ export function ChangePasswordForm() {
         setPending(false);
       }
     } catch {
-      toast.error("An unexpected error occurred, please try again later");
+      setError("An unexpected error occurred, please try again later");
       setPending(false);
     }
   }
