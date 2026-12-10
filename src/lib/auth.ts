@@ -28,6 +28,8 @@ export const auth = betterAuth({
     "/admin/set-user-password",
     "/admin/impersonate-user",
     "/admin/stop-impersonating",
+    "/sign-in/anonymous",
+    "/delete-anonymous-user",
   ],
   user: {
     additionalFields: {
@@ -86,7 +88,9 @@ export const auth = betterAuth({
         return `You have been banned. ${user.banReason?.trim() ? `Reason: ${user.banReason.trim()}. ` : ""}Please contact an owner.`;
       },
     }),
-    anonymous(),
+    anonymous({
+      disableDeleteAnonymousUser: true,
+    }),
     nextCookies(),
   ],
 });
