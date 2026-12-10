@@ -36,6 +36,7 @@ export function UserDropdown({
       {
         onError: () => {
           setPending(false);
+          setDialogPending(false);
           toast.error("Log out failed, please try again later.");
         },
         onSuccess: () => {
@@ -90,7 +91,14 @@ export function UserDropdown({
           </DropdownMenuItem>
         </Dropdown.DropdownMenuContent>
       </Dropdown.DropdownMenu>
-      <Dialog.Dialog open={dialogPending} onOpenChange={setDialogPending}>
+      <Dialog.Dialog
+        open={dialogPending}
+        onOpenChange={() => {
+          if (!pending) {
+            setDialogPending((prev) => !prev);
+          }
+        }}
+      >
         <Dialog.DialogContent>
           <Dialog.DialogHeader>
             <Dialog.DialogTitle>
