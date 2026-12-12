@@ -43,6 +43,13 @@ export async function changeRole({
     if (!targetUser) {
       return { success: false, message: "Requested user could not be found" };
     }
+    if (targetUser.isAnonymous && newRole !== "player") {
+      return {
+        success: false,
+        message:
+          "Temporary accounts can only be players. Ask them to make their account permanent first",
+      };
+    }
     if (targetUser.role === newRole) {
       return { success: true, message: "Requested user already has this role" };
     }
