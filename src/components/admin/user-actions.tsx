@@ -24,12 +24,14 @@ export function UserActions({
   userId,
   role,
   banned,
+  canChangeRole,
   canResetPassword,
 }: {
   name: string;
   userId: string;
   role: Role;
   banned: boolean | null;
+  canChangeRole: boolean;
   canResetPassword: boolean;
 }) {
   const router = useRouter();
@@ -75,15 +77,17 @@ export function UserActions({
           </Button>
         </Dropdown.DropdownMenuTrigger>
         <Dropdown.DropdownMenuContent>
-          <Dropdown.DropdownMenuItem
-            onSelect={() => {
-              setSelectedRole(role);
-              setRoleDialogOpen(true);
-            }}
-            className="cursor-pointer"
-          >
-            Change Role
-          </Dropdown.DropdownMenuItem>
+          {canChangeRole && (
+            <Dropdown.DropdownMenuItem
+              onSelect={() => {
+                setSelectedRole(role);
+                setRoleDialogOpen(true);
+              }}
+              className="cursor-pointer"
+            >
+              Change Role
+            </Dropdown.DropdownMenuItem>
+          )}
           {canResetPassword && (
             <Dropdown.DropdownMenuItem
               onSelect={() => {
