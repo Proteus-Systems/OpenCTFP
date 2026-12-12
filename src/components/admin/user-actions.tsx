@@ -26,6 +26,8 @@ export function UserActions({
   banned,
   canChangeRole,
   canResetPassword,
+  canBan,
+  canDelete,
 }: {
   name: string;
   userId: string;
@@ -33,6 +35,8 @@ export function UserActions({
   banned: boolean | null;
   canChangeRole: boolean;
   canResetPassword: boolean;
+  canBan: boolean;
+  canDelete: boolean;
 }) {
   const router = useRouter();
 
@@ -101,25 +105,31 @@ export function UserActions({
               Reset password
             </Dropdown.DropdownMenuItem>
           )}
-          <Dropdown.DropdownMenuItem
-            onSelect={() => {
-              setBanReason("");
-              setBanDialogOpen(true);
-            }}
-            className="cursor-pointer text-destructive"
-          >
-            {banned ? "Unban" : "Ban"}
-          </Dropdown.DropdownMenuItem>
-          <Dropdown.DropdownMenuSeparator />
-          <Dropdown.DropdownMenuItem
-            variant="destructive"
-            onSelect={() => {
-              setDeleteDialogOpen(true);
-            }}
-            className="cursor-pointer"
-          >
-            Delete
-          </Dropdown.DropdownMenuItem>
+          {canBan && (
+            <Dropdown.DropdownMenuItem
+              onSelect={() => {
+                setBanReason("");
+                setBanDialogOpen(true);
+              }}
+              className="cursor-pointer text-destructive"
+            >
+              {banned ? "Unban" : "Ban"}
+            </Dropdown.DropdownMenuItem>
+          )}
+          {canDelete && (
+            <>
+              <Dropdown.DropdownMenuSeparator />
+              <Dropdown.DropdownMenuItem
+                variant="destructive"
+                onSelect={() => {
+                  setDeleteDialogOpen(true);
+                }}
+                className="cursor-pointer"
+              >
+                Delete
+              </Dropdown.DropdownMenuItem>
+            </>
+          )}
         </Dropdown.DropdownMenuContent>
       </Dropdown.DropdownMenu>
       <Dialog.Dialog open={roleDialogOpen} onOpenChange={setRoleDialogOpen}>
