@@ -18,5 +18,12 @@ export async function UserMenu() {
   }
   const user = session.user;
   const userInitials = getInitials(user.name);
-  return <UserDropdown user={user} userInitials={userInitials} />;
+  return (
+    <UserDropdown
+      name={user.name}
+      email={user.email}
+      isAnonymous={user.isAnonymous}
+      userInitials={userInitials}
+    />
+  );
 }
