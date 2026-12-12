@@ -14,6 +14,7 @@ import {
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { isRole } from "@/lib/roles";
+import { getSession } from "@/lib/session";
 import { Check, UsersRound } from "lucide-react";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -52,6 +53,8 @@ export async function UsersTable({
   searchParams: Promise<SearchParams>;
 }) {
   const { q, page } = parseUsersParams(await searchParams);
+
+  const session = await getSession();
 
   const users = await auth.api.listUsers({
     headers: await headers(),
@@ -134,6 +137,7 @@ export async function UsersTable({
           <Table.TableBody>
             {users.users.map((user) => {
               const isAnonymous = anonymousUserIds.has(user.id);
+              const isSelf = user.id === session?.user.id;
 
               return (
                 <Table.TableRow key={user.id}>
@@ -170,9 +174,12 @@ export async function UsersTable({
                       canResetPassword={
                         user.role !== "owner" &&
                         !user.banned &&
-                        accountUserIds.has(user.id)
+                        accountUserIds.has(user.id) &&
+                        !isSelf
                       }
-                      isAnonymous={isAnonymous}
+                      canChangeRole={!isAnonymous}
+                      canBan={!isSelf}
+                      canDelete={!isSelf}
                     />
                   </Table.TableCell>
                 </Table.TableRow>
