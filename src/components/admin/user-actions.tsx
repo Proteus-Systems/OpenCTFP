@@ -24,13 +24,19 @@ export function UserActions({
   userId,
   role,
   banned,
+  canChangeRole,
   canResetPassword,
+  canBan,
+  canDelete,
 }: {
   name: string;
   userId: string;
   role: Role;
   banned: boolean | null;
+  canChangeRole: boolean;
   canResetPassword: boolean;
+  canBan: boolean;
+  canDelete: boolean;
 }) {
   const router = useRouter();
 
@@ -75,15 +81,17 @@ export function UserActions({
           </Button>
         </Dropdown.DropdownMenuTrigger>
         <Dropdown.DropdownMenuContent>
-          <Dropdown.DropdownMenuItem
-            onSelect={() => {
-              setSelectedRole(role);
-              setRoleDialogOpen(true);
-            }}
-            className="cursor-pointer"
-          >
-            Change Role
-          </Dropdown.DropdownMenuItem>
+          {canChangeRole && (
+            <Dropdown.DropdownMenuItem
+              onSelect={() => {
+                setSelectedRole(role);
+                setRoleDialogOpen(true);
+              }}
+              className="cursor-pointer"
+            >
+              Change Role
+            </Dropdown.DropdownMenuItem>
+          )}
           {canResetPassword && (
             <Dropdown.DropdownMenuItem
               onSelect={() => {
@@ -97,25 +105,31 @@ export function UserActions({
               Reset password
             </Dropdown.DropdownMenuItem>
           )}
-          <Dropdown.DropdownMenuItem
-            onSelect={() => {
-              setBanReason("");
-              setBanDialogOpen(true);
-            }}
-            className="cursor-pointer text-destructive"
-          >
-            {banned ? "Unban" : "Ban"}
-          </Dropdown.DropdownMenuItem>
-          <Dropdown.DropdownMenuSeparator />
-          <Dropdown.DropdownMenuItem
-            variant="destructive"
-            onSelect={() => {
-              setDeleteDialogOpen(true);
-            }}
-            className="cursor-pointer"
-          >
-            Delete
-          </Dropdown.DropdownMenuItem>
+          {canBan && (
+            <Dropdown.DropdownMenuItem
+              onSelect={() => {
+                setBanReason("");
+                setBanDialogOpen(true);
+              }}
+              className="cursor-pointer text-destructive"
+            >
+              {banned ? "Unban" : "Ban"}
+            </Dropdown.DropdownMenuItem>
+          )}
+          {canDelete && (
+            <>
+              <Dropdown.DropdownMenuSeparator />
+              <Dropdown.DropdownMenuItem
+                variant="destructive"
+                onSelect={() => {
+                  setDeleteDialogOpen(true);
+                }}
+                className="cursor-pointer"
+              >
+                Delete
+              </Dropdown.DropdownMenuItem>
+            </>
+          )}
         </Dropdown.DropdownMenuContent>
       </Dropdown.DropdownMenu>
       <Dialog.Dialog open={roleDialogOpen} onOpenChange={setRoleDialogOpen}>

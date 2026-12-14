@@ -7,7 +7,7 @@ import { ac, organiser, owner, player } from "@/lib/permissions";
 import { APIError, betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
-import { admin } from "better-auth/plugins";
+import { admin, anonymous } from "better-auth/plugins";
 
 export const auth = betterAuth({
   appName: "OpenCTFP",
@@ -28,6 +28,8 @@ export const auth = betterAuth({
     "/admin/set-user-password",
     "/admin/impersonate-user",
     "/admin/stop-impersonating",
+    "/sign-in/anonymous",
+    "/delete-anonymous-user",
   ],
   user: {
     additionalFields: {
@@ -85,6 +87,9 @@ export const auth = betterAuth({
       bannedUserMessage: (user) => {
         return `You have been banned. ${user.banReason?.trim() ? `Reason: ${user.banReason.trim()}. ` : ""}Please contact an owner.`;
       },
+    }),
+    anonymous({
+      disableDeleteAnonymousUser: true,
     }),
     nextCookies(),
   ],
