@@ -1,6 +1,6 @@
 "use server";
 
-import { signUpGuest } from "@/lib/auth/sign-up-guest";
+import { signUpGuest, SignUpGuestResult } from "@/lib/auth/sign-up-guest";
 import z from "zod";
 
 const signUpGuestSchema = z.object({
@@ -13,7 +13,7 @@ const signUpGuestSchema = z.object({
 
 export async function signUpGuestAction(
   params: z.infer<typeof signUpGuestSchema>,
-): Promise<{ success: boolean; message: string }> {
+): Promise<SignUpGuestResult> {
   const checkResult = signUpGuestSchema.safeParse(params);
 
   if (!checkResult.success) {

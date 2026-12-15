@@ -1,6 +1,7 @@
 import "server-only";
 
 import { auth } from "@/lib/auth";
+import { createRecoveryCode } from "@/lib/auth/create-recovery-code";
 import { consumeRateLimitFor } from "@/lib/auth/rate-limit-store";
 import {
   getGuestIpKey,
@@ -10,6 +11,18 @@ import { getClientIp } from "@/lib/client-ip";
 import { db } from "@/lib/db";
 import { getSession } from "@/lib/session";
 import { headers } from "next/headers";
+
+type Success = {
+  success: true;
+  message: string;
+  recoveryCode: string;
+};
+type Failure = {
+  success: false;
+  message: string;
+};
+
+export type SignUpGuestResult = Success | Failure;
 
 const GUEST_IP_LIMIT = 30;
 const GUEST_IP_WINDOW_MS = 1000 * 60 * 15;
@@ -29,7 +42,7 @@ export async function signUpGuest({
   name,
 }: {
   name: string;
-}): Promise<{ success: boolean; message: string }> {
+}): Promise<SignUpGuestResult> {
   if (await getSession()) {
     return {
       success: false,
@@ -68,6 +81,7 @@ export async function signUpGuest({
   }
 
   let signInResult;
+
   try {
     signInResult = await auth.api.signInAnonymous({
       headers: reqHeaders,
@@ -83,21 +97,28 @@ export async function signUpGuest({
     return { success: false, message: "Failed to create guest account" };
   }
 
+  const userId = signInResult.user.id;
+
+  let recoveryCode;
   try {
-    await db.user.update({
-      where: {
-        id: signInResult.user.id,
-      },
-      data: {
-        name,
-        updatedAt: new Date(),
-      },
+    recoveryCode = await db.$transaction(async (tx) => {
+      await tx.user.update({
+        where: {
+          id: userId,
+        },
+        data: {
+          name,
+          updatedAt: new Date(),
+        },
+      });
+
+      return createRecoveryCode(tx, userId);
     });
   } catch {
     try {
       await db.user.delete({
         where: {
-          id: signInResult.user.id,
+          id: userId,
         },
       });
     } catch {
@@ -106,5 +127,9 @@ export async function signUpGuest({
     return { success: false, message: "An unexpected error occurred" };
   }
 
-  return { success: true, message: "Guest account created successfully" };
+  return {
+    success: true,
+    message: "Account created successfully",
+    recoveryCode,
+  };
 }
