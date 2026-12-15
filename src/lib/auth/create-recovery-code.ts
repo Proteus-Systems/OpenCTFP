@@ -6,6 +6,7 @@ import {
   hashRecoveryCode,
   normaliseRecoveryCode,
 } from "@/lib/codes/recovery-code";
+import { config } from "@/lib/config";
 
 export async function createRecoveryCode(
   tx: Prisma.TransactionClient,
@@ -18,7 +19,7 @@ export async function createRecoveryCode(
     throw new Error("Generated recovery code is invalid");
   }
 
-  const hash = hashRecoveryCode(normalised);
+  const hash = hashRecoveryCode(normalised, config.AUTH_SECRET);
 
   await tx.recoveryCode.upsert({
     where: {
