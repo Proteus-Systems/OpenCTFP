@@ -129,7 +129,7 @@ export async function signUpGuest({
 
   return {
     success: true,
-    message: "Account created successfully",
+    message: "Guest account created successfully",
     recoveryCode,
   };
 }
