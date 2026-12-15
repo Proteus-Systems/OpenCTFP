@@ -6,6 +6,7 @@ import {
   resetPasswordAction,
   unbanUserAction,
 } from "@/app/admin/users/actions";
+import { TimedConfirmButton } from "@/components/timed-confirm-button";
 import { Button } from "@/components/ui/button";
 import * as Dialog from "@/components/ui/dialog";
 import * as Dropdown from "@/components/ui/dropdown-menu";
@@ -16,7 +17,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { type Role, ROLES } from "@/lib/roles";
 import { MoreHorizontalIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 
 export function UserActions({
@@ -50,26 +51,11 @@ export function UserActions({
   >("confirm");
   const [passwordDialogOpen, setPasswordDialogOpen] = useState(false);
   const [tempPassword, setTempPassword] = useState("");
-  const [passwordTimeout, setPasswordTimeout] = useState(0);
 
   const [banDialogOpen, setBanDialogOpen] = useState(false);
   const [banReason, setBanReason] = useState("");
 
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
-
-  useEffect(() => {
-    if (passwordTimeout <= 0) {
-      return;
-    }
-
-    const timerInterval = setInterval(() => {
-      setPasswordTimeout((prev) => prev - 1);
-    }, 1000);
-
-    return () => {
-      clearInterval(timerInterval);
-    };
-  }, [passwordTimeout]);
 
   return (
     <>
@@ -97,7 +83,6 @@ export function UserActions({
               onSelect={() => {
                 setPasswordDialogState("confirm");
                 setTempPassword("");
-                setPasswordTimeout(0);
                 setPasswordDialogOpen(true);
               }}
               className="cursor-pointer"
@@ -237,65 +222,62 @@ export function UserActions({
             </div>
           )}
           <Dialog.DialogFooter>
-            {passwordDialogState === "confirm" && (
-              <Dialog.DialogClose asChild>
+            {passwordDialogState === "confirm" ? (
+              <>
+                <Dialog.DialogClose asChild>
+                  <Button
+                    variant="outline"
+                    disabled={isSaving}
+                    className="cursor-pointer"
+                  >
+                    Cancel
+                  </Button>
+                </Dialog.DialogClose>
                 <Button
-                  variant="outline"
+                  type="submit"
                   disabled={isSaving}
                   className="cursor-pointer"
-                >
-                  Cancel
-                </Button>
-              </Dialog.DialogClose>
-            )}
-            <Button
-              type="submit"
-              disabled={
-                isSaving ||
-                (passwordTimeout > 0 && passwordDialogState === "password")
-              }
-              className="cursor-pointer"
-              onClick={async () => {
-                if (passwordDialogState === "confirm") {
-                  setIsSaving(true);
-                  try {
-                    const result = await resetPasswordAction({
-                      targetId: userId,
-                    });
+                  onClick={async () => {
+                    setIsSaving(true);
+                    try {
+                      const result = await resetPasswordAction({
+                        targetId: userId,
+                      });
 
-                    if (result.success) {
-                      setTempPassword(result.tempPassword);
-                      setPasswordDialogState("password");
-                      setPasswordTimeout(3);
-                    } else {
-                      toast.error(result.message);
+                      if (result.success) {
+                        setTempPassword(result.tempPassword);
+                        setPasswordDialogState("password");
+                      } else {
+                        toast.error(result.message);
+                      }
+                    } catch {
+                      toast.error(
+                        "An unexpected error occurred, please try again later",
+                      );
+                    } finally {
+                      setIsSaving(false);
                     }
-                  } catch {
-                    toast.error(
-                      "An unexpected error occurred, please try again later",
-                    );
-                  } finally {
-                    setIsSaving(false);
-                  }
-                } else {
+                  }}
+                >
+                  {isSaving ? (
+                    <>
+                      <Spinner />
+                      <span>Resetting...</span>
+                    </>
+                  ) : (
+                    "Reset"
+                  )}
+                </Button>
+              </>
+            ) : (
+              <TimedConfirmButton
+                label="Close"
+                onConfirm={() => {
                   setPasswordDialogOpen(false);
                   router.refresh();
-                }
-              }}
-            >
-              {isSaving ? (
-                <>
-                  <Spinner />
-                  <span>Resetting...</span>
-                </>
-              ) : passwordDialogState === "confirm" ? (
-                "Reset"
-              ) : passwordTimeout > 0 ? (
-                `Close (${passwordTimeout})`
-              ) : (
-                "Close"
-              )}
-            </Button>
+                }}
+              />
+            )}
           </Dialog.DialogFooter>
         </Dialog.DialogContent>
       </Dialog.Dialog>
