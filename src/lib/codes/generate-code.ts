@@ -21,7 +21,6 @@ export function generateCode(groups: number): string {
 
     codeGroups.push(group);
   }
-  const code = codeGroups.join(GROUP_SEPARATOR);
 
-  return code;
+  return codeGroups.join(GROUP_SEPARATOR);
 }
