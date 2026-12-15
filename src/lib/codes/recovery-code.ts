@@ -25,9 +25,7 @@ export function generateRecoveryCode(): string {
   return generateCode(RECOVERY_CODE_GROUPS);
 }
 
-export function hashRecoveryCode(normalised: string): string {
-  const secret = process.env.BETTER_AUTH_SECRET;
-
+export function hashRecoveryCode(normalised: string, secret: string): string {
   if (!secret) {
     throw new Error("A secret is required for hashing recovery codes");
   }

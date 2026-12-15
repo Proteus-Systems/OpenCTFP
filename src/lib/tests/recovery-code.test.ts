@@ -3,7 +3,7 @@ import {
   hashRecoveryCode,
   normaliseRecoveryCode,
 } from "@/lib/codes/recovery-code";
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { describe, expect, test } from "vitest";
 
 describe("Test normaliseRecoveryCode", () => {
   const VALID_CODE = "ABCD-EFGH-JKMN-PQ23";
@@ -126,27 +126,19 @@ describe("Test hashRecoveryCode", () => {
   const KNOWN_ANSWER =
     "15b4c6fb0487c9afb5bcfd6e5adca58897ec1093a584126cf36f62e4c452e9b7";
 
-  afterEach(() => {
-    vi.unstubAllEnvs();
-  });
-
   test("Check same input gives the same hash", () => {
-    vi.stubEnv("BETTER_AUTH_SECRET", "secret");
-
-    expect(hashRecoveryCode(VALID_CODE_1)).toBe(hashRecoveryCode(VALID_CODE_1));
+    expect(hashRecoveryCode(VALID_CODE_1, "secret")).toBe(
+      hashRecoveryCode(VALID_CODE_1, "secret"),
+    );
   });
 
   test("Check different inputs give different hashes", () => {
-    vi.stubEnv("BETTER_AUTH_SECRET", "secret");
-
-    expect(hashRecoveryCode(VALID_CODE_1)).not.toBe(
-      hashRecoveryCode(VALID_CODE_2),
+    expect(hashRecoveryCode(VALID_CODE_1, "secret")).not.toBe(
+      hashRecoveryCode(VALID_CODE_2, "secret"),
     );
   });
 
   test("Check different spellings of a code give the same hash", () => {
-    vi.stubEnv("BETTER_AUTH_SECRET", "secret");
-
     const a = normaliseRecoveryCode("ABCD-EFGH-JKMN-PQ23");
     const b = normaliseRecoveryCode("abcd efgh jkmn pq23");
 
@@ -154,35 +146,28 @@ describe("Test hashRecoveryCode", () => {
       throw new Error("Normaliser rejected a valid spelling");
     }
 
-    expect(hashRecoveryCode(a)).toBe(hashRecoveryCode(b));
+    expect(hashRecoveryCode(a, "secret")).toBe(hashRecoveryCode(b, "secret"));
   });
 
   test("Check output is 64 hex chars", () => {
-    vi.stubEnv("BETTER_AUTH_SECRET", "secret");
-    const hash = hashRecoveryCode(VALID_CODE_1);
+    const hash = hashRecoveryCode(VALID_CODE_1, "secret");
     expect(hash).toMatch(/^[0-9a-f]{64}$/);
   });
 
   test("Check different secret gives a different hash", () => {
-    vi.stubEnv("BETTER_AUTH_SECRET", "secret");
-    const a = hashRecoveryCode(VALID_CODE_1);
-    vi.stubEnv("BETTER_AUTH_SECRET", "secret2");
-    const b = hashRecoveryCode(VALID_CODE_1);
+    const a = hashRecoveryCode(VALID_CODE_1, "secret");
+    const b = hashRecoveryCode(VALID_CODE_1, "secret2");
 
     expect(a).not.toBe(b);
   });
 
   test("Check missing secret throws", () => {
-    vi.stubEnv("BETTER_AUTH_SECRET", "");
-
-    expect(() => hashRecoveryCode(VALID_CODE_1)).toThrow(
+    expect(() => hashRecoveryCode(VALID_CODE_1, "")).toThrow(
       "A secret is required for hashing recovery codes",
     );
   });
 
   test("Check hash output is fixed; changing it breaks every existing recovery code", () => {
-    vi.stubEnv("BETTER_AUTH_SECRET", "secret");
-
-    expect(hashRecoveryCode(VALID_CODE_1)).toBe(KNOWN_ANSWER);
+    expect(hashRecoveryCode(VALID_CODE_1, "secret")).toBe(KNOWN_ANSWER);
   });
 });
