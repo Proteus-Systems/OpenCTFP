@@ -37,8 +37,7 @@ Self-hosted CTF platform: per-player Docker instances, signed access, auto flag 
 1. Download `compose.yaml` and `.env.example` from the [latest release](https://github.com/Proteus-Systems/OpenCTFP/releases)
 2. Copy `.env.example` to `.env` and fill it in
 3. Start it:
-4. 
-   ```sh
+4. ```sh
    docker compose up -d
    ```
 
@@ -48,7 +47,7 @@ Full self-hosting docs are coming to **docs.openctfp.uk**.
 
 ## Community
 
-Join the [OpenCTFP Discord](https://discord.gg/pQ5VpdUb4F) to get help with self-hosting, report bugs, suggest features, share your events and follow development.
+Join the [OpenCTFP Discord](https://discord.gg/INVITE_CODE) to get help with self-hosting, report bugs, suggest features, share your events and follow development.
 
 - 🐞 Bug reports posted in `#bug-reports` sync straight to GitHub issues
 - 🔒 Found a security issue? Please **don't** post it on Discord or in a public issue. Use [private vulnerability reporting](https://github.com/Proteus-Systems/OpenCTFP/security/advisories/new) instead
