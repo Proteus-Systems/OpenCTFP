@@ -1,0 +1,40 @@
+name: Discord sync (outbound)
+
+# Posts maintainer comments, closes and reopens back into the Discord forum post.
+on:
+  issues:
+    types: [closed, reopened]
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: discord-sync-outbound-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: >-
+      vars.DISCORD_FORUM_ID != '' &&
+      !github.event.issue.pull_request &&
+      contains(github.event.issue.labels.*.name, 'source: discord')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/discord-sync
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Sync issue activity to Discord
+        run: node .github/discord-sync/outbound.mjs
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_FORUM_ID: ${{ vars.DISCORD_FORUM_ID }}
+          MIRROR_ALL_COMMENTS: ${{ vars.DISCORD_MIRROR_ALL_COMMENTS }}
