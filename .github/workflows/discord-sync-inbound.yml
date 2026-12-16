@@ -1,0 +1,45 @@
+name: Discord sync (inbound)
+
+# Copies new posts and replies from the Discord bug forum into GitHub issues.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Log what would happen without writing anything"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: discord-sync-inbound
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: vars.DISCORD_FORUM_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/discord-sync
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Sync Discord posts to issues
+        run: node .github/discord-sync/inbound.mjs
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_GUILD_ID: ${{ vars.DISCORD_GUILD_ID }}
+          DISCORD_FORUM_ID: ${{ vars.DISCORD_FORUM_ID }}
+          SYNC_SINCE: ${{ vars.DISCORD_SYNC_SINCE }}
+          GITHUB_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
