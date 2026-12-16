@@ -25,10 +25,16 @@ async function request(url, init, service, attempt = 0) {
 
   // Discord 429 and GitHub secondary rate limits both say how long to wait.
   const retryAfter = res.headers.get("retry-after");
-  if ((res.status === 429 || (res.status === 403 && retryAfter)) && attempt < 5) {
+  if (
+    (res.status === 429 || (res.status === 403 && retryAfter)) &&
+    attempt < 5
+  ) {
     let seconds = Number(retryAfter) || 1;
     if (res.status === 429) {
-      const body = await res.clone().json().catch(() => ({}));
+      const body = await res
+        .clone()
+        .json()
+        .catch(() => ({}));
       if (typeof body.retry_after === "number") seconds = body.retry_after;
     }
     console.log(`${service} rate limited, waiting ${seconds}s`);
@@ -54,12 +60,17 @@ export function discordClient(token) {
   const headers = {
     Authorization: `Bot ${token}`,
     "Content-Type": "application/json",
-    "User-Agent": "DiscordBot (https://github.com/Proteus-Systems/OpenCTFP, 1.0)",
+    "User-Agent":
+      "DiscordBot (https://github.com/Proteus-Systems/OpenCTFP, 1.0)",
   };
   return (method, path, body) =>
     request(
       `${DISCORD_API}${path}`,
-      { method, headers, body: body === undefined ? undefined : JSON.stringify(body) },
+      {
+        method,
+        headers,
+        body: body === undefined ? undefined : JSON.stringify(body),
+      },
       "Discord",
     );
 }
@@ -76,7 +87,11 @@ export function githubClient(token, repo) {
   const call = (method, path, body) =>
     request(
       `${GITHUB_API}${path.replace("{repo}", repo)}`,
-      { method, headers, body: body === undefined ? undefined : JSON.stringify(body) },
+      {
+        method,
+        headers,
+        body: body === undefined ? undefined : JSON.stringify(body),
+      },
       "GitHub",
     );
 
@@ -114,7 +129,9 @@ export function readMarker(body) {
 
 export function writeMarker(body, data) {
   const tag = `<!-- discord-sync ${JSON.stringify(data)} -->`;
-  return MARKER_RE.test(body ?? "") ? body.replace(MARKER_RE, tag) : `${body ?? ""}\n\n${tag}`;
+  return MARKER_RE.test(body ?? "")
+    ? body.replace(MARKER_RE, tag)
+    : `${body ?? ""}\n\n${tag}`;
 }
 
 // --- Text helpers ------------------------------------------------------------

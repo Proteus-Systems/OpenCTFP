@@ -41,24 +41,34 @@ if (dryRun) console.log("DRY RUN: nothing will be written");
 
 const me = await discord("GET", "/users/@me");
 const forum = await discord("GET", `/channels/${forumId}`);
-const tagNames = new Map((forum.available_tags ?? []).map((t) => [t.id, t.name]));
-const repoLabels = new Set((await github.paginate("/repos/{repo}/labels")).map((l) => l.name));
+const tagNames = new Map(
+  (forum.available_tags ?? []).map((t) => [t.id, t.name]),
+);
+const repoLabels = new Set(
+  (await github.paginate("/repos/{repo}/labels")).map((l) => l.name),
+);
 
 for (const label of [SOURCE_LABEL, TRIAGE_LABEL, DEFAULT_TYPE_LABEL]) {
-  if (!repoLabels.has(label)) console.warn(`Label "${label}" doesn't exist in the repo, skipping it`);
+  if (!repoLabels.has(label))
+    console.warn(`Label "${label}" doesn't exist in the repo, skipping it`);
 }
 
 // Issues already linked to a forum post, keyed by thread id.
 const synced = new Map();
 const labelQuery = encodeURIComponent(SOURCE_LABEL);
-for (const issue of await github.paginate(`/repos/{repo}/issues?labels=${labelQuery}&state=all`)) {
+for (const issue of await github.paginate(
+  `/repos/{repo}/issues?labels=${labelQuery}&state=all`,
+)) {
   const marker = readMarker(issue.body);
-  if (marker && !issue.pull_request) synced.set(marker.thread, { issue, marker });
+  if (marker && !issue.pull_request)
+    synced.set(marker.thread, { issue, marker });
 }
 
 const { threads } = await discord("GET", `/guilds/${guildId}/threads/active`);
 const posts = threads.filter((t) => t.parent_id === forumId).sort(byId);
-console.log(`${posts.length} active post(s), ${synced.size} already-synced issue(s)`);
+console.log(
+  `${posts.length} active post(s), ${synced.size} already-synced issue(s)`,
+);
 
 let failures = 0;
 for (const post of posts) {
@@ -88,7 +98,8 @@ function labelsFor(post) {
     .filter((name) => name && name !== FIXED_TAG && repoLabels.has(name));
 
   const labels = new Set([...fromTags, SOURCE_LABEL, TRIAGE_LABEL]);
-  if (![...labels].some((l) => l.startsWith("type:"))) labels.add(DEFAULT_TYPE_LABEL);
+  if (![...labels].some((l) => l.startsWith("type:")))
+    labels.add(DEFAULT_TYPE_LABEL);
   return [...labels].filter((l) => repoLabels.has(l));
 }
 
@@ -100,18 +111,22 @@ function attachmentList(message) {
 }
 
 async function createIssue(post) {
-  const starter = await discord("GET", `/channels/${post.id}/messages/${post.id}`).catch(
-    (error) => {
-      if (error.status === 404) return null; // first message was deleted
-      throw error;
-    },
-  );
+  const starter = await discord(
+    "GET",
+    `/channels/${post.id}/messages/${post.id}`,
+  ).catch((error) => {
+    if (error.status === 404) return null; // first message was deleted
+    throw error;
+  });
 
-  const reporter = forGitHub(displayName(starter?.author ?? { id: post.owner_id }));
+  const reporter = forGitHub(
+    displayName(starter?.author ?? { id: post.owner_id }),
+  );
   const link = postUrl(guildId, post.id);
   let content = forGitHub(starter?.content ?? "");
   if (starter && !content && !starter.attachments?.length) {
-    content = "_(No text. If this keeps happening, check the bot's Message Content intent.)_";
+    content =
+      "_(No text. If this keeps happening, check the bot's Message Content intent.)_";
   }
 
   const body = writeMarker(
@@ -127,11 +142,17 @@ async function createIssue(post) {
   const labels = labelsFor(post);
 
   if (dryRun) {
-    console.log(`[dry run] would create issue "${title}" with labels ${labels.join(", ")}`);
+    console.log(
+      `[dry run] would create issue "${title}" with labels ${labels.join(", ")}`,
+    );
     return null;
   }
 
-  const issue = await github("POST", "/repos/{repo}/issues", { title, body, labels });
+  const issue = await github("POST", "/repos/{repo}/issues", {
+    title,
+    body,
+    labels,
+  });
   console.log(`Created #${issue.number} from post ${post.id}`);
 
   await discord("POST", `/channels/${post.id}/messages`, {
@@ -148,7 +169,10 @@ async function syncReplies(post, linked) {
   let after = marker.last ?? post.id;
 
   for (;;) {
-    const batch = await discord("GET", `/channels/${post.id}/messages?after=${after}&limit=100`);
+    const batch = await discord(
+      "GET",
+      `/channels/${post.id}/messages?after=${after}&limit=100`,
+    );
     if (!batch.length) return;
     batch.sort(byId);
 
@@ -166,14 +190,22 @@ async function syncReplies(post, linked) {
           attachmentList(message);
 
         if (dryRun) {
-          console.log(`[dry run] would comment on #${issue.number} from message ${message.id}`);
+          console.log(
+            `[dry run] would comment on #${issue.number} from message ${message.id}`,
+          );
         } else {
           try {
-            await github("POST", `/repos/{repo}/issues/${issue.number}/comments`, { body: comment });
+            await github(
+              "POST",
+              `/repos/{repo}/issues/${issue.number}/comments`,
+              { body: comment },
+            );
           } catch (error) {
             // Locked conversations can't take comments, so don't retry forever.
             if (error.status !== 403) throw error;
-            console.warn(`#${issue.number} is locked, skipping message ${message.id}`);
+            console.warn(
+              `#${issue.number} is locked, skipping message ${message.id}`,
+            );
           }
         }
       }
@@ -194,5 +226,7 @@ async function syncReplies(post, linked) {
 async function saveMarker(issue, marker) {
   if (dryRun || readMarker(issue.body)?.last === marker.last) return;
   issue.body = writeMarker(issue.body, marker);
-  await github("PATCH", `/repos/{repo}/issues/${issue.number}`, { body: issue.body });
+  await github("PATCH", `/repos/{repo}/issues/${issue.number}`, {
+    body: issue.body,
+  });
 }

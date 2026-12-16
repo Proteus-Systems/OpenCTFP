@@ -29,7 +29,11 @@ const discord = discordClient(env("DISCORD_BOT_TOKEN"));
 const issue = event.issue;
 const marker = readMarker(issue?.body);
 
-if (!issue || issue.pull_request || !issue.labels?.some((l) => l.name === SOURCE_LABEL)) {
+if (
+  !issue ||
+  issue.pull_request ||
+  !issue.labels?.some((l) => l.name === SOURCE_LABEL)
+) {
   console.log("Not a Discord-synced issue, nothing to do");
 } else if (!marker) {
   console.log(`#${issue.number} has no discord-sync marker, nothing to do`);
@@ -53,7 +57,10 @@ async function send(content) {
 }
 
 async function updateThread(changes) {
-  if (dryRun) return console.log(`[dry run] would update thread: ${JSON.stringify(changes)}`);
+  if (dryRun)
+    return console.log(
+      `[dry run] would update thread: ${JSON.stringify(changes)}`,
+    );
   await discord("PATCH", `/channels/${marker.thread}`, changes);
 }
 
@@ -68,9 +75,12 @@ async function currentTags() {
 }
 
 async function onComment(comment) {
-  if (comment.user?.type === "Bot") return console.log("Comment from a bot, skipping");
+  if (comment.user?.type === "Bot")
+    return console.log("Comment from a bot, skipping");
   if (!mirrorAll && !TRUSTED.has(comment.author_association)) {
-    return console.log(`Comment from ${comment.author_association}, not mirrored`);
+    return console.log(
+      `Comment from ${comment.author_association}, not mirrored`,
+    );
   }
 
   const header = `💬 **${comment.user.login}** on GitHub:\n`;
@@ -91,11 +101,16 @@ async function onClosed() {
     );
     const fixed = await fixedTagId();
     // Forum posts can have at most 5 tags.
-    if (fixed && !tags.includes(fixed) && tags.length < 5) changes.applied_tags = [...tags, fixed];
+    if (fixed && !tags.includes(fixed) && tags.length < 5)
+      changes.applied_tags = [...tags, fixed];
   } else if (reason === "not_planned") {
-    await send(`🚫 Closed as not planned on GitHub ([#${issue.number}](<${issue.html_url}>)).`);
+    await send(
+      `🚫 Closed as not planned on GitHub ([#${issue.number}](<${issue.html_url}>)).`,
+    );
   } else {
-    await send(`🔒 Closed on GitHub ([#${issue.number}](<${issue.html_url}>)).`);
+    await send(
+      `🔒 Closed on GitHub ([#${issue.number}](<${issue.html_url}>)).`,
+    );
   }
 
   await updateThread(changes);
@@ -105,8 +120,11 @@ async function onReopened() {
   const fixed = await fixedTagId();
   const tags = await currentTags();
   const changes = { archived: false, locked: false };
-  if (fixed && tags.includes(fixed)) changes.applied_tags = tags.filter((t) => t !== fixed);
+  if (fixed && tags.includes(fixed))
+    changes.applied_tags = tags.filter((t) => t !== fixed);
 
   await updateThread(changes);
-  await send(`🔁 Reopened on GitHub ([#${issue.number}](<${issue.html_url}>)).`);
+  await send(
+    `🔁 Reopened on GitHub ([#${issue.number}](<${issue.html_url}>)).`,
+  );
 }
