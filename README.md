@@ -1,3 +1,65 @@
 # OpenCTFP
 
+[![Release](https://img.shields.io/github/v/release/Proteus-Systems/OpenCTFP?include_prereleases&label=release)](https://github.com/Proteus-Systems/OpenCTFP/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/INVITE_CODE)
+
 Self-hosted CTF platform: per-player Docker instances, signed access, auto flag redemption, live leaderboard and podium reveal.
+
+> ⚠️ **Early alpha.** OpenCTFP is under active development and not ready for real events yet. See the [roadmap](https://github.com/orgs/Proteus-Systems/projects/1) for progress.
+
+## Features
+
+### **Available now**
+
+- 🐳 Runs from a single Docker image (published to GHCR)
+- 🧙 First-run setup wizard, with no default admin credentials
+
+### **In progress (v0.2.0)**
+
+- 👥 Accounts with owner / organiser / player roles
+- 🛠️ Owner admin: user management, bans, password resets and an audit log
+- 🎟️ Guest accounts for quick sign-up at events, with recovery codes
+
+### **Planned**
+
+- 🏁 Events and challenges created by organisers, joined with a code
+- 🚩 Per-player signed flags with automatic redemption, hints and scoring
+- 📊 Live leaderboard, event timer, pause/resume
+- 📽️ Projector host mode, first-blood callouts and a podium reveal
+- 📦 Per-player Docker challenge instances with isolated networking
+- 🔐 Signed access gating to challenge instances
+
+## Quick start
+
+> Requires Docker (or Podman) with Compose.
+
+1. Download `compose.yaml` and `.env.example` from the [latest release](https://github.com/Proteus-Systems/OpenCTFP/releases)
+2. Copy `.env.example` to `.env` and fill it in
+3. Start it:
+4. 
+   ```sh
+   docker compose up -d
+   ```
+
+5. Open the platform in your browser and follow the setup wizard to create the owner account
+
+Full self-hosting docs are coming to **docs.openctfp.uk**.
+
+## Community
+
+Join the [OpenCTFP Discord](https://discord.gg/pQ5VpdUb4F) to get help with self-hosting, report bugs, suggest features, share your events and follow development.
+
+- 🐞 Bug reports posted in `#bug-reports` sync straight to GitHub issues
+- 🔒 Found a security issue? Please **don't** post it on Discord or in a public issue. Use [private vulnerability reporting](https://github.com/Proteus-Systems/OpenCTFP/security/advisories/new) instead
+
+## Contributing
+
+Contributions are welcome! Check the [`good first issue`](https://github.com/Proteus-Systems/OpenCTFP/labels/good%20first%20issue) label, or ask in the Discord.
+
+- Branches: `feature/`, `fix/` or `chore/` + `<issue>-<short-description>`
+- Before opening a PR: `pnpm lint && pnpm typecheck && pnpm test && pnpm format:check`
+
+## License
+
+[MIT](LICENSE)
