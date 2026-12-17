@@ -3,13 +3,10 @@ import "server-only";
 import { auth } from "@/lib/auth";
 import { createRecoveryCode } from "@/lib/auth/create-recovery-code";
 import { getPrettyWaitTime } from "@/lib/auth/pretty-wait-time";
-import { consumeRateLimitFor } from "@/lib/auth/rate-limit-store";
-import {
-  getGuestIpKey,
-  GUEST_GLOBAL_KEY,
-} from "@/lib/auth/rate-limit-store-keys";
 import { getClientIp } from "@/lib/client-ip";
 import { db } from "@/lib/db";
+import { getGuestIpKey, GUEST_GLOBAL_KEY } from "@/lib/rate-limit/keys";
+import { consumeRateLimitFor } from "@/lib/rate-limit/store";
 import { getSession } from "@/lib/session";
 import { headers } from "next/headers";
 

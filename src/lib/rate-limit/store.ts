@@ -3,7 +3,7 @@ import "server-only";
 import {
   consumeRateLimit,
   type ConsumeRateLimitResult,
-} from "@/lib/auth/consume-rate-limit";
+} from "@/lib/rate-limit/consume-rate-limit";
 
 const SWEEP_INTERVAL_MS = 1000 * 60;
 // This must be at least the longest window used
