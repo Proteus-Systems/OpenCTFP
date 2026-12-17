@@ -2,9 +2,9 @@ import "server-only";
 
 import { auth } from "@/lib/auth";
 import { createRecoveryCode } from "@/lib/auth/create-recovery-code";
-import { getPrettyWaitTime } from "@/lib/auth/pretty-wait-time";
 import { getClientIp } from "@/lib/client-ip";
 import { db } from "@/lib/db";
+import { getPrettyWaitTime } from "@/lib/pretty-wait-time";
 import { getGuestIpKey, GUEST_GLOBAL_KEY } from "@/lib/rate-limit/keys";
 import { consumeRateLimitFor } from "@/lib/rate-limit/store";
 import { getSession } from "@/lib/session";
