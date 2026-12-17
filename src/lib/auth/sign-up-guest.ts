@@ -1,35 +1,37 @@
 import "server-only";
 
 import { auth } from "@/lib/auth";
-import { consumeRateLimitFor } from "@/lib/auth/rate-limit-store";
-import {
-  getGuestIpKey,
-  GUEST_GLOBAL_KEY,
-} from "@/lib/auth/rate-limit-store-keys";
+import { createRecoveryCode } from "@/lib/auth/create-recovery-code";
 import { getClientIp } from "@/lib/client-ip";
 import { db } from "@/lib/db";
+import { getPrettyWaitTime } from "@/lib/pretty-wait-time";
+import { getGuestIpKey, GUEST_GLOBAL_KEY } from "@/lib/rate-limit/keys";
+import { consumeRateLimitFor } from "@/lib/rate-limit/store";
 import { getSession } from "@/lib/session";
 import { headers } from "next/headers";
+
+type Success = {
+  success: true;
+  message: string;
+  recoveryCode: string;
+};
+type Failure = {
+  success: false;
+  message: string;
+};
+
+export type SignUpGuestResult = Success | Failure;
 
 const GUEST_IP_LIMIT = 30;
 const GUEST_IP_WINDOW_MS = 1000 * 60 * 15;
 const GUEST_GLOBAL_LIMIT = 200;
 const GUEST_GLOBAL_WINDOW_MS = 1000 * 60 * 60;
 
-function getPrettyWaitTime(retryAfterMs: number) {
-  const mins = Math.ceil(retryAfterMs / 60_000);
-
-  if (mins > 1) {
-    return `${mins} minutes`;
-  }
-  return `${mins} minute`;
-}
-
 export async function signUpGuest({
   name,
 }: {
   name: string;
-}): Promise<{ success: boolean; message: string }> {
+}): Promise<SignUpGuestResult> {
   if (await getSession()) {
     return {
       success: false,
@@ -68,11 +70,14 @@ export async function signUpGuest({
   }
 
   let signInResult;
+
   try {
     signInResult = await auth.api.signInAnonymous({
       headers: reqHeaders,
     });
-  } catch {
+  } catch (err) {
+    console.error("Failed to create new guest user", err);
+
     return {
       success: false,
       message: "Failed to create guest account",
@@ -83,28 +88,42 @@ export async function signUpGuest({
     return { success: false, message: "Failed to create guest account" };
   }
 
+  const userId = signInResult.user.id;
+
+  let recoveryCode;
   try {
-    await db.user.update({
-      where: {
-        id: signInResult.user.id,
-      },
-      data: {
-        name,
-        updatedAt: new Date(),
-      },
+    recoveryCode = await db.$transaction(async (tx) => {
+      await tx.user.update({
+        where: {
+          id: userId,
+        },
+        data: {
+          name,
+          updatedAt: new Date(),
+        },
+      });
+
+      return createRecoveryCode(tx, userId);
     });
-  } catch {
+  } catch (err) {
+    console.error("Failed to assign recovery code to new guest", err);
+
     try {
       await db.user.delete({
         where: {
-          id: signInResult.user.id,
+          id: userId,
         },
       });
-    } catch {
+    } catch (err) {
+      console.error("Failed to clean up orphaned guest user", err);
       // clean-up is best effort
     }
     return { success: false, message: "An unexpected error occurred" };
   }
 
-  return { success: true, message: "Guest account created successfully" };
+  return {
+    success: true,
+    message: "Guest account created successfully",
+    recoveryCode,
+  };
 }

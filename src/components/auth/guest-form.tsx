@@ -1,6 +1,7 @@
 "use client";
 
 import { signUpGuestAction } from "@/app/(auth)/guest/actions";
+import { RecoveryCodeView } from "@/components/auth/recovery-code-view";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import * as Card from "@/components/ui/card";
@@ -17,6 +18,8 @@ export function GuestForm() {
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
 
+  const [recoveryCode, setRecoveryCode] = useState<string | null>(null);
+
   const [name, setName] = useState("");
 
   async function handleSubmit(e: React.FormEvent) {
@@ -31,8 +34,7 @@ export function GuestForm() {
 
       if (result.success) {
         toast.success(result.message);
-        router.push("/");
-        router.refresh();
+        setRecoveryCode(result.recoveryCode);
         return;
       } else {
         setError(result.message);
@@ -43,6 +45,19 @@ export function GuestForm() {
     setPending(false);
   }
 
+  if (recoveryCode) {
+    return (
+      <RecoveryCodeView
+        recoveryCode={recoveryCode}
+        name={name.trim()}
+        onDone={() => {
+          router.push("/");
+          router.refresh();
+        }}
+      />
+    );
+  }
+
   return (
     <Card.Card>
       <form onSubmit={handleSubmit} className="flex flex-col gap-10">
@@ -50,7 +65,7 @@ export function GuestForm() {
           <Card.CardTitle>
             <PageHeader
               title="Create a temporary account"
-              description="This account only exists for this browser; it is temporary and cannot be recovered if you clear your browser data"
+              description="A temporary account with no email or password; you'll get a recovery code to get back in from another device"
             />
           </Card.CardTitle>
         </Card.CardHeader>

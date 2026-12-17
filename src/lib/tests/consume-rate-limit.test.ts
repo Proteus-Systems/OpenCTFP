@@ -1,4 +1,4 @@
-import { consumeRateLimit } from "@/lib/auth/consume-rate-limit";
+import { consumeRateLimit } from "@/lib/rate-limit/consume-rate-limit";
 import { describe, expect, test } from "vitest";
 
 const NOW = 100_000_000_000;
