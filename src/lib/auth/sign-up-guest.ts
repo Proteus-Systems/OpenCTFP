@@ -2,6 +2,7 @@ import "server-only";
 
 import { auth } from "@/lib/auth";
 import { createRecoveryCode } from "@/lib/auth/create-recovery-code";
+import { getPrettyWaitTime } from "@/lib/auth/pretty-wait-time";
 import { consumeRateLimitFor } from "@/lib/auth/rate-limit-store";
 import {
   getGuestIpKey,
@@ -28,15 +29,6 @@ const GUEST_IP_LIMIT = 30;
 const GUEST_IP_WINDOW_MS = 1000 * 60 * 15;
 const GUEST_GLOBAL_LIMIT = 200;
 const GUEST_GLOBAL_WINDOW_MS = 1000 * 60 * 60;
-
-function getPrettyWaitTime(retryAfterMs: number) {
-  const mins = Math.ceil(retryAfterMs / 60_000);
-
-  if (mins > 1) {
-    return `${mins} minutes`;
-  }
-  return `${mins} minute`;
-}
 
 export async function signUpGuest({
   name,
