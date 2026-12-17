@@ -2,10 +2,19 @@
 
 import { TimedConfirmButton } from "@/components/timed-confirm-button";
 import { Button } from "@/components/ui/button";
-import * as Card from "@/components/ui/card";
 import { Download } from "lucide-react";
 
-export function RecoveryCodeDisplay({
+export function RecoveryCodeBox({ recoveryCode }: { recoveryCode: string }) {
+  return (
+    <div className="flex justify-center">
+      <span className="w-fit rounded-md bg-muted px-1.5 py-0.5 text-center font-mono text-xl break-all select-all">
+        {recoveryCode}
+      </span>
+    </div>
+  );
+}
+
+export function RecoveryCodeActions({
   recoveryCode,
   name,
   onDone,
@@ -34,29 +43,20 @@ export function RecoveryCodeDisplay({
     URL.revokeObjectURL(url);
   }
   return (
-    <>
-      <Card.CardContent>
-        <div className="flex justify-center">
-          <span className="w-fit rounded-md bg-muted px-1.5 py-0.5 text-center font-mono text-xl break-all select-all">
-            {recoveryCode}
-          </span>
-        </div>
-      </Card.CardContent>
-      <Card.CardFooter className="flex-col gap-3">
-        <Button
-          variant="outline"
-          onClick={handleDownload}
-          className="w-full cursor-pointer"
-        >
-          <Download />
-          Download .txt file
-        </Button>
-        <TimedConfirmButton
-          label="I've written it down"
-          onConfirm={onDone}
-          className="w-full"
-        />
-      </Card.CardFooter>
-    </>
+    <div className="flex w-full flex-col gap-3">
+      <Button
+        variant="outline"
+        onClick={handleDownload}
+        className="w-full cursor-pointer"
+      >
+        <Download />
+        Download .txt file
+      </Button>
+      <TimedConfirmButton
+        label="I've written it down"
+        onConfirm={onDone}
+        className="w-full"
+      />
+    </div>
   );
 }

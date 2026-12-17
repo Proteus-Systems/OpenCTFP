@@ -1,6 +1,9 @@
 "use client";
 
-import { RecoveryCodeDisplay } from "@/components/auth/recovery-code-display";
+import {
+  RecoveryCodeActions,
+  RecoveryCodeBox,
+} from "@/components/auth/recovery-code-display";
 import { PageHeader } from "@/components/page-header";
 import * as Card from "@/components/ui/card";
 
@@ -23,11 +26,16 @@ export function RecoveryCodeView({
           />
         </Card.CardTitle>
       </Card.CardHeader>
-      <RecoveryCodeDisplay
-        recoveryCode={recoveryCode}
-        name={name}
-        onDone={onDone}
-      />
+      <Card.CardContent>
+        <RecoveryCodeBox recoveryCode={recoveryCode} />
+      </Card.CardContent>
+      <Card.CardFooter>
+        <RecoveryCodeActions
+          recoveryCode={recoveryCode}
+          name={name}
+          onDone={onDone}
+        />
+      </Card.CardFooter>
     </Card.Card>
   );
 }
