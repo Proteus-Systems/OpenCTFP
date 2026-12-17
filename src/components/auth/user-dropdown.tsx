@@ -105,6 +105,7 @@ export function UserDropdown({
             <Dropdown.DropdownMenuItem
               disabled={regenPending}
               onSelect={() => {
+                setNewCode(null);
                 setDialogState("regenerate");
               }}
               className="cursor-pointer"
@@ -159,7 +160,6 @@ export function UserDropdown({
                 recoveryCode={newCode}
                 name={name}
                 onDone={() => {
-                  setNewCode(null);
                   setDialogState(null);
                 }}
               />
