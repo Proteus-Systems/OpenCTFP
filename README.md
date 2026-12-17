@@ -2,7 +2,7 @@
 
 [![Release](https://img.shields.io/github/v/release/Proteus-Systems/OpenCTFP?include_prereleases&label=release)](https://github.com/Proteus-Systems/OpenCTFP/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/pQ5VpdUb4F)
+[![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.openctfp.uk)
 
 Self-hosted CTF platform: per-player Docker instances, signed access, auto flag redemption, live leaderboard and podium reveal.
 
@@ -47,7 +47,7 @@ Full self-hosting docs are coming to **docs.openctfp.uk**.
 
 ## Community
 
-Join the [OpenCTFP Discord](https://discord.gg/pQ5VpdUb4F) to get help with self-hosting, report bugs, suggest features, share your events and follow development.
+Join the [OpenCTFP Discord](https://discord.openctfp.uk) to get help with self-hosting, report bugs, suggest features, share your events and follow development.
 
 - 🐞 Bug reports posted in `#bug-reports` sync straight to GitHub issues
 - 🔒 Found a security issue? Please **don't** post it on Discord or in a public issue. Use [private vulnerability reporting](https://github.com/Proteus-Systems/OpenCTFP/security/advisories/new) instead
