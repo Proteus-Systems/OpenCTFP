@@ -77,7 +77,7 @@ export async function regenerateRecoveryCode(): Promise<RegenerateRecoveryCodeRe
       recoveryCode,
     };
   } catch (err) {
-    console.error(err);
+    console.error("Failed to regenerate recovery code", err);
 
     return {
       success: false,

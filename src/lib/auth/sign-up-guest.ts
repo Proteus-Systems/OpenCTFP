@@ -75,7 +75,9 @@ export async function signUpGuest({
     signInResult = await auth.api.signInAnonymous({
       headers: reqHeaders,
     });
-  } catch {
+  } catch (err) {
+    console.error("Failed to create new guest user", err);
+
     return {
       success: false,
       message: "Failed to create guest account",
@@ -103,14 +105,17 @@ export async function signUpGuest({
 
       return createRecoveryCode(tx, userId);
     });
-  } catch {
+  } catch (err) {
+    console.error("Failed to assign recovery code to new guest", err);
+
     try {
       await db.user.delete({
         where: {
           id: userId,
         },
       });
-    } catch {
+    } catch (err) {
+      console.error("Failed to clean up orphaned guest user", err);
       // clean-up is best effort
     }
     return { success: false, message: "An unexpected error occurred" };
