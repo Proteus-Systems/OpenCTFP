@@ -1,6 +1,7 @@
 import "server-only";
 
 import { isPasswordExpired } from "@/lib/auth/is-password-expired";
+import { guestRecovery } from "@/lib/auth/plugins/recovery";
 import { config } from "@/lib/config";
 import { db } from "@/lib/db";
 import { ac, organiser, owner, player } from "@/lib/permissions";
@@ -30,6 +31,7 @@ export const auth = betterAuth({
     "/admin/stop-impersonating",
     "/sign-in/anonymous",
     "/delete-anonymous-user",
+    "/recovery/sign-in",
   ],
   user: {
     additionalFields: {
@@ -91,6 +93,7 @@ export const auth = betterAuth({
     anonymous({
       disableDeleteAnonymousUser: true,
     }),
+    guestRecovery(),
     nextCookies(),
   ],
 });

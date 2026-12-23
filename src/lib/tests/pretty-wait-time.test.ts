@@ -1,4 +1,4 @@
-import { getPrettyWaitTime } from "@/lib/pretty-wait-time";
+import { getPrettyWaitTime } from "@/lib/utils";
 import { describe, expect, test } from "vitest";
 
 describe("Test getPrettyWaitTime", () => {
