@@ -3,9 +3,9 @@ import "server-only";
 import { createRecoveryCode } from "@/lib/auth/create-recovery-code";
 import { requireUser } from "@/lib/authz";
 import { db } from "@/lib/db";
-import { getPrettyWaitTime } from "@/lib/pretty-wait-time";
 import { getRecoveryRegenerateKey } from "@/lib/rate-limit/keys";
 import { consumeRateLimitFor } from "@/lib/rate-limit/store";
+import { getRetryAfterMessage } from "@/lib/utils";
 
 const RECOVERY_REGENERATE_LIMIT = 5;
 const RECOVERY_REGENERATE_WINDOW_MS = 1000 * 60 * 60;
@@ -42,7 +42,10 @@ export async function regenerateRecoveryCode(): Promise<RegenerateRecoveryCodeRe
   if (!rateLimitResult.allowed) {
     return {
       success: false,
-      message: `You've made too many new recovery codes recently. Please try again in ${getPrettyWaitTime(rateLimitResult.retryAfterMs)}`,
+      message: getRetryAfterMessage({
+        reason: "You've made too many new recovery codes recently",
+        retryAfterMs: rateLimitResult.retryAfterMs,
+      }),
     };
   }
 

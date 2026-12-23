@@ -4,11 +4,11 @@ import { auth } from "@/lib/auth";
 import { createRecoveryCode } from "@/lib/auth/create-recovery-code";
 import { getClientIp } from "@/lib/client-ip";
 import { db } from "@/lib/db";
-import { getPrettyWaitTime } from "@/lib/pretty-wait-time";
 import { getGuestIpKey, GUEST_GLOBAL_KEY } from "@/lib/rate-limit/keys";
 import { consumeRateLimitFor } from "@/lib/rate-limit/store";
 import { getSession } from "@/lib/session";
 import { headers } from "next/headers";
+import { getRetryAfterMessage } from "@/lib/utils";
 
 type Success = {
   success: true;
@@ -52,7 +52,11 @@ export async function signUpGuest({
   if (!consumeClientIpResult.allowed) {
     return {
       success: false,
-      message: `Too many guest accounts have been made from your network recently. Please try again in ${getPrettyWaitTime(consumeClientIpResult.retryAfterMs)}`,
+      message: getRetryAfterMessage({
+        reason:
+          "Too many guest accounts have been made from your network recently",
+        retryAfterMs: consumeClientIpResult.retryAfterMs,
+      }),
     };
   }
 
@@ -65,7 +69,10 @@ export async function signUpGuest({
   if (!consumeGlobalResult.allowed) {
     return {
       success: false,
-      message: `Too many guest accounts have been made recently. Please try again in ${getPrettyWaitTime(consumeGlobalResult.retryAfterMs)}`,
+      message: getRetryAfterMessage({
+        reason: "Too many guest accounts have been made recently",
+        retryAfterMs: consumeGlobalResult.retryAfterMs,
+      }),
     };
   }
 
