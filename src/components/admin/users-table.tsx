@@ -1,5 +1,6 @@
 import "server-only";
 
+import { UserActions } from "@/components/admin/user-actions";
 import { EmptyState } from "@/components/empty-state";
 import { Badge } from "@/components/ui/badge";
 import * as Pagination from "@/components/ui/pagination";
@@ -11,12 +12,12 @@ import {
   type SearchParams,
 } from "@/lib/admin/users-params";
 import { auth } from "@/lib/auth";
+import { db } from "@/lib/db";
 import { isRole } from "@/lib/roles";
+import { getSession } from "@/lib/session";
 import { Check, UsersRound } from "lucide-react";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-
-import { UserActions } from "./user-actions";
 
 function getPaginationPages(currentPage: number, totalPages: number) {
   if (totalPages <= 5) {
@@ -53,6 +54,8 @@ export async function UsersTable({
 }) {
   const { q, page } = parseUsersParams(await searchParams);
 
+  const session = await getSession();
+
   const users = await auth.api.listUsers({
     headers: await headers(),
     query: {
@@ -62,6 +65,47 @@ export async function UsersTable({
       offset: (page - 1) * PAGE_SIZE,
     },
   });
+
+  const userIds = users.users.map((user) => {
+    return user.id;
+  });
+
+  const anonymousUsersQuery = db.user.findMany({
+    select: {
+      id: true,
+    },
+    where: {
+      id: { in: userIds },
+      isAnonymous: true,
+    },
+  });
+
+  const accountsQuery = db.account.findMany({
+    select: {
+      userId: true,
+    },
+    where: {
+      userId: { in: userIds },
+      providerId: "credential",
+    },
+  });
+
+  const [anonymousUsers, accounts] = await Promise.all([
+    anonymousUsersQuery,
+    accountsQuery,
+  ]);
+
+  const anonymousUserIds = new Set(
+    anonymousUsers.map((user) => {
+      return user.id;
+    }),
+  );
+
+  const accountUserIds = new Set(
+    accounts.map((account) => {
+      return account.userId;
+    }),
+  );
 
   const totalPages = Math.ceil(users.total / PAGE_SIZE);
   const paginationPages = getPaginationPages(page, totalPages);
@@ -91,31 +135,56 @@ export async function UsersTable({
           </Table.TableHeader>
 
           <Table.TableBody>
-            {users.users.map((user) => (
-              <Table.TableRow key={user.id}>
-                <Table.TableCell>{user.name}</Table.TableCell>
-                <Table.TableCell>{user.email}</Table.TableCell>
-                <Table.TableCell>
-                  <Badge
-                    variant={user.role === "owner" ? "default" : "secondary"}
-                  >
-                    {user.role ?? "player"}
-                  </Badge>
-                </Table.TableCell>
-                <Table.TableCell>
-                  {new Date(user.createdAt).toLocaleString("en-GB")}
-                </Table.TableCell>
-                <Table.TableCell>{user.banned && <Check />}</Table.TableCell>
-                <Table.TableCell>
-                  <UserActions
-                    name={user.name}
-                    userId={user.id}
-                    role={isRole(user.role) ? user.role : "player"}
-                    banned={user.banned}
-                  />
-                </Table.TableCell>
-              </Table.TableRow>
-            ))}
+            {users.users.map((user) => {
+              const isAnonymous = anonymousUserIds.has(user.id);
+              const isSelf = user.id === session?.user.id;
+
+              return (
+                <Table.TableRow key={user.id}>
+                  <Table.TableCell>{user.name}</Table.TableCell>
+                  <Table.TableCell>
+                    {isAnonymous ? (
+                      <Badge
+                        variant="secondary"
+                        className="font-mono uppercase"
+                      >
+                        Guest account
+                      </Badge>
+                    ) : (
+                      user.email
+                    )}
+                  </Table.TableCell>
+                  <Table.TableCell>
+                    <Badge
+                      variant={user.role === "owner" ? "default" : "secondary"}
+                    >
+                      {user.role ?? "player"}
+                    </Badge>
+                  </Table.TableCell>
+                  <Table.TableCell>
+                    {new Date(user.createdAt).toLocaleString("en-GB")}
+                  </Table.TableCell>
+                  <Table.TableCell>{user.banned && <Check />}</Table.TableCell>
+                  <Table.TableCell>
+                    <UserActions
+                      name={user.name}
+                      userId={user.id}
+                      role={isRole(user.role) ? user.role : "player"}
+                      banned={user.banned}
+                      canResetPassword={
+                        user.role !== "owner" &&
+                        !user.banned &&
+                        accountUserIds.has(user.id) &&
+                        !isSelf
+                      }
+                      canChangeRole={!isAnonymous}
+                      canBan={!isSelf}
+                      canDelete={!isSelf}
+                    />
+                  </Table.TableCell>
+                </Table.TableRow>
+              );
+            })}
           </Table.TableBody>
         </Table.Table>
         <Pagination.Pagination>

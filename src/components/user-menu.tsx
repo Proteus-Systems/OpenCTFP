@@ -1,7 +1,5 @@
-import { LogOutItem } from "@/components/auth/log-out-item";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { UserDropdown } from "@/components/auth/user-dropdown";
 import { Button } from "@/components/ui/button";
-import * as Dropdown from "@/components/ui/dropdown-menu";
 import { getSession } from "@/lib/session";
 import { getInitials } from "@/lib/utils";
 import Link from "next/link";
@@ -21,28 +19,11 @@ export async function UserMenu() {
   const user = session.user;
   const userInitials = getInitials(user.name);
   return (
-    <Dropdown.DropdownMenu>
-      <Dropdown.DropdownMenuTrigger asChild>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="cursor-pointer rounded-full"
-        >
-          <Avatar>
-            <AvatarFallback>{userInitials}</AvatarFallback>
-          </Avatar>
-        </Button>
-      </Dropdown.DropdownMenuTrigger>
-      <Dropdown.DropdownMenuContent align="end" className="min-w-56">
-        <Dropdown.DropdownMenuLabel>
-          <p className="text-base font-medium text-foreground">{user.name}</p>
-          <p className="truncate font-mono text-xs text-muted-foreground">
-            {user.email}
-          </p>
-        </Dropdown.DropdownMenuLabel>
-        <Dropdown.DropdownMenuSeparator />
-        <LogOutItem displayName={user.name} />
-      </Dropdown.DropdownMenuContent>
-    </Dropdown.DropdownMenu>
+    <UserDropdown
+      name={user.name}
+      email={user.email}
+      isAnonymous={user.isAnonymous}
+      userInitials={userInitials}
+    />
   );
 }

@@ -3,6 +3,10 @@
 import { banUser } from "@/lib/admin/ban-user";
 import { changeRole } from "@/lib/admin/change-role";
 import { deleteUser } from "@/lib/admin/delete-user";
+import {
+  resetPassword,
+  type ResetPasswordResult,
+} from "@/lib/admin/reset-password";
 import { unbanUser } from "@/lib/admin/unban-user";
 import { ROLES } from "@/lib/roles";
 import z from "zod";
@@ -10,6 +14,10 @@ import z from "zod";
 const changeRoleSchema = z.object({
   targetId: z.string("must be a valid ID").trim().min(1, "must be a valid ID"),
   newRole: z.enum(ROLES, "must be a valid role"),
+});
+
+const resetPasswordSchema = z.object({
+  targetId: z.string("must be a valid ID").trim().min(1, "must be a valid ID"),
 });
 
 const banUserSchema = z.object({
@@ -40,6 +48,19 @@ export async function changeRoleAction(
     };
   }
   return changeRole(checkResult.data);
+}
+
+export async function resetPasswordAction(
+  params: z.infer<typeof resetPasswordSchema>,
+): Promise<ResetPasswordResult> {
+  const checkResult = resetPasswordSchema.safeParse(params);
+  if (!checkResult.success) {
+    return {
+      success: false,
+      message: checkResult.error.issues[0]?.message ?? "Invalid input",
+    };
+  }
+  return resetPassword(checkResult.data);
 }
 
 export async function banUserAction(params: z.infer<typeof banUserSchema>) {

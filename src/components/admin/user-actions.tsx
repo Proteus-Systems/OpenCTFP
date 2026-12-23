@@ -3,8 +3,10 @@ import {
   banUserAction,
   changeRoleAction,
   deleteUserAction,
+  resetPasswordAction,
   unbanUserAction,
 } from "@/app/admin/users/actions";
+import { TimedConfirmButton } from "@/components/timed-confirm-button";
 import { Button } from "@/components/ui/button";
 import * as Dialog from "@/components/ui/dialog";
 import * as Dropdown from "@/components/ui/dropdown-menu";
@@ -23,11 +25,19 @@ export function UserActions({
   userId,
   role,
   banned,
+  canChangeRole,
+  canResetPassword,
+  canBan,
+  canDelete,
 }: {
   name: string;
   userId: string;
   role: Role;
   banned: boolean | null;
+  canChangeRole: boolean;
+  canResetPassword: boolean;
+  canBan: boolean;
+  canDelete: boolean;
 }) {
   const router = useRouter();
 
@@ -36,10 +46,17 @@ export function UserActions({
   const [roleDialogOpen, setRoleDialogOpen] = useState(false);
   const [selectedRole, setSelectedRole] = useState<Role>(role);
 
+  const [passwordDialogState, setPasswordDialogState] = useState<
+    "confirm" | "password"
+  >("confirm");
+  const [passwordDialogOpen, setPasswordDialogOpen] = useState(false);
+  const [tempPassword, setTempPassword] = useState("");
+
   const [banDialogOpen, setBanDialogOpen] = useState(false);
   const [banReason, setBanReason] = useState("");
 
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+
   return (
     <>
       <Dropdown.DropdownMenu>
@@ -50,34 +67,54 @@ export function UserActions({
           </Button>
         </Dropdown.DropdownMenuTrigger>
         <Dropdown.DropdownMenuContent>
-          <Dropdown.DropdownMenuItem
-            onSelect={() => {
-              setSelectedRole(role);
-              setRoleDialogOpen(true);
-            }}
-            className="cursor-pointer"
-          >
-            Change Role
-          </Dropdown.DropdownMenuItem>
-          <Dropdown.DropdownMenuItem
-            onSelect={() => {
-              setBanReason("");
-              setBanDialogOpen(true);
-            }}
-            className="cursor-pointer text-destructive"
-          >
-            {banned ? "Unban" : "Ban"}
-          </Dropdown.DropdownMenuItem>
-          <Dropdown.DropdownMenuSeparator />
-          <Dropdown.DropdownMenuItem
-            variant="destructive"
-            onSelect={() => {
-              setDeleteDialogOpen(true);
-            }}
-            className="cursor-pointer"
-          >
-            Delete
-          </Dropdown.DropdownMenuItem>
+          {canChangeRole && (
+            <Dropdown.DropdownMenuItem
+              onSelect={() => {
+                setSelectedRole(role);
+                setRoleDialogOpen(true);
+              }}
+              className="cursor-pointer"
+            >
+              Change Role
+            </Dropdown.DropdownMenuItem>
+          )}
+          {canResetPassword && (
+            <Dropdown.DropdownMenuItem
+              onSelect={() => {
+                setPasswordDialogState("confirm");
+                setTempPassword("");
+                setPasswordDialogOpen(true);
+              }}
+              className="cursor-pointer"
+            >
+              Reset password
+            </Dropdown.DropdownMenuItem>
+          )}
+          {canBan && (
+            <Dropdown.DropdownMenuItem
+              onSelect={() => {
+                setBanReason("");
+                setBanDialogOpen(true);
+              }}
+              className="cursor-pointer text-destructive"
+            >
+              {banned ? "Unban" : "Ban"}
+            </Dropdown.DropdownMenuItem>
+          )}
+          {canDelete && (
+            <>
+              <Dropdown.DropdownMenuSeparator />
+              <Dropdown.DropdownMenuItem
+                variant="destructive"
+                onSelect={() => {
+                  setDeleteDialogOpen(true);
+                }}
+                className="cursor-pointer"
+              >
+                Delete
+              </Dropdown.DropdownMenuItem>
+            </>
+          )}
         </Dropdown.DropdownMenuContent>
       </Dropdown.DropdownMenu>
       <Dialog.Dialog open={roleDialogOpen} onOpenChange={setRoleDialogOpen}>
@@ -153,6 +190,97 @@ export function UserActions({
           </Dialog.DialogFooter>
         </Dialog.DialogContent>
       </Dialog.Dialog>
+      <Dialog.Dialog
+        open={passwordDialogOpen}
+        onOpenChange={() => {
+          if (passwordDialogState === "confirm" && !isSaving) {
+            setPasswordDialogOpen(false);
+          }
+        }}
+      >
+        <Dialog.DialogContent
+          showCloseButton={!(passwordDialogState === "password")}
+          onCloseAutoFocus={() => {
+            setTempPassword("");
+          }}
+        >
+          <Dialog.DialogHeader>
+            <Dialog.DialogTitle>Reset password</Dialog.DialogTitle>
+          </Dialog.DialogHeader>
+          <Dialog.DialogDescription>
+            {passwordDialogState === "confirm"
+              ? `Are you sure you want to reset ${name}'s password? They will be
+            logged out of every device and will have to change their password
+            after signing back in.`
+              : `${name}'s new password is shown below, provide it to them. This password will expire in 1 hour.`}
+          </Dialog.DialogDescription>
+          {passwordDialogState === "password" && tempPassword && (
+            <div className="flex justify-center">
+              <code className="w-fit rounded-md bg-muted px-1.5 py-0.5 text-center font-mono text-sm break-all select-all">
+                {tempPassword}
+              </code>
+            </div>
+          )}
+          <Dialog.DialogFooter>
+            {passwordDialogState === "confirm" ? (
+              <>
+                <Dialog.DialogClose asChild>
+                  <Button
+                    variant="outline"
+                    disabled={isSaving}
+                    className="cursor-pointer"
+                  >
+                    Cancel
+                  </Button>
+                </Dialog.DialogClose>
+                <Button
+                  type="submit"
+                  disabled={isSaving}
+                  className="cursor-pointer"
+                  onClick={async () => {
+                    setIsSaving(true);
+                    try {
+                      const result = await resetPasswordAction({
+                        targetId: userId,
+                      });
+
+                      if (result.success) {
+                        setTempPassword(result.tempPassword);
+                        setPasswordDialogState("password");
+                      } else {
+                        toast.error(result.message);
+                      }
+                    } catch {
+                      toast.error(
+                        "An unexpected error occurred, please try again later",
+                      );
+                    } finally {
+                      setIsSaving(false);
+                    }
+                  }}
+                >
+                  {isSaving ? (
+                    <>
+                      <Spinner />
+                      <span>Resetting...</span>
+                    </>
+                  ) : (
+                    "Reset"
+                  )}
+                </Button>
+              </>
+            ) : (
+              <TimedConfirmButton
+                label="Close"
+                onConfirm={() => {
+                  setPasswordDialogOpen(false);
+                  router.refresh();
+                }}
+              />
+            )}
+          </Dialog.DialogFooter>
+        </Dialog.DialogContent>
+      </Dialog.Dialog>
       <Dialog.Dialog open={banDialogOpen} onOpenChange={setBanDialogOpen}>
         <Dialog.DialogContent>
           <Dialog.DialogHeader>
@@ -218,7 +346,7 @@ export function UserActions({
             >
               {isSaving ? (
                 <>
-                  <Spinner />{" "}
+                  <Spinner />
                   <span>{banned ? "Unbanning..." : "Banning..."}</span>
                 </>
               ) : banned ? (
@@ -276,7 +404,8 @@ export function UserActions({
             >
               {isSaving ? (
                 <>
-                  <Spinner /> <span>Deleting...</span>
+                  <Spinner />
+                  <span>Deleting...</span>
                 </>
               ) : (
                 "Delete"

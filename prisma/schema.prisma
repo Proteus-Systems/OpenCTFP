@@ -13,20 +13,24 @@ datasource db {
 }
 
 model User {
-  id                        String    @id
+  id                        String        @id
   name                      String
-  email                     String    @unique
+  email                     String        @unique
   emailVerified             Boolean
   image                     String?
-  createdAt                 DateTime  @db.Timestamptz(3)
-  updatedAt                 DateTime  @db.Timestamptz(3)
+  createdAt                 DateTime      @db.Timestamptz(3)
+  updatedAt                 DateTime      @db.Timestamptz(3)
   sessions                  Session[]
   accounts                  Account[]
   role                      String?
   banned                    Boolean?
   banReason                 String?
-  banExpires                DateTime? @db.Timestamptz(3)
-  hideFromGlobalLeaderboard Boolean   @default(false)
+  banExpires                DateTime?     @db.Timestamptz(3)
+  mustChangePassword        Boolean       @default(false)
+  changePasswordExpiry      DateTime?     @db.Timestamptz(3)
+  hideFromGlobalLeaderboard Boolean       @default(false)
+  isAnonymous               Boolean?
+  recoveryCode              RecoveryCode?
 
   @@map("user")
 }
@@ -92,4 +96,14 @@ model AuditLog {
   @@index([actionType])
   @@index([createdAt])
   @@map("audit_log")
+}
+
+model RecoveryCode {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  codeHash  String   @unique
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@map("recovery_code")
 }
