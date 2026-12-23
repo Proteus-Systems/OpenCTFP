@@ -111,6 +111,15 @@ export function LoginForm() {
             </Link>
           </span>
           <span className="text-center text-sm text-muted-foreground">
+            Have a guest account?{" "}
+            <Link
+              className="transition duration-300 hover:text-foreground hover:underline"
+              href="/recover"
+            >
+              Recover your account
+            </Link>
+          </span>
+          <span className="text-center text-sm text-muted-foreground">
             Forgotten your password? Ask your event organiser for help resetting
             it.
           </span>

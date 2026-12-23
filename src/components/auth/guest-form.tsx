@@ -84,7 +84,7 @@ export function GuestForm() {
             />
           </div>
         </Card.CardContent>
-        <Card.CardFooter className="flex flex-col items-center justify-center gap-3">
+        <Card.CardFooter className="flex flex-col items-center justify-center gap-3 text-center">
           {error && (
             <p role="alert" className="text-destructive">
               {error}
@@ -98,12 +98,21 @@ export function GuestForm() {
             {pending ? "Creating account..." : "Create temporary account"}
           </Button>
           <span className="text-sm text-muted-foreground">
-            Already have an account?{" "}
+            Have a permanent account?{" "}
             <Link
               className="transition duration-300 hover:text-foreground hover:underline"
               href="/login"
             >
               Log in
+            </Link>
+          </span>
+          <span className="text-sm text-muted-foreground">
+            Already have a guest account?{" "}
+            <Link
+              className="transition duration-300 hover:text-foreground hover:underline"
+              href="/recover"
+            >
+              Recover your account
             </Link>
           </span>
         </Card.CardFooter>
