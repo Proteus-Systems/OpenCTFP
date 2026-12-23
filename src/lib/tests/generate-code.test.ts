@@ -1,5 +1,6 @@
-import { generateCode } from "@/lib/codes/generate-code";
 import { describe, expect, test } from "vitest";
+
+import { generateCode } from "@/lib/codes/generate-code";
 
 const CODE_SECTION_REGEX = /^[A-HJ-NP-Z2-9]{4}$/;
 

@@ -1,5 +1,10 @@
 "use client";
 
+import { KeyRound, LogOut } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { toast } from "sonner";
+
 import {
   RecoveryCodeActions,
   RecoveryCodeBox,
@@ -11,10 +16,6 @@ import * as Dialog from "@/components/ui/dialog";
 import * as Dropdown from "@/components/ui/dropdown-menu";
 import { regenerateRecoveryCodeAction } from "@/lib/actions/recovery-code";
 import { signOut } from "@/lib/auth-client";
-import { KeyRound, LogOut } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { toast } from "sonner";
 
 export function UserDropdown({
   name,

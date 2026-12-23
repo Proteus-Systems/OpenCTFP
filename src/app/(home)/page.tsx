@@ -1,7 +1,8 @@
+import Link from "next/link";
+
 import { PageContainer } from "@/components/page-container";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
-import Link from "next/link";
 
 export default function HomePage() {
   return (

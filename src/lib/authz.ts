@@ -1,8 +1,9 @@
 import "server-only";
 
+import { notFound, redirect } from "next/navigation";
+
 import { hasRole, type Role } from "@/lib/roles";
 import { getSession } from "@/lib/session";
-import { notFound, redirect } from "next/navigation";
 
 async function requireLogin() {
   const session = await getSession();

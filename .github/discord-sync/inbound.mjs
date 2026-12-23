@@ -4,20 +4,20 @@
 //  2. New replies in synced posts become issue comments.
 
 import {
-  DEFAULT_TYPE_LABEL,
-  FIXED_TAG,
-  SOURCE_LABEL,
-  TRIAGE_LABEL,
   byId,
+  DEFAULT_TYPE_LABEL,
   discordClient,
   displayName,
   env,
+  FIXED_TAG,
   forGitHub,
   githubClient,
   isDryRun,
   postUrl,
   readMarker,
   snowflakeDate,
+  SOURCE_LABEL,
+  TRIAGE_LABEL,
   truncate,
   writeMarker,
 } from "./lib.mjs";

@@ -1,5 +1,6 @@
-import { GuestForm } from "@/components/auth/guest-form";
 import type { Metadata } from "next";
+
+import { GuestForm } from "@/components/auth/guest-form";
 
 export const metadata: Metadata = {
   title: "Join as guest",

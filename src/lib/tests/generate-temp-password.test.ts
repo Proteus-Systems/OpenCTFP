@@ -1,5 +1,6 @@
-import { generateTempPassword } from "@/lib/admin/generate-temp-password";
 import { describe, expect, test } from "vitest";
+
+import { generateTempPassword } from "@/lib/admin/generate-temp-password";
 
 describe("Test generateTempPassword", () => {
   test("Check returns expected format", { repeats: 1000 }, () => {

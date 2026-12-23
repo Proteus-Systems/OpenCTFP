@@ -1,7 +1,8 @@
+import { Suspense } from "react";
+
 import { PageContainer } from "@/components/page-container";
 import { Skeleton } from "@/components/ui/skeleton";
 import { requireRole } from "@/lib/authz";
-import { Suspense } from "react";
 
 export default function AdminLayout({
   children,

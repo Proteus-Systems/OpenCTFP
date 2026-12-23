@@ -1,7 +1,8 @@
 "use server";
 
-import { recoverGuest, RecoverGuestResult } from "@/lib/auth/recover-guest";
 import z from "zod";
+
+import { recoverGuest, RecoverGuestResult } from "@/lib/auth/recover-guest";
 
 const recoverGuestSchema = z.object({
   code: z

@@ -1,5 +1,7 @@
 import "server-only";
 
+import { headers } from "next/headers";
+
 import { auth } from "@/lib/auth";
 import { createRecoveryCode } from "@/lib/auth/create-recovery-code";
 import { getClientIp } from "@/lib/client-ip";
@@ -7,7 +9,6 @@ import { db } from "@/lib/db";
 import { getGuestIpKey, GUEST_GLOBAL_KEY } from "@/lib/rate-limit/keys";
 import { consumeRateLimitFor } from "@/lib/rate-limit/store";
 import { getSession } from "@/lib/session";
-import { headers } from "next/headers";
 import { getRetryAfterMessage } from "@/lib/utils";
 
 type Success = {

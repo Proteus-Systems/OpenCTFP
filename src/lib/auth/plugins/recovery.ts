@@ -1,11 +1,5 @@
 import "server-only";
 
-import {
-  hashRecoveryCode,
-  normaliseRecoveryCode,
-} from "@/lib/codes/recovery-code";
-import { config } from "@/lib/config";
-import { db } from "@/lib/db";
 import type { BetterAuthPlugin } from "better-auth";
 import {
   APIError,
@@ -14,6 +8,13 @@ import {
 } from "better-auth/api";
 import { setSessionCookie } from "better-auth/cookies";
 import { z } from "zod";
+
+import {
+  hashRecoveryCode,
+  normaliseRecoveryCode,
+} from "@/lib/codes/recovery-code";
+import { config } from "@/lib/config";
+import { db } from "@/lib/db";
 
 const INVALID_RECOVERY = {
   code: "INVALID_RECOVERY_CODE",

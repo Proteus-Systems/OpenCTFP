@@ -1,5 +1,9 @@
 import "server-only";
 
+import { Check, UsersRound } from "lucide-react";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+
 import { UserActions } from "@/components/admin/user-actions";
 import { EmptyState } from "@/components/empty-state";
 import { Badge } from "@/components/ui/badge";
@@ -15,9 +19,6 @@ import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { isRole } from "@/lib/roles";
 import { getSession } from "@/lib/session";
-import { Check, UsersRound } from "lucide-react";
-import { headers } from "next/headers";
-import { redirect } from "next/navigation";
 
 function getPaginationPages(currentPage: number, totalPages: number) {
   if (totalPages <= 5) {

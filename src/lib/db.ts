@@ -1,8 +1,9 @@
 import "server-only";
 
+import { PrismaPg } from "@prisma/adapter-pg";
+
 import { PrismaClient } from "@/generated/prisma/client";
 import { config } from "@/lib/config";
-import { PrismaPg } from "@prisma/adapter-pg";
 
 function createPrismaClient() {
   const adapter = new PrismaPg({ connectionString: config.DATABASE_URL });

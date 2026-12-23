@@ -1,7 +1,8 @@
 "use server";
 
-import { signUpGuest, SignUpGuestResult } from "@/lib/auth/sign-up-guest";
 import z from "zod";
+
+import { signUpGuest, SignUpGuestResult } from "@/lib/auth/sign-up-guest";
 
 const signUpGuestSchema = z.object({
   name: z

@@ -1,9 +1,10 @@
-import { SetupForm } from "@/components/auth/setup-form";
-import { Skeleton } from "@/components/ui/skeleton";
-import { needsSetup } from "@/lib/setup";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+
+import { SetupForm } from "@/components/auth/setup-form";
+import { Skeleton } from "@/components/ui/skeleton";
+import { needsSetup } from "@/lib/setup";
 
 export const metadata: Metadata = {
   title: "Set up",

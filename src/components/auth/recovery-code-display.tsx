@@ -1,8 +1,9 @@
 "use client";
 
+import { Download } from "lucide-react";
+
 import { TimedConfirmButton } from "@/components/timed-confirm-button";
 import { Button } from "@/components/ui/button";
-import { Download } from "lucide-react";
 
 export function RecoveryCodeBox({ recoveryCode }: { recoveryCode: string }) {
   return (

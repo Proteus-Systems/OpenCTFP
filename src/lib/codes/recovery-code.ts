@@ -1,9 +1,10 @@
+import { createHmac } from "node:crypto";
+
 import {
   CODE_ALPHABET,
   generateCode,
   GROUP_SIZE,
 } from "@/lib/codes/generate-code";
-import { createHmac } from "node:crypto";
 
 export const RECOVERY_CODE_GROUPS = 4;
 export const RECOVERY_CODE_LENGTH = RECOVERY_CODE_GROUPS * GROUP_SIZE;

@@ -1,5 +1,6 @@
-import { hasRole, ROLES } from "@/lib/roles";
 import { describe, expect, test } from "vitest";
+
+import { hasRole, ROLES } from "@/lib/roles";
 
 describe("Test roles helper for required owner", () => {
   test.each([

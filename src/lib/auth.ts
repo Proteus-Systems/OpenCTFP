@@ -1,14 +1,15 @@
 import "server-only";
 
+import { APIError, betterAuth } from "better-auth";
+import { prismaAdapter } from "better-auth/adapters/prisma";
+import { nextCookies } from "better-auth/next-js";
+import { admin, anonymous } from "better-auth/plugins";
+
 import { isPasswordExpired } from "@/lib/auth/is-password-expired";
 import { guestRecovery } from "@/lib/auth/plugins/recovery";
 import { config } from "@/lib/config";
 import { db } from "@/lib/db";
 import { ac, organiser, owner, player } from "@/lib/permissions";
-import { APIError, betterAuth } from "better-auth";
-import { prismaAdapter } from "better-auth/adapters/prisma";
-import { nextCookies } from "better-auth/next-js";
-import { admin, anonymous } from "better-auth/plugins";
 
 export const auth = betterAuth({
   appName: "OpenCTFP",
