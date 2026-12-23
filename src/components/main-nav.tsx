@@ -1,9 +1,10 @@
 "use client";
 
-import { links } from "@/lib/nav";
 import { cn } from "cn";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+
+import { links } from "@/lib/nav";
 
 export function MainNav() {
   const pathname = usePathname();

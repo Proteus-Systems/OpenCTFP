@@ -1,10 +1,11 @@
+import Link from "next/link";
+import { Suspense } from "react";
+
 import { MainNav } from "@/components/main-nav";
 import { MobileNav } from "@/components/mobile-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Skeleton } from "@/components/ui/skeleton";
 import { UserMenu } from "@/components/user-menu";
-import Link from "next/link";
-import { Suspense } from "react";
 
 export function SiteHeader() {
   return (

@@ -1,5 +1,7 @@
 "use server";
 
+import z from "zod";
+
 import { banUser } from "@/lib/admin/ban-user";
 import { changeRole } from "@/lib/admin/change-role";
 import { deleteUser } from "@/lib/admin/delete-user";
@@ -9,7 +11,6 @@ import {
 } from "@/lib/admin/reset-password";
 import { unbanUser } from "@/lib/admin/unban-user";
 import { ROLES } from "@/lib/roles";
-import z from "zod";
 
 const changeRoleSchema = z.object({
   targetId: z.string("must be a valid ID").trim().min(1, "must be a valid ID"),

@@ -1,8 +1,9 @@
+import Link from "next/link";
+
 import { UserDropdown } from "@/components/auth/user-dropdown";
 import { Button } from "@/components/ui/button";
 import { getSession } from "@/lib/session";
 import { getInitials } from "@/lib/utils";
-import Link from "next/link";
 
 export async function UserMenu() {
   const session = await getSession();

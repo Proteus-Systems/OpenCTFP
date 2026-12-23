@@ -1,5 +1,6 @@
-import { isPasswordExpired } from "@/lib/auth/is-password-expired";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+
+import { isPasswordExpired } from "@/lib/auth/is-password-expired";
 
 describe("Test isPasswordExpired", () => {
   beforeEach(() => {

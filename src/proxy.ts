@@ -1,5 +1,6 @@
+import { NextResponse, type NextRequest } from "next/server";
+
 import { needsSetup } from "@/lib/setup";
-import { type NextRequest, NextResponse } from "next/server";
 
 export async function proxy(req: NextRequest) {
   if (await needsSetup()) {

@@ -1,5 +1,6 @@
-import { parseUsersParams } from "@/lib/admin/users-params";
 import { describe, expect, test } from "vitest";
+
+import { parseUsersParams } from "@/lib/admin/users-params";
 
 describe("Page field tests", () => {
   test("Check empty returns page 1", () => {

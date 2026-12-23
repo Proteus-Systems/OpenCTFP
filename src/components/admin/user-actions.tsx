@@ -1,4 +1,10 @@
 "use client";
+
+import { MoreHorizontalIcon } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { toast } from "sonner";
+
 import {
   banUserAction,
   changeRoleAction,
@@ -14,11 +20,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import * as RadioGroup from "@/components/ui/radio-group";
 import { Spinner } from "@/components/ui/spinner";
-import { type Role, ROLES } from "@/lib/roles";
-import { MoreHorizontalIcon } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { toast } from "sonner";
+import { ROLES, type Role } from "@/lib/roles";
 
 export function UserActions({
   name,

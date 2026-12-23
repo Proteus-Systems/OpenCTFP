@@ -5,13 +5,14 @@
 //  - Reopening unlocks it and removes the "fixed" tag
 
 import { readFileSync } from "node:fs";
+
 import {
-  FIXED_TAG,
-  SOURCE_LABEL,
   discordClient,
   env,
+  FIXED_TAG,
   isDryRun,
   readMarker,
+  SOURCE_LABEL,
   truncate,
 } from "./lib.mjs";
 

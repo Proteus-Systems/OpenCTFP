@@ -1,10 +1,11 @@
 "use server";
 
+import z from "zod";
+
 import {
   changeTempPassword,
   type ChangeTempPasswordResult,
 } from "@/lib/auth/change-temp-password";
-import z from "zod";
 
 const changeTempPasswordSchema = z
   .object({

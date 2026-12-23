@@ -1,11 +1,12 @@
 "use server";
 
+import { headers } from "next/headers";
+import z from "zod";
+
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { SETUP_LOCK_ID } from "@/lib/locks";
 import { markSetupDone } from "@/lib/setup";
-import { headers } from "next/headers";
-import z from "zod";
 
 const ownerSchema = z.object({
   name: z.string("Invalid name").trim().min(1, "Invalid name"),

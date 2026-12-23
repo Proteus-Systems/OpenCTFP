@@ -1,5 +1,6 @@
-import { getInitials } from "@/lib/utils";
 import { describe, expect, test } from "vitest";
+
+import { getInitials } from "@/lib/utils";
 
 describe("Test getInitials", () => {
   test.each([

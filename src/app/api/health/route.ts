@@ -1,5 +1,6 @@
-import { db } from "@/lib/db";
 import { connection } from "next/server";
+
+import { db } from "@/lib/db";
 
 export async function GET() {
   await connection();

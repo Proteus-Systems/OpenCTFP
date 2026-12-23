@@ -1,3 +1,6 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+
 import { ChangePasswordForm } from "@/components/auth/change-password-form";
 import { LogOutButton } from "@/components/auth/log-out-button";
 import { PageHeader } from "@/components/page-header";
@@ -5,8 +8,6 @@ import * as Card from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { isPasswordExpired } from "@/lib/auth/is-password-expired";
 import { requireFlaggedUser } from "@/lib/authz";
-import type { Metadata } from "next";
-import { Suspense } from "react";
 
 export const metadata: Metadata = {
   title: "Change password",

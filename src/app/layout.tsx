@@ -1,10 +1,11 @@
 import "./globals.css";
 
+import type { Metadata } from "next";
+import { Inter, JetBrains_Mono } from "next/font/google";
+
 import { SiteHeader } from "@/components/site-header";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
-import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
 
 const inter = Inter({
   variable: "--font-inter",

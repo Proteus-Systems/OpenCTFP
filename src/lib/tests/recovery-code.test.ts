@@ -1,9 +1,10 @@
+import { describe, expect, test } from "vitest";
+
 import {
   generateRecoveryCode,
   hashRecoveryCode,
   normaliseRecoveryCode,
 } from "@/lib/codes/recovery-code";
-import { describe, expect, test } from "vitest";
 
 describe("Test normaliseRecoveryCode", () => {
   const VALID_CODE = "ABCD-EFGH-JKMN-PQ23";

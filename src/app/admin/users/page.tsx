@@ -1,9 +1,10 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+
 import { UsersTable, UsersTableSkeleton } from "@/components/admin/users-table";
 import { PageHeader } from "@/components/page-header";
 import { Search } from "@/components/search";
 import type { SearchParams } from "@/lib/admin/users-params";
-import type { Metadata } from "next";
-import { Suspense } from "react";
 
 export const metadata: Metadata = {
   title: "Users",

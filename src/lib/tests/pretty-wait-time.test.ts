@@ -1,5 +1,6 @@
-import { getPrettyWaitTime } from "@/lib/utils";
 import { describe, expect, test } from "vitest";
+
+import { getPrettyWaitTime } from "@/lib/utils";
 
 describe("Test getPrettyWaitTime", () => {
   test("Check less than a minute rounds up", () => {

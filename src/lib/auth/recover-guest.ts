@@ -1,6 +1,11 @@
 import "server-only";
 
+import { APIError } from "better-auth/api";
+import { headers } from "next/headers";
+
+import { auth } from "@/lib/auth";
 import { getClientIp } from "@/lib/client-ip";
+import { db } from "@/lib/db";
 import {
   getRecoverySignInIpKey,
   RECOVERY_SIGN_IN_GLOBAL_KEY,
@@ -8,10 +13,6 @@ import {
 import { consumeRateLimitFor } from "@/lib/rate-limit/store";
 import { getSession } from "@/lib/session";
 import { getRetryAfterMessage } from "@/lib/utils";
-import { headers } from "next/headers";
-import { auth } from "@/lib/auth";
-import { APIError } from "better-auth/api";
-import { db } from "@/lib/db";
 
 export type RecoverGuestResult = {
   success: boolean;
