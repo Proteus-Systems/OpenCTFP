@@ -1,4 +1,4 @@
-"user server";
+"use server";
 
 import { recoverGuest, RecoverGuestResult } from "@/lib/auth/recover-guest";
 import z from "zod";
