@@ -65,8 +65,8 @@ export function GuestForm() {
         <Card.CardHeader>
           <Card.CardTitle>
             <PageHeader
-              title="Create a temporary account"
-              description="A temporary account with no email or password; you'll get a recovery code to get back in from another device"
+              title="Create a guest account"
+              description="A guest account with no email or password; you'll get a recovery code to get back in from another device"
             />
           </Card.CardTitle>
         </Card.CardHeader>
@@ -96,7 +96,7 @@ export function GuestForm() {
             disabled={pending}
             className="w-full cursor-pointer"
           >
-            {pending ? "Creating account..." : "Create temporary account"}
+            {pending ? "Creating account..." : "Create guest account"}
           </Button>
           <span className="text-sm text-muted-foreground">
             Have a permanent account?{" "}

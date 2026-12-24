@@ -64,7 +64,7 @@ body:
     attributes:
       label: Your role when it happened
       options:
-        - Player (temporary account)
+        - Player (guest account)
         - Player (permanent account)
         - Organiser
         - Owner
