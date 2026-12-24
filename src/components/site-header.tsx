@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { Logo } from "@/components/logo";
 import { MainNav } from "@/components/main-nav";
 import { MobileNav } from "@/components/mobile-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -11,9 +12,9 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-2xl">
       <div className="mx-auto grid h-16 max-w-full grid-cols-[1fr_auto_1fr] items-center border-b px-5 py-2">
-        <span className="font-mono text-2xl">
-          <Link href="/">OpenCTFP</Link>
-        </span>
+        <Link href="/" className="flex justify-self-start text-2xl">
+          <Logo />
+        </Link>
         <div>
           <MainNav />
         </div>
