@@ -7,14 +7,14 @@ import { requireRole } from "@/lib/authz";
 import { db } from "@/lib/db";
 import { OWNER_PROTECTION_LOCK_ID } from "@/lib/locks";
 
-type Failure = {
-  success: false;
-  message: string;
-};
-
 type Success = {
   success: true;
   tempPassword: string;
+};
+
+type Failure = {
+  success: false;
+  message: string;
 };
 
 export type ResetPasswordResult = Success | Failure;
