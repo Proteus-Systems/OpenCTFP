@@ -1,6 +1,7 @@
 "use client";
 
-import { KeyRound, LogOut } from "lucide-react";
+import { ArrowUpCircle, KeyRound, LogOut } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -103,17 +104,33 @@ export function UserDropdown({
             )}
           </Dropdown.DropdownMenuLabel>
           {isAnonymous && (
-            <Dropdown.DropdownMenuItem
-              disabled={regenPending}
-              onSelect={() => {
-                setNewCode(null);
-                setDialogState("regenerate");
-              }}
-              className="cursor-pointer"
-            >
-              <KeyRound />
-              New recovery code
-            </Dropdown.DropdownMenuItem>
+            <>
+              <Dropdown.DropdownMenuItem
+                className="cursor-pointer items-start"
+                asChild
+              >
+                <Link href="/upgrade">
+                  <ArrowUpCircle className="mt-0.5" />
+                  <div className="flex flex-col">
+                    <span>Upgrade account</span>
+                    <span className="text-xs text-muted-foreground">
+                      Join the global leaderboard
+                    </span>
+                  </div>
+                </Link>
+              </Dropdown.DropdownMenuItem>
+              <Dropdown.DropdownMenuItem
+                disabled={regenPending}
+                onSelect={() => {
+                  setNewCode(null);
+                  setDialogState("regenerate");
+                }}
+                className="cursor-pointer"
+              >
+                <KeyRound />
+                New recovery code
+              </Dropdown.DropdownMenuItem>
+            </>
           )}
           <Dropdown.DropdownMenuSeparator />
           <Dropdown.DropdownMenuItem
@@ -202,8 +219,9 @@ export function UserDropdown({
               Are you sure you want to log out?
             </Dialog.DialogTitle>
             <Dialog.DialogDescription>
-              If you log out of a guest account your progress will be
-              permanently lost
+              You&apos;ll need your recovery code to get back into this guest
+              account. If you haven&apos;t saved it, create a new one or upgrade
+              your account first
             </Dialog.DialogDescription>
           </Dialog.DialogHeader>
           <Dialog.DialogFooter>
