@@ -93,8 +93,7 @@ export async function resetPassword({
       if (!targetAccount) {
         return {
           success: false,
-          message:
-            "You cannot change the password of a user without a permanent account",
+          message: "You cannot reset the password of a guest account",
         };
       }
 

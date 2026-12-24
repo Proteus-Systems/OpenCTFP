@@ -13,3 +13,7 @@ export const RECOVERY_SIGN_IN_GLOBAL_KEY = "recovery:sign-in:global";
 export function getRecoverySignInIpKey(ip: string): string {
   return `recovery:sign-in:ip:${ip}`;
 }
+
+export function getGuestUpgradeKey(userId: string): string {
+  return `guest:upgrade:user:${userId}`;
+}

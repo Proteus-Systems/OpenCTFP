@@ -47,7 +47,7 @@ export async function changeRole({
       return {
         success: false,
         message:
-          "Temporary accounts can only be players. Ask them to make their account permanent first",
+          "Guest accounts can only be players. Ask them to upgrade to a full account first",
       };
     }
     if (targetUser.role === newRole) {

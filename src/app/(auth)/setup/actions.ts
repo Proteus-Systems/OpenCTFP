@@ -4,21 +4,13 @@ import { headers } from "next/headers";
 import z from "zod";
 
 import { auth } from "@/lib/auth";
+import { credentialsSchema } from "@/lib/auth/credentials-schema";
 import { db } from "@/lib/db";
 import { SETUP_LOCK_ID } from "@/lib/locks";
 import { markSetupDone } from "@/lib/setup";
 
-const ownerSchema = z.object({
+const ownerSchema = credentialsSchema.extend({
   name: z.string("Invalid name").trim().min(1, "Invalid name"),
-  email: z
-    .string("Invalid email")
-    .trim()
-    .toLowerCase()
-    .pipe(z.email("Invalid email")),
-  password: z
-    .string("Invalid password")
-    .min(8, "Password too short")
-    .max(128, "Password too long"),
 });
 
 export async function createOwner(input: {
