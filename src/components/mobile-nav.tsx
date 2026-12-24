@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
+import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import * as Sheet from "@/components/ui/sheet";
@@ -39,7 +40,9 @@ export function MobileNav({ userMenu }: { userMenu: React.ReactNode }) {
           }}
         >
           <Sheet.SheetHeader>
-            <Sheet.SheetTitle>OpenCTFP</Sheet.SheetTitle>
+            <Sheet.SheetTitle>
+              <Logo className="text-xl" />
+            </Sheet.SheetTitle>
           </Sheet.SheetHeader>
           <nav className="flex flex-col gap-5 px-4">
             {links.map((link) => {
