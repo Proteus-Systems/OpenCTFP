@@ -10,8 +10,13 @@ import {
   changeRoleAction,
   deleteUserAction,
   resetPasswordAction,
+  resetRecoveryCodeAction,
   unbanUserAction,
 } from "@/app/admin/users/actions";
+import {
+  RecoveryCodeActions,
+  RecoveryCodeBox,
+} from "@/components/auth/recovery-code-display";
 import { TimedConfirmButton } from "@/components/timed-confirm-button";
 import { Button } from "@/components/ui/button";
 import * as Dialog from "@/components/ui/dialog";
@@ -29,6 +34,7 @@ export function UserActions({
   banned,
   canChangeRole,
   canResetPassword,
+  canResetRecoveryCode,
   canBan,
   canDelete,
 }: {
@@ -38,6 +44,7 @@ export function UserActions({
   banned: boolean | null;
   canChangeRole: boolean;
   canResetPassword: boolean;
+  canResetRecoveryCode: boolean;
   canBan: boolean;
   canDelete: boolean;
 }) {
@@ -53,6 +60,9 @@ export function UserActions({
   >("confirm");
   const [passwordDialogOpen, setPasswordDialogOpen] = useState(false);
   const [tempPassword, setTempPassword] = useState("");
+
+  const [codeDialogOpen, setCodeDialogOpen] = useState(false);
+  const [recoveryCode, setRecoveryCode] = useState<string | null>(null);
 
   const [banDialogOpen, setBanDialogOpen] = useState(false);
   const [banReason, setBanReason] = useState("");
@@ -90,6 +100,17 @@ export function UserActions({
               className="cursor-pointer"
             >
               Reset password
+            </Dropdown.DropdownMenuItem>
+          )}
+          {canResetRecoveryCode && (
+            <Dropdown.DropdownMenuItem
+              onSelect={() => {
+                setCodeDialogOpen(true);
+                setRecoveryCode(null);
+              }}
+              className="cursor-pointer"
+            >
+              Reset recovery code
             </Dropdown.DropdownMenuItem>
           )}
           {canBan && (
@@ -279,6 +300,88 @@ export function UserActions({
                   router.refresh();
                 }}
               />
+            )}
+          </Dialog.DialogFooter>
+        </Dialog.DialogContent>
+      </Dialog.Dialog>
+      <Dialog.Dialog
+        open={codeDialogOpen}
+        onOpenChange={(open) => {
+          if (isSaving || recoveryCode) {
+            return;
+          }
+          setCodeDialogOpen(open);
+        }}
+      >
+        <Dialog.DialogContent
+          showCloseButton={!recoveryCode}
+          onCloseAutoFocus={() => setRecoveryCode(null)}
+        >
+          <Dialog.DialogHeader>
+            <Dialog.DialogTitle>
+              {recoveryCode
+                ? "Code reset successfully"
+                : `Reset ${name}'s recovery code`}
+            </Dialog.DialogTitle>
+          </Dialog.DialogHeader>
+          <Dialog.DialogDescription>
+            {recoveryCode
+              ? `Give this code to ${name}. It won't be shown again.`
+              : `${name}'s current code will stop working and they'll be logged out of every device. They'll need the new code to get back in.`}
+          </Dialog.DialogDescription>
+          {recoveryCode && <RecoveryCodeBox recoveryCode={recoveryCode} />}
+          <Dialog.DialogFooter>
+            {recoveryCode ? (
+              <RecoveryCodeActions
+                recoveryCode={recoveryCode}
+                name={name}
+                label="I've passed it on"
+                onDone={() => setCodeDialogOpen(false)}
+              />
+            ) : (
+              <>
+                <Dialog.DialogClose asChild>
+                  <Button
+                    variant="outline"
+                    disabled={isSaving}
+                    className="cursor-pointer"
+                  >
+                    Cancel
+                  </Button>
+                </Dialog.DialogClose>
+                <Button
+                  type="submit"
+                  onClick={async () => {
+                    setIsSaving(true);
+                    try {
+                      const result = await resetRecoveryCodeAction({
+                        targetId: userId,
+                      });
+                      if (result.success) {
+                        setRecoveryCode(result.recoveryCode);
+                      } else {
+                        toast.error(result.message);
+                      }
+                    } catch {
+                      toast.error(
+                        "An unexpected error occurred, please try again later",
+                      );
+                    } finally {
+                      setIsSaving(false);
+                    }
+                  }}
+                  disabled={isSaving}
+                  className="cursor-pointer"
+                >
+                  {isSaving ? (
+                    <>
+                      <Spinner /> <span>Resetting...</span>
+                    </>
+                  ) : (
+                    "Reset recovery code"
+                  )}
+                </Button>
+              </>
             )}
           </Dialog.DialogFooter>
         </Dialog.DialogContent>

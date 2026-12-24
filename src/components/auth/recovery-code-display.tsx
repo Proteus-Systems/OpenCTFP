@@ -18,10 +18,12 @@ export function RecoveryCodeBox({ recoveryCode }: { recoveryCode: string }) {
 export function RecoveryCodeActions({
   recoveryCode,
   name,
+  label = "I've written it down",
   onDone,
 }: {
   recoveryCode: string;
   name: string;
+  label?: string;
   onDone: () => void;
 }) {
   function handleDownload() {
@@ -53,11 +55,7 @@ export function RecoveryCodeActions({
         <Download />
         Download .txt file
       </Button>
-      <TimedConfirmButton
-        label="I've written it down"
-        onConfirm={onDone}
-        className="w-full"
-      />
+      <TimedConfirmButton label={label} onConfirm={onDone} className="w-full" />
     </div>
   );
 }

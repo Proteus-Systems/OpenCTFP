@@ -9,6 +9,10 @@ import {
   resetPassword,
   type ResetPasswordResult,
 } from "@/lib/admin/reset-password";
+import {
+  resetRecoveryCode,
+  type ResetRecoveryCodeResult,
+} from "@/lib/admin/reset-recovery-code";
 import { unbanUser } from "@/lib/admin/unban-user";
 import { ROLES } from "@/lib/roles";
 
@@ -35,6 +39,10 @@ const unbanUserSchema = z.object({
 });
 
 const deleteUserSchema = z.object({
+  targetId: z.string("must be a valid ID").trim().min(1, "must be a valid ID"),
+});
+
+const resetRecoveryCodeSchema = z.object({
   targetId: z.string("must be a valid ID").trim().min(1, "must be a valid ID"),
 });
 
@@ -97,4 +105,18 @@ export async function deleteUserAction(
     };
   }
   return deleteUser(checkResult.data);
+}
+
+export async function resetRecoveryCodeAction(
+  params: z.infer<typeof resetRecoveryCodeSchema>,
+): Promise<ResetRecoveryCodeResult> {
+  const checkResult = resetRecoveryCodeSchema.safeParse(params);
+  if (!checkResult.success) {
+    return {
+      success: false,
+      message: checkResult.error.issues[0]?.message ?? "Invalid input",
+    };
+  }
+
+  return resetRecoveryCode(checkResult.data);
 }

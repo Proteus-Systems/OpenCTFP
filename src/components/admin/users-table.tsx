@@ -178,6 +178,7 @@ export async function UsersTable({
                         accountUserIds.has(user.id) &&
                         !isSelf
                       }
+                      canResetRecoveryCode={isAnonymous && !user.banned}
                       canChangeRole={!isAnonymous}
                       canBan={!isSelf}
                       canDelete={!isSelf}
