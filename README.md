@@ -58,7 +58,8 @@ Join the [OpenCTFP Discord](https://discord.openctfp.uk) to get help with self-h
 Contributions are welcome! Check the [`good first issue`](https://github.com/Proteus-Systems/OpenCTFP/labels/good%20first%20issue) label, or ask in the Discord.
 
 - Branches: `feature/`, `fix/` or `chore/` + `<issue>-<short-description>`
-- Before opening a PR: `pnpm lint && pnpm typecheck && pnpm test && pnpm format:check`
+- Before opening a PR: `pnpm check`
+- Staged files are linted and formatted automatically when you commit. The hook is set up by `pnpm install`; if it doesn't run, use `pnpm run prepare`
 
 ## License
 
