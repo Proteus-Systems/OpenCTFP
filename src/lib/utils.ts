@@ -41,3 +41,10 @@ export function getRetryAfterMessage({
 }): string {
   return `${reason}. Please try again in ${getPrettyWaitTime(retryAfterMs)}`;
 }
+
+export function getReleaseUrl(version: string) {
+  if (/^v\d+\.\d+\.\d+/.test(version)) {
+    return `https://github.com/Proteus-Systems/OpenCTFP/releases/tag/${version}`;
+  }
+  return null;
+}
