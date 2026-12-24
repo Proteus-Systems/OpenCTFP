@@ -17,6 +17,11 @@ RUN pnpm exec prisma generate
 
 ENV NEXT_TELEMETRY_DISABLED=1
 
+ARG APP_VERSION=dev
+ARG GIT_SHA=unknown
+ENV APP_VERSION=$APP_VERSION
+ENV GIT_SHA=$GIT_SHA
+
 RUN DATABASE_URL=postgresql://build:build@localhost:5432/build \
     BASE_URL=http://localhost:3000 \
     BASE_DOMAIN=localhost \
@@ -41,6 +46,11 @@ COPY prisma ./migrate/prisma
 COPY prisma.config.ts ./migrate/
 
 COPY --chmod=755 docker-entrypoint.sh ./
+
+ARG APP_VERSION=dev
+ARG GIT_SHA=unknown
+ENV APP_VERSION=$APP_VERSION
+ENV GIT_SHA=$GIT_SHA
 
 USER node
 EXPOSE 3000
