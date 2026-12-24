@@ -2,6 +2,7 @@ import "server-only";
 
 import { APIError, betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
+import { createAuthMiddleware, getSessionFromCtx } from "better-auth/api";
 import { nextCookies } from "better-auth/next-js";
 import { admin, anonymous } from "better-auth/plugins";
 
@@ -47,6 +48,23 @@ export const auth = betterAuth({
         required: false,
       },
     },
+  },
+  hooks: {
+    before: createAuthMiddleware(async (ctx) => {
+      if (!(ctx.path === "/sign-up/email" || ctx.path === "/sign-in/email")) {
+        return;
+      }
+
+      const session = await getSessionFromCtx(ctx, { disableRefresh: true });
+      if (session?.user.isAnonymous) {
+        throw new APIError("FORBIDDEN", {
+          message:
+            ctx.path === "/sign-up/email"
+              ? "You're using a guest account. Make it permanent instead of signing up again"
+              : "You're using a guest account. Save your recovery code and log out before logging in to another account",
+        });
+      }
+    }),
   },
   databaseHooks: {
     session: {
