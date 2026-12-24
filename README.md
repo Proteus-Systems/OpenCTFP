@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/brand/openctfp-mark-dark.svg">
+  <img src="public/brand/openctfp-mark-light.svg" alt="" width="96" height="96">
+</picture>
+
 # OpenCTFP
 
 [![Release](https://img.shields.io/github/v/release/Proteus-Systems/OpenCTFP?include_prereleases&label=release)](https://github.com/Proteus-Systems/OpenCTFP/releases)
