@@ -60,7 +60,7 @@ export const auth = betterAuth({
         throw new APIError("FORBIDDEN", {
           message:
             ctx.path === "/sign-up/email"
-              ? "You're using a guest account. Make it permanent instead of signing up again"
+              ? "You're using a guest account. Upgrade it instead of signing up again"
               : "You're using a guest account. Save your recovery code and log out before logging in to another account",
         });
       }

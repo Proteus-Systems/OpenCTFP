@@ -99,7 +99,7 @@ export function GuestForm() {
             {pending ? "Creating account..." : "Create guest account"}
           </Button>
           <span className="text-sm text-muted-foreground">
-            Have a permanent account?{" "}
+            Already have a full account?{" "}
             <Link
               className="transition duration-300 hover:text-foreground hover:underline"
               href="/login"
