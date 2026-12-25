@@ -1,0 +1,21 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource-variable/space-grotesk";
+
+:root {
+  --sl-font: "Inter Variable";
+  --sl-font-mono: "JetBrains Mono Variable";
+  --sl-color-accent-low: #3a1206;
+  --sl-color-accent: #c93a06;
+  --sl-color-accent-high: #ff7a47;
+}
+
+:root[data-theme="light"] {
+  --sl-color-accent-low: #ffd9cc;
+  --sl-color-accent: #c93a06;
+  --sl-color-accent-high: #6b2208;
+}
+
+.hero h1 {
+  font-family: "Space Grotesk Variable", sans-serif;
+}

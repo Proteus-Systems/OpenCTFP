@@ -56,7 +56,7 @@ export default defineConfig({
       components: {
         SiteTitle: "@/components/Logo.astro",
       },
-      customCss: ["@fontsource-variable/space-grotesk"],
+      customCss: ["@/styles/custom.css"],
     }),
   ],
 });
