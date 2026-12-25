@@ -4,29 +4,35 @@ import { defineConfig } from "astro/config";
 
 // https://astro.build/config
 export default defineConfig({
+  site: "https://docs.openctfp.uk",
   integrations: [
     starlight({
-      title: "My Docs",
+      title: "OpenCTFP",
       social: [
         {
           icon: "github",
           label: "GitHub",
-          href: "https://github.com/withastro/starlight",
+          href: "https://github.openctfp.uk",
+        },
+        {
+          icon: "discord",
+          label: "Discord",
+          href: "https://discord.openctfp.uk",
         },
       ],
+      editLink: {
+        baseUrl: "https://github.com/Proteus-Systems/OpenCTFP/edit/main/docs/",
+      },
       sidebar: [
         {
-          label: "Guides",
-          items: [
-            // Each item here is one entry in the navigation menu.
-            { label: "Example Guide", slug: "guides/example" },
-          ],
-        },
-        {
-          label: "Reference",
-          items: [{ autogenerate: { directory: "reference" } }],
+          label: "Getting started",
+          items: [{ autogenerate: { directory: "getting-started" } }],
         },
       ],
+      components: {
+        SiteTitle: "@/components/Logo.astro",
+      },
+      customCss: ["@fontsource-variable/space-grotesk"],
     }),
   ],
 });
