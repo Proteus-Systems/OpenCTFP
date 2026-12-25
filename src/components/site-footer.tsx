@@ -1,4 +1,4 @@
-import { getReleaseUrl } from "@/lib/utils";
+import { getDocsUrl, getReleaseUrl } from "@/lib/utils";
 import { appVersion } from "@/lib/version";
 
 export function SiteFooter() {
@@ -20,6 +20,14 @@ export function SiteFooter() {
           <p>OpenCTFP {appVersion}</p>
         )}
         <div className="flex items-center gap-4">
+          <a
+            href={getDocsUrl()}
+            target="_blank"
+            rel="noreferrer"
+            className="hover:text-foreground"
+          >
+            Docs
+          </a>
           <a
             href="https://github.openctfp.uk"
             target="_blank"

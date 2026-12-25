@@ -49,7 +49,7 @@ Self-hosted CTF platform: per-player Docker instances, signed access, auto flag 
 
 4. Open the platform in your browser and follow the setup wizard to create the owner account
 
-Full self-hosting docs are coming to **docs.openctfp.uk**.
+The docs are at [docs.openctfp.uk](https://docs.openctfp.uk). The self-hosting guide is still being written, so for now follow the steps above.
 
 ## Community
 
