@@ -1,4 +1,4 @@
-FROM node:22-alpine AS base
+FROM --platform=$BUILDPLATFORM node:22-alpine AS base
 RUN npm install -g corepack@latest && corepack enable
 WORKDIR /app
 
@@ -29,7 +29,7 @@ RUN DATABASE_URL=postgresql://build:build@localhost:5432/build \
     INSTANCE_TOKEN_SECRET=0000000000000000000000000000000000000000000000000000000000000000 \
     pnpm build
 
-FROM base AS migrator
+FROM node:22-alpine AS migrator
 WORKDIR /migrate
 RUN npm init -y && npm install prisma@7.10.1 dotenv
 
