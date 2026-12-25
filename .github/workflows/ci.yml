@@ -10,7 +10,36 @@ permissions:
   contents: read
 
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      app: ${{ steps.filter.outputs.app }}
+      docs: ${{ steps.filter.outputs.docs }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Find what changed
+        id: filter
+        uses: dorny/paths-filter@v4
+        with:
+          predicate-quantifier: some-with-excludes
+          filters: |
+            app:
+              - "**"
+              - "!docs/**"
+            docs:
+              - "docs/**"
+              - "pnpm-lock.yaml"
+              - "pnpm-workspace.yaml"
+              - ".github/workflows/ci.yml"
+
   check:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.app != 'false' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -37,3 +66,30 @@ jobs:
 
       - name: Docker build
         run: docker build .
+
+  docs:
+    needs: changes
+    if: ${{ needs.changes.outputs.docs == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Install pnpm, node and packages
+        uses: pnpm/setup@v3
+        with:
+          runtime: node
+          cache: true
+          require-lockfile: true
+
+      - name: Format check
+        run: pnpm exec prettier --check docs
+
+      - name: Lint
+        run: pnpm exec eslint docs
+
+      - name: Checks
+        run: pnpm check:docs
+
+      - name: Build
+        run: pnpm build:docs
