@@ -1,5 +1,7 @@
 export { cn } from "cn";
 
+const BASE_URL_DOCS = "https://docs.openctfp.uk/";
+
 export function getInitials(name: string): string {
   const words = name.trim().split(/\s+/);
 
@@ -47,4 +49,8 @@ export function getReleaseUrl(version: string) {
     return `https://github.com/Proteus-Systems/OpenCTFP/releases/tag/${version}`;
   }
   return null;
+}
+
+export function getDocsUrl(path = ""): string {
+  return new URL(path, BASE_URL_DOCS).toString();
 }
