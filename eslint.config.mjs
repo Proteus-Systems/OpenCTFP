@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    "docs/dist/**",
+    "docs/.astro/**",
   ]),
   {
     plugins: { "unused-imports": unusedImports },

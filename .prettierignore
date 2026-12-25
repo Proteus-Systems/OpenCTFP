@@ -3,3 +3,5 @@ pnpm-workspace.yaml
 .next
 node_modules
 public
+docs/dist
+docs/.astro

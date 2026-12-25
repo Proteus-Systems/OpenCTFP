@@ -1,0 +1,61 @@
+---
+title: OpenCTFP docs
+description: Documentation for OpenCTFP, the open-source platform for hosting capture-the-flag events on your own server.
+template: splash
+hero:
+  tagline: Everything you need to host, run and play CTFs with OpenCTFP.
+  image:
+    alt: OpenCTFP logo
+    dark: ../../assets/openctfp-mark-dark.svg
+    light: ../../assets/openctfp-mark-light.svg
+  actions:
+    - text: Get started
+      link: /getting-started/
+      icon: right-arrow
+    - text: View on GitHub
+      link: https://github.openctfp.uk
+      icon: external
+      variant: minimal
+---
+
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+
+## Finding your way around
+
+<CardGrid>
+  <LinkCard
+    title="Getting started"
+    href="/getting-started/"
+    description="Learn what OpenCTFP is and get it running in about ten minutes."
+  />
+  <LinkCard
+    title="Self-hosting"
+    href="/self-hosting/"
+    description="Install, configure, upgrade and back up your own OpenCTFP server."
+  />
+  <LinkCard
+    title="Running events"
+    href="/running-events/"
+    description="Create events, add challenges and run them on the day."
+  />
+  <LinkCard
+    title="Playing"
+    href="/playing/"
+    description="Join an event, submit flags and look after your account."
+  />
+  <LinkCard
+    title="Writing challenges"
+    href="/writing-challenges/"
+    description="Build your own challenges and package them for OpenCTFP."
+  />
+  <LinkCard
+    title="Contributing"
+    href="/contributing/"
+    description="Set up a development environment and contribute to OpenCTFP."
+  />
+  <LinkCard
+    title="Reference"
+    href="/reference/"
+    description="Look up environment variables, APIs and file formats."
+  />
+</CardGrid>

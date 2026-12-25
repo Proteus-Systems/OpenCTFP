@@ -1,0 +1,95 @@
+---
+import LogoMark from "@/assets/openctfp-mark.svg";
+---
+
+<div class="site-title">
+  <a href="https://openctfp.uk" class="brand">
+    <span class="lift">
+      <LogoMark width="1.4em" height="1.4em" aria-hidden="true" />
+      <span class="wordmark" role="img" aria-label="OpenCTFP">
+        <span class="open">open</span>
+        <span class="ctfp">CTFP</span>
+      </span>
+    </span>
+  </a>
+  <a href="/" class="docs">
+    <span class="lift">Docs</span>
+  </a>
+</div>
+
+<style>
+  .site-title {
+    display: flex;
+    font-family: "Space Grotesk Variable", sans-serif;
+    font-size: var(--sl-text-h4);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  /* The links fill the header's height, so the lift can't move them out from under the cursor. */
+  a {
+    display: flex;
+    align-items: center;
+    height: var(--sl-nav-height);
+    text-decoration: none;
+  }
+
+  .brand {
+    padding-inline-end: 0.25rem;
+    color: var(--sl-color-white);
+  }
+
+  .docs {
+    padding-inline-start: 0.25rem;
+    color: var(--sl-color-text-accent);
+    font-weight: 600;
+  }
+
+  .lift {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+    will-change: transform;
+  }
+
+  a:hover .lift,
+  a:focus-visible .lift {
+    transform: translateY(-0.15rem);
+  }
+
+  /* Draw the focus ring around the content, not the full-height link. */
+  a:focus-visible {
+    outline: none;
+  }
+
+  a:focus-visible .lift {
+    outline: auto;
+    outline-offset: 0.25rem;
+  }
+
+  .lift :global(svg) {
+    flex-shrink: 0;
+  }
+
+  .open {
+    color: var(--sl-color-gray-3);
+    font-weight: 400;
+  }
+
+  .ctfp {
+    font-weight: 700;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lift {
+      transition: none;
+    }
+
+    a:hover .lift,
+    a:focus-visible .lift {
+      transform: none;
+    }
+  }
+</style>

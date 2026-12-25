@@ -1,3 +1,5 @@
+packages:
+  - docs
 allowBuilds:
   "@prisma/engines": true
   esbuild: true
