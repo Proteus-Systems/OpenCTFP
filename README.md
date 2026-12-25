@@ -19,16 +19,16 @@ Self-hosted CTF platform: per-player Docker instances, signed access, auto flag 
 
 - 🐳 Runs from a single Docker image (published to GHCR)
 - 🧙 First-run setup wizard, with no default admin credentials
-
-### **In progress (v0.2.0)**
-
 - 👥 Accounts with owner / organiser / player roles
 - 🛠️ Owner admin: user management, bans, password resets and an audit log
 - 🎟️ Guest accounts for quick sign-up at events, with recovery codes and upgrades to a full account
 
-### **Planned**
+### **In progress (v0.3.0)**
 
 - 🏁 Events and challenges created by organisers, joined with a code
+
+### **Planned**
+
 - 🚩 Per-player signed flags with automatic redemption, hints and scoring
 - 📊 Live leaderboard, event timer, pause/resume
 - 📽️ Projector host mode, first-blood callouts and a podium reveal
