@@ -1,49 +1,38 @@
-# Starlight Starter Kit: Basics
+# OpenCTFP docs
 
-[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
+The source for [docs.openctfp.uk](https://docs.openctfp.uk), built with [Starlight](https://starlight.astro.build).
 
+## Running the docs locally
+
+Run these from the root of the repo, not from `docs/`:
+
+| Command                      | What it does                                         |
+| ---------------------------- | ---------------------------------------------------- |
+| `pnpm install`               | Installs everything, including the docs dependencies |
+| `pnpm dev:docs`              | Starts the docs at `http://localhost:4321`           |
+| `pnpm build:docs`            | Builds the site and checks every internal link       |
+| `pnpm --filter docs preview` | Serves the built site                                |
+| `pnpm check:docs`            | Runs Astro's type checks                             |
+
+Broken links only show up in `pnpm build:docs`, so run it before opening a PR.
+
+## Adding a page
+
+Pages live in `src/content/docs/`, and the file path becomes the URL. For example, `self-hosting/configuration.md` is served at `/self-hosting/configuration/`.
+
+- Use lower case file names with hyphens.
+- Give every page a `title` and a `description`.
+- Set `sidebar.order` to choose where a page appears in its section. New pages are added to the sidebar automatically.
+- Write in British English.
+
+## Features that aren't released yet
+
+The docs are built from `main`, so they can be ahead of the latest release. Add a badge to the heading of anything that hasn't been released:
+
+```md
+### Event :badge[v0.3.0]
+
+### Instance :badge[Planned]
 ```
-pnpm create astro@latest -- --template starlight
-```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro + Starlight project, you'll see the following folders and files:
-
-```
-.
-├── public/
-├── src/
-│   ├── assets/
-│   ├── content/
-│   │   └── docs/
-│   └── content.config.ts
-├── astro.config.mjs
-├── package.json
-└── tsconfig.json
-```
-
-Starlight looks for `.md` or `.mdx` files in the `src/content/docs/` directory. Each file is exposed as a route based on its file name.
-
-Images can be added to `src/assets/` and embedded in Markdown with a relative link.
-
-Static assets, like favicons, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                | Action                                           |
-| :--------------------- | :----------------------------------------------- |
-| `pnpm install`         | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).
+Use the version number if you know which release it's coming in, or `Planned` if you don't. Remove the badge once it's released.

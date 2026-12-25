@@ -1,6 +1,10 @@
 // @ts-check
 import starlight from "@astrojs/starlight";
 import { defineConfig } from "astro/config";
+import headingBadges from "starlight-heading-badges";
+import imageZoom from "starlight-image-zoom";
+import linkValidator from "starlight-links-validator";
+import scrollToTop from "starlight-scroll-to-top";
 
 // https://astro.build/config
 export default defineConfig({
@@ -57,6 +61,7 @@ export default defineConfig({
         SiteTitle: "@/components/Logo.astro",
       },
       customCss: ["@/styles/custom.css"],
+      plugins: [headingBadges(), imageZoom(), linkValidator(), scrollToTop()],
     }),
   ],
 });
