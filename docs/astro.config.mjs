@@ -28,6 +28,30 @@ export default defineConfig({
           label: "Getting started",
           items: [{ autogenerate: { directory: "getting-started" } }],
         },
+        {
+          label: "Self-hosting",
+          items: [{ autogenerate: { directory: "self-hosting" } }],
+        },
+        {
+          label: "Running events",
+          items: [{ autogenerate: { directory: "running-events" } }],
+        },
+        {
+          label: "Playing",
+          items: [{ autogenerate: { directory: "playing" } }],
+        },
+        {
+          label: "Writing challenges",
+          items: [{ autogenerate: { directory: "writing-challenges" } }],
+        },
+        {
+          label: "Contributing",
+          items: [{ autogenerate: { directory: "contributing" } }],
+        },
+        {
+          label: "Reference",
+          items: [{ autogenerate: { directory: "reference" } }],
+        },
       ],
       components: {
         SiteTitle: "@/components/Logo.astro",
