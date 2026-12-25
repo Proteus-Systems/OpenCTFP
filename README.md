@@ -19,16 +19,16 @@ Self-hosted CTF platform: per-player Docker instances, signed access, auto flag 
 
 - 🐳 Runs from a single Docker image (published to GHCR)
 - 🧙 First-run setup wizard, with no default admin credentials
-
-### **In progress (v0.2.0)**
-
 - 👥 Accounts with owner / organiser / player roles
 - 🛠️ Owner admin: user management, bans, password resets and an audit log
 - 🎟️ Guest accounts for quick sign-up at events, with recovery codes and upgrades to a full account
 
-### **Planned**
+### **In progress (v0.3.0)**
 
 - 🏁 Events and challenges created by organisers, joined with a code
+
+### **Planned**
+
 - 🚩 Per-player signed flags with automatic redemption, hints and scoring
 - 📊 Live leaderboard, event timer, pause/resume
 - 📽️ Projector host mode, first-blood callouts and a podium reveal
@@ -39,7 +39,7 @@ Self-hosted CTF platform: per-player Docker instances, signed access, auto flag 
 
 > Requires Docker (or Podman) with Compose.
 
-1. Download `docker-compose.yml` and `env.example` from the [latest release](https://github.com/Proteus-Systems/OpenCTFP/releases)
+1. Download [`docker-compose.yml`](https://github.com/Proteus-Systems/OpenCTFP/releases/latest/download/docker-compose.yml) and [`env.example`](https://github.com/Proteus-Systems/OpenCTFP/releases/latest/download/env.example) from the latest release
 2. Copy `env.example` to `.env` and fill it in
 3. Start it:
 

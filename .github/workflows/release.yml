@@ -6,7 +6,7 @@ on:
       - "v*.*.*"
 
 permissions:
-  contents: read
+  contents: write
   packages: write
 
 jobs:
@@ -40,6 +40,18 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           push: true
+          build-args: |
+            APP_VERSION=${{ github.ref_name }}
+            GIT_SHA=${{ github.sha }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           platforms: linux/amd64,linux/arm64
+
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          cp .env.example env.example
+          if [[ $TAG == *-* ]]; then PRERELEASE="--prerelease"; fi
+          gh release create "$TAG" env.example docker-compose.yml --draft --generate-notes --verify-tag --title "$TAG" $PRERELEASE
