@@ -18,3 +18,5 @@ Dockerfile
 npm-debug.log*
 
 src/generated
+
+docs

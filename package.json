@@ -1,6 +1,5 @@
 {
   "name": "openctfp",
-  "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -17,8 +16,11 @@
     "db:migrate": "prisma migrate dev",
     "db:studio": "prisma studio",
     "db:reset": "prisma migrate reset",
-    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
-    "prepare": "husky"
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm check:docs",
+    "prepare": "husky",
+    "dev:docs": "pnpm --filter docs dev",
+    "build:docs": "pnpm --filter docs build",
+    "check:docs": "pnpm --filter docs check"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
