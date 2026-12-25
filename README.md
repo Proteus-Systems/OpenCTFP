@@ -39,7 +39,7 @@ Self-hosted CTF platform: per-player Docker instances, signed access, auto flag 
 
 > Requires Docker (or Podman) with Compose.
 
-1. Download `docker-compose.yml` and `env.example` from the [latest release](https://github.com/Proteus-Systems/OpenCTFP/releases)
+1. Download [`docker-compose.yml`](https://github.com/Proteus-Systems/OpenCTFP/releases/latest/download/docker-compose.yml) and [`env.example`](https://github.com/Proteus-Systems/OpenCTFP/releases/latest/download/env.example) from the latest release
 2. Copy `env.example` to `.env` and fill it in
 3. Start it:
 
