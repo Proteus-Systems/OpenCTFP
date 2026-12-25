@@ -7,5 +7,3 @@ sidebar:
 ---
 
 The account pages are being written. Joining events and submitting flags will follow in later releases.
-
-[test](/nope/)
