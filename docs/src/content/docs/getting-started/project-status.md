@@ -19,6 +19,13 @@ The project is currently in early alpha. It is fine for testing out, but it is n
 
 ## Released
 
+### v0.2.1: Setup and login fixes
+
+- Accounts can't be created until setup is finished
+- Login and sign-up forms no longer risk putting passwords in the URL
+
+[GitHub release](https://github.com/Proteus-Systems/OpenCTFP/releases/tag/v0.2.1)
+
 ### v0.2.0: Accounts and roles
 
 - Roles
