@@ -22,7 +22,7 @@ services:
       - DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
     labels:
       - traefik.enable=true
-      - traefik.http.routers.platform.rule=Host(`${BASE_DOMAIN}`)
+      - traefik.http.routers.platform.rule=Host(`${PLATFORM_DOMAIN:-${BASE_DOMAIN}}`)
       - traefik.http.routers.platform.entrypoints=web
       - traefik.http.services.platform.loadbalancer.server.port=3000
     volumes:
