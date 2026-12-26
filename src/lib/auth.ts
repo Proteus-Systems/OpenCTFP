@@ -11,6 +11,7 @@ import { guestRecovery } from "@/lib/auth/plugins/recovery";
 import { config } from "@/lib/config";
 import { db } from "@/lib/db";
 import { ac, organiser, owner, player } from "@/lib/permissions";
+import { needsSetup } from "@/lib/setup";
 
 export const auth = betterAuth({
   appName: "OpenCTFP",
@@ -51,6 +52,12 @@ export const auth = betterAuth({
   },
   hooks: {
     before: createAuthMiddleware(async (ctx) => {
+      if (ctx.path === "/sign-up/email" && (await needsSetup())) {
+        throw new APIError("FORBIDDEN", {
+          message: "Finish setting up OpenCTFP before creating accounts",
+        });
+      }
+
       if (!(ctx.path === "/sign-up/email" || ctx.path === "/sign-in/email")) {
         return;
       }
