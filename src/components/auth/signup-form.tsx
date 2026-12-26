@@ -59,7 +59,11 @@ export function SignUpForm() {
 
   return (
     <Card.Card>
-      <form onSubmit={handleSubmit} className="flex flex-col gap-10">
+      <form
+        method="post"
+        onSubmit={handleSubmit}
+        className="flex flex-col gap-10"
+      >
         <Card.CardHeader>
           <Card.CardTitle>
             <PageHeader title="Sign up" description="Create your new account" />
