@@ -9,6 +9,7 @@ import { db } from "@/lib/db";
 import { getGuestIpKey, GUEST_GLOBAL_KEY } from "@/lib/rate-limit/keys";
 import { consumeRateLimitFor } from "@/lib/rate-limit/store";
 import { getSession } from "@/lib/session";
+import { needsSetup } from "@/lib/setup";
 import { getRetryAfterMessage } from "@/lib/utils";
 
 type Success = {
@@ -37,6 +38,13 @@ export async function signUpGuest({
     return {
       success: false,
       message: "You are already logged into an account",
+    };
+  }
+
+  if (await needsSetup()) {
+    return {
+      success: false,
+      message: "Finish setting up OpenCTFP before creating accounts",
     };
   }
 
