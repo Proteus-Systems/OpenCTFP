@@ -11,7 +11,7 @@ For a real event (a classroom, a club night, a server other people connect to), 
 
 :::note
 
-OpenCTFP is in early alpha. Accounts, guest accounts, roles and the owner admin work today; [events](/getting-started/concepts/#event), [challenges](/getting-started/concepts/#challenge) and [instances](/getting-started/concepts/#instance) are still being built. See [Project status](/getting-started/project-status/) for what's ready.
+OpenCTFP is in early alpha, and not everything described in these docs is built yet. See [Project status](/getting-started/project-status/) for what's ready.
 
 :::
 

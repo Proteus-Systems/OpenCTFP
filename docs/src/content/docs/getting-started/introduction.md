@@ -43,11 +43,11 @@ The app doesn’t send any emails so there’s nothing to configure or set up.
 
 ### Coming from CTFd?
 
-OpenCTFP provides a built-in solution to things like per-player instances that require third-party plugins on CTFd. It also has additional features like [host mode](/getting-started/introduction/#host-mode).
+OpenCTFP will provide a built-in solution to things like per-player instances that require third-party plugins on CTFd. It will also have additional features like [host mode](/getting-started/introduction/#host-mode).
 
 ## Where it’s at
 
-The platform is currently in early alpha with only accounts, roles and owner admin working. To see where the development process is currently at, check out the [project status](/getting-started/project-status/).
+The platform is currently in early alpha and not ready for real events yet. To see what works today and what's coming next, check out the [project status](/getting-started/project-status/).
 
 ## Open source
 
