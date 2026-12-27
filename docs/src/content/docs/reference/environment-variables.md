@@ -15,7 +15,7 @@ In the tables, a dash (-) means there's no default. Settings under a **Planned**
 | ------------------ | -------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | `BASE_URL`         | Yes      | -             | The full address of the platform, e.g. `http://ctf.example.com`                                                                 |
 | `BASE_DOMAIN`      | Yes      | -             | The domain used for instance subdomains, and the platform if `PLATFORM_DOMAIN` isn't set, e.g. `ctf.example.net`                |
-| `PLATFORM_DOMAIN`  | No       | `BASE_DOMAIN` | The domain that the platform is hosted on, e.g. `ctf.example.com`. Must match `BASE_URL`. Added in v0.2.2                       |
+| `PLATFORM_DOMAIN`  | No       | `BASE_DOMAIN` | The domain that the platform is hosted on, e.g. `ctf.example.com`. Must match `BASE_URL`                                        |
 | `CLIENT_IP_HEADER` | No       | -             | The header to read a visitor's real IP address from. Set to `cf-connecting-ip` when behind a Cloudflare Tunnel. Added in v0.2.2 |
 | `DATABASE_URL`     | No       | -             | Only needed for `pnpm dev`, as Docker Compose sets it for you                                                                   |
 | `NODE_ENV`         | No       | `development` | The environment that the platform is being run in. Set automatically, so don't add it to `.env`                                 |
