@@ -5,7 +5,7 @@ sidebar:
   order: 3
 ---
 
-This page explains the settings in `.env` and how to change them.
+This page explains the settings in `.env` and how to change them. For a quick list of every setting, read the reference on [environment variables](/reference/environment-variables/).
 
 ## How it works
 
