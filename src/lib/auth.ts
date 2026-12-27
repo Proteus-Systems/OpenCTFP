@@ -32,6 +32,7 @@ export const auth = betterAuth({
     "/admin/set-user-password",
     "/admin/impersonate-user",
     "/admin/stop-impersonating",
+    "/admin/list-users",
     "/sign-in/anonymous",
     "/delete-anonymous-user",
     "/recovery/sign-in",
