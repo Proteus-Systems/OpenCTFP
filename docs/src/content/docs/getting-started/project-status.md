@@ -7,7 +7,7 @@ sidebar:
 
 :::note[Updated for]
 
-`v0.2.0`
+`v0.2.2`
 
 :::
 
@@ -18,6 +18,13 @@ The project is currently in early alpha. It is fine for testing out, but it is n
 :::
 
 ## Released
+
+### v0.2.2: Cloudflare Tunnel support
+
+- Platform can now use a different domain from instances
+- Auth rate limits now work properly behind a Cloudflare Tunnel
+
+[GitHub release](https://github.com/Proteus-Systems/OpenCTFP/releases/tag/v0.2.2)
 
 ### v0.2.1: Setup and login fixes
 
