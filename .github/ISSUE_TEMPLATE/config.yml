@@ -1,5 +1,11 @@
 blank_issues_enabled: false
 contact_links:
-  - name: 🔒 Report a security vulnerability
-    url: https://github.com/Proteus-Systems/OpenCTFP/security/advisories/new
-    about: Please report vulnerabilities privately, not as a public issue.
+  - name: 📖 Read the docs
+    url: https://docs.openctfp.uk
+    about: Guides for installing, configuring and upgrading OpenCTFP.
+  - name: 💬 Ask for help on Discord
+    url: https://discord.openctfp.uk
+    about: Got a question about setting up or using OpenCTFP? Ask in the help channel.
+  - name: 🗺️ See what's planned
+    url: https://github.com/orgs/Proteus-Systems/projects/1
+    about: Check whether your idea is already on the way before suggesting it.
