@@ -126,8 +126,7 @@ export function LoginForm() {
             </Link>
           </span>
           <span className="text-center text-sm text-muted-foreground">
-            Forgotten your password? Ask your event organiser for help resetting
-            it.
+            Forgotten your password? Ask whoever runs this platform to reset it.
           </span>
         </Card.CardFooter>
       </form>
