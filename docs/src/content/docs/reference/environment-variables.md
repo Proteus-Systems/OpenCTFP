@@ -7,17 +7,17 @@ sidebar:
 
 This page is for looking up settings in `.env`. To learn what they mean and how to change them, see [Configuration](/self-hosting/configuration/).
 
-In the tables, a dash (-) means there's no default. Settings marked :badge[Planned] aren't used yet, so you can leave them as they are in `.env.example` unless the table says they are required.
+In the tables, a dash (-) means there's no default. Settings under a **Planned** heading aren't used yet, so you can leave them as they are in `.env.example`.
 
 ## Core
 
-| Name                             | Required | Default       | Example                                                                | What it does                                                                                    |
-| -------------------------------- | -------- | ------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `BASE_URL`                       | Yes      | -             | `http://ctf.example.com`                                               | The full address of the platform                                                                |
-| `BASE_DOMAIN`                    | Yes      | -             | `ctf.example.net`                                                      | The domain used for instance subdomains, and the platform if `PLATFORM_DOMAIN` isn't set        |
-| `PLATFORM_DOMAIN` :badge[v0.2.2] | No       | `BASE_DOMAIN` | `ctf.example.com`                                                      | The domain that the platform is hosted on. Must match `BASE_URL`                                |
-| `DATABASE_URL`                   | No       | -             | `postgresql://openctfp:password@localhost:5432/openctfp?schema=public` | Only needed for `pnpm dev`, as Docker Compose sets it for you                                   |
-| `NODE_ENV`                       | No       | `development` | `production`                                                           | The environment that the platform is being run in. Set automatically, so don't add it to `.env` |
+| Name              | Required | Default       | Example                                                                | What it does                                                                                    |
+| ----------------- | -------- | ------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `BASE_URL`        | Yes      | -             | `http://ctf.example.com`                                               | The full address of the platform                                                                |
+| `BASE_DOMAIN`     | Yes      | -             | `ctf.example.net`                                                      | The domain used for instance subdomains, and the platform if `PLATFORM_DOMAIN` isn't set        |
+| `PLATFORM_DOMAIN` | No       | `BASE_DOMAIN` | `ctf.example.com`                                                      | The domain that the platform is hosted on. Must match `BASE_URL`. Added in v0.2.2               |
+| `DATABASE_URL`    | No       | -             | `postgresql://openctfp:password@localhost:5432/openctfp?schema=public` | Only needed for `pnpm dev`, as Docker Compose sets it for you                                   |
+| `NODE_ENV`        | No       | `development` | `production`                                                           | The environment that the platform is being run in. Set automatically, so don't add it to `.env` |
 
 ## Local database
 
@@ -42,10 +42,10 @@ Set these before starting the platform for the first time, because changing them
 
 ## Secrets
 
-| Name                                    | Required | Default | Example               | What it does                                                                       |
-| --------------------------------------- | -------- | ------- | --------------------- | ---------------------------------------------------------------------------------- |
-| `AUTH_SECRET`                           | Yes      | -       | `<64 hex characters>` | Used for signing logins and hashing recovery codes                                 |
-| `INSTANCE_TOKEN_SECRET` :badge[Planned] | Yes      | -       | `<64 hex characters>` | Will sign instance URLs. Currently unused, but the platform won't start without it |
+| Name                    | Required | Default | Example               | What it does                                                                       |
+| ----------------------- | -------- | ------- | --------------------- | ---------------------------------------------------------------------------------- |
+| `AUTH_SECRET`           | Yes      | -       | `<64 hex characters>` | Used for signing logins and hashing recovery codes                                 |
+| `INSTANCE_TOKEN_SECRET` | Yes      | -       | `<64 hex characters>` | Will sign instance URLs. Currently unused, but the platform won't start without it |
 
 :::caution
 
