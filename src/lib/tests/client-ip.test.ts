@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { getClientIp } from "@/lib/client-ip";
+import { getClientIp } from "@/lib/utils";
 
 describe("Test getClientIp", () => {
   test("Single entry returns that entry", () => {

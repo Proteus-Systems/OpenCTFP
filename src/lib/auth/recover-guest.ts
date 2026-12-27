@@ -4,7 +4,7 @@ import { APIError } from "better-auth/api";
 import { headers } from "next/headers";
 
 import { auth } from "@/lib/auth";
-import { getClientIp } from "@/lib/client-ip";
+import { config } from "@/lib/config";
 import { db } from "@/lib/db";
 import {
   getRecoverySignInIpKey,
@@ -12,7 +12,7 @@ import {
 } from "@/lib/rate-limit/keys";
 import { consumeRateLimitFor } from "@/lib/rate-limit/store";
 import { getSession } from "@/lib/session";
-import { getRetryAfterMessage } from "@/lib/utils";
+import { getClientIp, getRetryAfterMessage } from "@/lib/utils";
 
 export type RecoverGuestResult = {
   success: boolean;
@@ -35,7 +35,7 @@ export async function recoverGuest({
   }
 
   const reqHeaders = await headers();
-  const clientIp = getClientIp(reqHeaders);
+  const clientIp = getClientIp(reqHeaders, config.CLIENT_IP_HEADER);
 
   const consumeClientIpResult = consumeRateLimitFor({
     key: getRecoverySignInIpKey(clientIp),

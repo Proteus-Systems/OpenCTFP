@@ -54,3 +54,31 @@ export function getReleaseUrl(version: string) {
 export function getDocsUrl(path = ""): string {
   return new URL(path, BASE_URL_DOCS).toString();
 }
+
+export function getClientIp(headers: Headers, headerName?: string): string {
+  if (headerName) {
+    const ip = headers.get(headerName)?.trim();
+
+    if (ip) {
+      return ip;
+    }
+  }
+
+  const forwardedForIps = headers.get("x-forwarded-for");
+  if (forwardedForIps) {
+    const ips = forwardedForIps
+      .split(",")
+      .map((ip) => ip.trim())
+      .filter(Boolean);
+    const ip = ips.at(-1);
+    if (ip) {
+      return ip;
+    }
+  }
+  const realIp = headers.get("x-real-ip")?.trim();
+  if (realIp) {
+    return realIp;
+  }
+  // Behind Traefik, x-forwarded-for is always set, so 'unknown' in production means the proxy setup has changed.
+  return "unknown";
+}
