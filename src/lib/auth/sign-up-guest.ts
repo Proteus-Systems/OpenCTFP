@@ -4,13 +4,13 @@ import { headers } from "next/headers";
 
 import { auth } from "@/lib/auth";
 import { createRecoveryCode } from "@/lib/auth/create-recovery-code";
-import { getClientIp } from "@/lib/client-ip";
+import { config } from "@/lib/config";
 import { db } from "@/lib/db";
 import { getGuestIpKey, GUEST_GLOBAL_KEY } from "@/lib/rate-limit/keys";
 import { consumeRateLimitFor } from "@/lib/rate-limit/store";
 import { getSession } from "@/lib/session";
 import { needsSetup } from "@/lib/setup";
-import { getRetryAfterMessage } from "@/lib/utils";
+import { getClientIp, getRetryAfterMessage } from "@/lib/utils";
 
 type Success = {
   success: true;
@@ -50,7 +50,7 @@ export async function signUpGuest({
 
   const reqHeaders = await headers();
 
-  const clientIp = getClientIp(reqHeaders);
+  const clientIp = getClientIp(reqHeaders, config.CLIENT_IP_HEADER);
 
   const consumeClientIpResult = consumeRateLimitFor({
     key: getGuestIpKey(clientIp),

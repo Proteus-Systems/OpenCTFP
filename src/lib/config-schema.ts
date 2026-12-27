@@ -9,6 +9,9 @@ export const envSchema = z.object({
   BASE_DOMAIN: z
     .string("must be a valid string.")
     .min(1, "must be a valid string."),
+  CLIENT_IP_HEADER: z
+    .enum(["cf-connecting-ip"], "must be cf-connecting-ip, or left out.")
+    .optional(),
   ROUTING_MODE: z
     .enum(["subdomain", "port"], "must be subdomain or port.")
     .default("subdomain"),

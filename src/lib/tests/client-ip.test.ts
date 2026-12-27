@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { getClientIp } from "@/lib/client-ip";
+import { getClientIp } from "@/lib/utils";
 
 describe("Test getClientIp", () => {
   test("Single entry returns that entry", () => {
@@ -64,5 +64,36 @@ describe("Test getClientIp", () => {
       "x-real-ip": "192.168.1.1",
     });
     expect(getClientIp(headers)).toBe("1.1.1.1");
+  });
+
+  test("Uses configured header", () => {
+    const headers = new Headers({
+      "cf-connecting-ip": "1.1.1.1",
+      "x-forwarded-for": "2.2.2.2",
+    });
+    expect(getClientIp(headers, "cf-connecting-ip")).toBe("1.1.1.1");
+  });
+
+  test("Falls back when configured header missing", () => {
+    const headers = new Headers({
+      "x-forwarded-for": "2.2.2.2",
+    });
+    expect(getClientIp(headers, "cf-connecting-ip")).toBe("2.2.2.2");
+  });
+
+  test("Falls back when configured header blank", () => {
+    const headers = new Headers({
+      "cf-connecting-ip": "   ",
+      "x-forwarded-for": "2.2.2.2",
+    });
+    expect(getClientIp(headers, "cf-connecting-ip")).toBe("2.2.2.2");
+  });
+
+  test("Ignores additional header when not configured", () => {
+    const headers = new Headers({
+      "cf-connecting-ip": "1.1.1.1",
+      "x-forwarded-for": "2.2.2.2",
+    });
+    expect(getClientIp(headers)).toBe("2.2.2.2");
   });
 });

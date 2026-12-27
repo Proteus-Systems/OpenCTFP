@@ -105,6 +105,11 @@ export const auth = betterAuth({
   },
   advanced: {
     cookiePrefix: "openctfp",
+    ipAddress: {
+      ipAddressHeaders: config.CLIENT_IP_HEADER
+        ? [config.CLIENT_IP_HEADER, "x-forwarded-for"]
+        : undefined,
+    },
   },
   plugins: [
     admin({
