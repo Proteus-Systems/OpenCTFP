@@ -31,12 +31,16 @@ Closes #
 ## Checklist
 
 - [ ] Branch is named `feature/`, `fix/` or `chore/` + `<issue>-<short-description>`
-- [ ] `pnpm lint && pnpm typecheck && pnpm test` pass
-- [ ] `pnpm format:check` passes
+- [ ] `pnpm check` passes
+
+<!-- Delete any of these that don't apply. -->
+
 - [ ] Tests added or updated for new logic
 - [ ] Database changes include a Prisma migration
-- [ ] New env vars are added to `.env.example` and the config schema
-- [ ] Docs updated if behaviour or setup changed
+- [ ] New env vars are in `.env.example`, and in the config schema if the app reads them
+- [ ] README and other repo docs updated if behaviour or setup changed
+- [ ] Docs site changes: `pnpm build:docs` passes (this checks the links)
+- [ ] Last PR before a release: Project status page updated
 
 ## Security review
 
