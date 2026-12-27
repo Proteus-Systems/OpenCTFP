@@ -8,7 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "check": "astro check"
+    "check": "astro check",
+    "check:spelling": "cspell lint --no-progress"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.4",
@@ -24,6 +25,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@cspell/dict-en-gb": "^5.0.41",
+    "cspell": "^10.7.0",
     "typescript": "^5.9.3"
   }
 }

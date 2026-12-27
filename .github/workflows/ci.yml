@@ -91,5 +91,8 @@ jobs:
       - name: Checks
         run: pnpm check:docs
 
+      - name: Spell check
+        run: pnpm check:spelling
+
       - name: Build
         run: pnpm build:docs

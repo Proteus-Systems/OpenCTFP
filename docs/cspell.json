@@ -1,0 +1,26 @@
+{
+  "version": "0.2",
+  "language": "en-GB",
+  "import": ["@cspell/dict-en-gb/cspell-ext.json"],
+  "files": ["src/content/**/*.md", "src/content/**/*.mdx"],
+  "words": ["OpenCTFP", "respawn"],
+  "flagWords": [
+    "color->colour",
+    "colors->colours",
+    "center->centre",
+    "behavior->behaviour",
+    "favorite->favourite",
+    "organize->organise",
+    "organizer->organiser",
+    "organizers->organisers",
+    "customize->customise",
+    "authorize->authorise",
+    "authorization->authorisation"
+  ],
+  "ignoreRegExpList": [
+    "/^(`{3,})[\\s\\S]*?^\\1/gm",
+    "/`[^`\\n]+`/g",
+    "/\\]\\([^)]*\\)/g",
+    "Urls"
+  ]
+}
