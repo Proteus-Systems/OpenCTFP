@@ -36,6 +36,7 @@ export const auth = betterAuth({
     "/sign-in/anonymous",
     "/delete-anonymous-user",
     "/recovery/sign-in",
+    "/change-password",
   ],
   user: {
     additionalFields: {
