@@ -20,6 +20,14 @@ In the tables, a dash (-) means there's no default. Settings under a **Planned**
 | `DATABASE_URL`     | No       | -             | Only needed for `pnpm dev`, as Docker Compose sets it for you                                                                   |
 | `NODE_ENV`         | No       | `development` | The environment that the platform is being run in. Set automatically, so don't add it to `.env`                                 |
 
+:::caution
+
+Only set `CLIENT_IP_HEADER` if visitors can't reach Traefik directly. Otherwise, they can fake their IP address and get around the rate limits.
+
+If you're behind a tunnel and don't set it, all visitors share the same rate limits.
+
+:::
+
 ## Local database
 
 | Name                | Required | Default | What it does                                                                                                      |
