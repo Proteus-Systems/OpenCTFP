@@ -1,6 +1,12 @@
 "use client";
 
-import { ArrowUpCircle, KeyRound, LogOut, Shield } from "lucide-react";
+import {
+  ArrowUpCircle,
+  KeyRound,
+  LogOut,
+  Shield,
+  UserRound,
+} from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -106,6 +112,14 @@ export function UserDropdown({
               </p>
             )}
           </Dropdown.DropdownMenuLabel>
+          {!isAnonymous && (
+            <Dropdown.DropdownMenuItem className="cursor-pointer" asChild>
+              <Link href="/account">
+                <UserRound />
+                Account settings
+              </Link>
+            </Dropdown.DropdownMenuItem>
+          )}
           {hasRole(role, "owner") && (
             <Dropdown.DropdownMenuItem className="cursor-pointer" asChild>
               <Link href="/admin">

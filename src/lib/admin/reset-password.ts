@@ -31,7 +31,7 @@ export async function resetPassword({
     return {
       success: false,
       message:
-        "You cannot change your own password here. Use your profile settings instead.",
+        "You cannot change your own password here. Change it on your account page instead",
     };
   }
 
