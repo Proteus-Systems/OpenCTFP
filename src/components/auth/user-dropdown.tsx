@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpCircle, KeyRound, LogOut } from "lucide-react";
+import { ArrowUpCircle, KeyRound, LogOut, Shield } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -17,15 +17,18 @@ import * as Dialog from "@/components/ui/dialog";
 import * as Dropdown from "@/components/ui/dropdown-menu";
 import { regenerateRecoveryCodeAction } from "@/lib/actions/recovery-code";
 import { signOut } from "@/lib/auth-client";
+import { hasRole } from "@/lib/roles";
 
 export function UserDropdown({
   name,
   email,
+  role,
   isAnonymous,
   userInitials,
 }: {
   name: string;
   email: string;
+  role: string | null | undefined;
   isAnonymous: boolean | null | undefined;
   userInitials: string;
 }) {
@@ -103,6 +106,14 @@ export function UserDropdown({
               </p>
             )}
           </Dropdown.DropdownMenuLabel>
+          {hasRole(role, "owner") && (
+            <Dropdown.DropdownMenuItem className="cursor-pointer" asChild>
+              <Link href="/admin">
+                <Shield />
+                Admin
+              </Link>
+            </Dropdown.DropdownMenuItem>
+          )}
           {isAnonymous && (
             <>
               <Dropdown.DropdownMenuItem

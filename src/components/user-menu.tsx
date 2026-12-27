@@ -23,6 +23,7 @@ export async function UserMenu() {
     <UserDropdown
       name={user.name}
       email={user.email}
+      role={user.role}
       isAnonymous={user.isAnonymous}
       userInitials={userInitials}
     />
