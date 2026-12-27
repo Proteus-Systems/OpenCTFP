@@ -20,7 +20,7 @@ OpenCTFP is in early alpha, and not everything described in these docs is built 
 2. [**Install**](/self-hosting/install/): How to install OpenCTFP on your dedicated device.
 3. [**Configuration**](/self-hosting/configuration/): The settings in the `.env` file and what each one does.
 4. [**First run**](/self-hosting/first-run/): How to set up OpenCTFP for the first time.
-5. [**Backups**](/self-hosting/backups/): How to backup the database and `.env`.
+5. [**Backups**](/self-hosting/backups/): How to back up the database and `.env`.
 6. [**Upgrading**](/self-hosting/upgrading/): How to upgrade to the latest version of OpenCTFP.
 
 Want to set up OpenCTFP in around 10 minutes on your own machine? Check out [Quick start](/getting-started/quick-start/) instead.

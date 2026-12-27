@@ -39,7 +39,7 @@ Port 80 must be free on the device for players to access. Players must be able t
 
 ## Name
 
-You need a domain or local DNS pointed at the host’s IP address. Players will need to type this to access the platform, e.g. ctf.example.com
+You need a domain or local DNS pointed at the host’s IP address. Players will need to type this to access the platform, e.g. `ctf.example.com`.
 
 ## Security
 
