@@ -18,8 +18,8 @@ export default function UsersAdminPage({
   return (
     <>
       <PageHeader title="Users" description="View and manage users here" />
-      <div className="mb-10 flex justify-end">
-        <Search placeholder="Search users by name..." />
+      <div className="mt-4 mb-10 flex justify-end">
+        <Search placeholder="Search by name or email..." />
       </div>
       <Suspense fallback={<UsersTableSkeleton />}>
         <UsersTable searchParams={searchParams} />
