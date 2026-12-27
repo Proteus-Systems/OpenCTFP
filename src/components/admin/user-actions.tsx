@@ -115,11 +115,12 @@ export function UserActions({
           )}
           {canBan && (
             <Dropdown.DropdownMenuItem
+              variant={banned ? "default" : "destructive"}
               onSelect={() => {
                 setBanReason("");
                 setBanDialogOpen(true);
               }}
-              className="cursor-pointer text-destructive"
+              className="cursor-pointer"
             >
               {banned ? "Unban" : "Ban"}
             </Dropdown.DropdownMenuItem>
@@ -422,6 +423,7 @@ export function UserActions({
             </Dialog.DialogClose>
             <Button
               type="submit"
+              variant={banned ? "default" : "destructive"}
               disabled={isSaving}
               className="cursor-pointer"
               onClick={async () => {
@@ -483,6 +485,7 @@ export function UserActions({
             </Dialog.DialogClose>
             <Button
               type="submit"
+              variant="destructive"
               onClick={async () => {
                 setIsSaving(true);
                 try {
