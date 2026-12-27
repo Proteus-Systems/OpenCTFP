@@ -55,7 +55,7 @@ export function RecoverGuestForm() {
           <Card.CardTitle>
             <PageHeader
               title="Recover your guest account"
-              description="Use your recovery code to log in to your guest account. If you've lost your recovery code, ask an organiser for help"
+              description="Use your recovery code to log in to your guest account. If you've lost your recovery code, ask whoever runs this platform for a new one"
             />
           </Card.CardTitle>
         </Card.CardHeader>

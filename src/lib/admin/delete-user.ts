@@ -15,8 +15,7 @@ export async function deleteUser({
   if (actorId === targetId) {
     return {
       success: false,
-      message:
-        "You cannot delete your own account here. Use your profile settings instead.",
+      message: "You cannot delete your own account here.",
     };
   }
 
