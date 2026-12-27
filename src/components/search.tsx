@@ -48,7 +48,7 @@ export function Search({
   }
 
   return (
-    <div className="relative max-w-70">
+    <div className="relative w-full sm:max-w-80">
       <Input
         type="text"
         {...props}
@@ -57,19 +57,21 @@ export function Search({
           setValue(e.target.value);
           debouncedUpdate(e.target.value);
         }}
-        className={cn("pl-10", className)}
+        className={cn("px-10", className)}
       />
       <SearchIcon className="absolute inset-y-0 left-2 my-auto max-w-5 text-muted-foreground" />
-      <Button
-        type="button"
-        variant="ghost"
-        size="icon"
-        aria-label="Clear search field"
-        onClick={clearParams}
-        className="absolute inset-y-0 right-1 my-auto cursor-pointer"
-      >
-        <X className="text-muted-foreground" />
-      </Button>
+      {value && (
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          aria-label="Clear search field"
+          onClick={clearParams}
+          className="absolute inset-y-0 right-1 my-auto cursor-pointer"
+        >
+          <X className="text-muted-foreground" />
+        </Button>
+      )}
     </div>
   );
 }
