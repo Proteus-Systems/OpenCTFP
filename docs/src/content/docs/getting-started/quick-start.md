@@ -78,7 +78,7 @@ Changing `AUTH_SECRET` later logs everyone out and makes every [guest account](/
 
 :::
 
-Everything else in `.env` has sensible defaults, and the comments in the file explain each setting.
+Everything else in `.env` has sensible defaults, [Configuration](/self-hosting/configuration/) explains each setting.
 
 ## 3. Start it
 
