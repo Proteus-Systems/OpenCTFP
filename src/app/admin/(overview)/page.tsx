@@ -5,14 +5,14 @@ import { getReleaseUrl } from "@/lib/utils";
 import { appVersion, gitSha } from "@/lib/version";
 
 export const metadata: Metadata = {
-  title: "Admin",
+  title: "Overview",
 };
 
 export default function AdminPage() {
   const releaseUrl = getReleaseUrl(appVersion);
   return (
     <>
-      <PageHeader title="Admin" className="mb-8" />
+      <PageHeader title="Overview" className="mb-8" />
       <dl className="flex flex-col gap-2 text-sm">
         <div className="flex gap-4">
           <dt className="w-20 text-muted-foreground">Version</dt>
