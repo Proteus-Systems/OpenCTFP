@@ -27,18 +27,18 @@ export function RecoveryCodeView({
           />
         </Card.CardTitle>
       </Card.CardHeader>
-      <Card.CardContent>
+      <Card.CardContent className="flex flex-col items-center gap-4">
         <RecoveryCodeBox recoveryCode={recoveryCode} />
+        <HelpLink
+          label="How recovery codes work"
+          path="/accounts/recovery-codes/"
+        />
       </Card.CardContent>
       <Card.CardFooter>
         <RecoveryCodeActions
           recoveryCode={recoveryCode}
           name={name}
           onDone={onDone}
-        />
-        <HelpLink
-          label="How recovery codes work"
-          path="/accounts/recovery-codes/"
         />
       </Card.CardFooter>
     </Card.Card>
