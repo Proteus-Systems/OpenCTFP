@@ -21,7 +21,7 @@ The least privileged role. The default role for new accounts and the only role g
 
 ## Changing a role
 
-To change someone's role, go to `/admin/users` and open the menu on their row. Click `Change Role`, pick one, then click `Save changes`. The change applies straight away and does not log the user out.
+To change someone's role, go to the [users page](/accounts/managing-users/) and open the menu on their row. Click `Change Role`, pick one, then click `Save changes`. The change applies straight away and does not log the user out.
 
 :::caution
 

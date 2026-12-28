@@ -5,12 +5,13 @@ sidebar:
   order: 2
 ---
 
-Owners manage every user from `/admin/users`. Each action is in the menu at the end of a user's row.
+Owners manage every user from `/admin/users`. To get there, open your user menu (your initials), click `Admin`, then `Users`. Each action is in the menu at the end of a user's row.
 
 ## Finding a user
 
-- Search is by name only, not email.
+- Search users by name or email. Guests can only be found by name.
 - The table shows 25 users per page.
+- Users are listed newest first.
 - Guests have a `Guest account` badge instead of an email.
 - Banned users have a tick in the `Banned` column.
 
@@ -20,7 +21,7 @@ To change a user's role, follow the guide on the [Roles](/accounts/roles/#changi
 
 ## Resetting a password or recovery code
 
-Use `Reset password` or `Reset recovery code` in their menu. Full accounts have passwords, guests have recovery codes.
+Use [`Reset password`](/accounts/resetting-a-password/) or `Reset recovery code` in their menu. Full accounts have passwords, guests have recovery codes.
 
 ## Banning a user
 
