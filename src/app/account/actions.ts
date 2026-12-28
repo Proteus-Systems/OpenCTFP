@@ -5,7 +5,7 @@ import z from "zod";
 import {
   changeOwnPassword,
   type ChangeOwnPasswordResult,
-} from "@/lib/auth/change-own-password";
+} from "@/lib/account/change-own-password";
 
 const changeOwnPasswordSchema = z
   .object({
