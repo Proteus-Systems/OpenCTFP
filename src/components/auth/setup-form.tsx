@@ -5,6 +5,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { createOwner } from "@/app/(auth)/setup/actions";
+import { HelpLink } from "@/components/help-link";
 import { PageHeader } from "@/components/page-header";
 import { PasswordInput } from "@/components/password-input";
 import { Button } from "@/components/ui/button";
@@ -64,7 +65,7 @@ export function SetupForm() {
       <form
         method="post"
         onSubmit={handleSubmit}
-        className="flex flex-col gap-10"
+        className="flex flex-col gap-6"
       >
         <Card.CardHeader>
           <Card.CardTitle>
@@ -136,6 +137,10 @@ export function SetupForm() {
           >
             {pending ? "Creating owner account..." : "Create owner account"}
           </Button>
+          <HelpLink
+            label="Help with first-time setup"
+            path="/self-hosting/first-run/"
+          />
         </Card.CardFooter>
       </form>
     </Card.Card>

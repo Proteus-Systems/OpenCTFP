@@ -5,6 +5,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { upgradeGuestAction } from "@/app/(auth)/upgrade/actions";
+import { HelpLink } from "@/components/help-link";
 import { PageHeader } from "@/components/page-header";
 import { PasswordInput } from "@/components/password-input";
 import { Button } from "@/components/ui/button";
@@ -56,7 +57,7 @@ export function UpgradeGuestForm() {
       <form
         method="post"
         onSubmit={handleSubmit}
-        className="flex flex-col gap-10"
+        className="flex flex-col gap-6"
       >
         <Card.CardHeader>
           <Card.CardTitle>
@@ -124,6 +125,10 @@ export function UpgradeGuestForm() {
           >
             {pending ? "Upgrading..." : "Upgrade account"}
           </Button>
+          <HelpLink
+            label="What changes when you upgrade"
+            path="/accounts/upgrading-a-guest-account/"
+          />
         </Card.CardFooter>
       </form>
     </Card.Card>

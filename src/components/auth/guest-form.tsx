@@ -7,6 +7,7 @@ import { toast } from "sonner";
 
 import { signUpGuestAction } from "@/app/(auth)/guest/actions";
 import { RecoveryCodeView } from "@/components/auth/recovery-code-view";
+import { HelpLink } from "@/components/help-link";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import * as Card from "@/components/ui/card";
@@ -64,7 +65,7 @@ export function GuestForm() {
       <form
         method="post"
         onSubmit={handleSubmit}
-        className="flex flex-col gap-10"
+        className="flex flex-col gap-6"
       >
         <Card.CardHeader>
           <Card.CardTitle>
@@ -105,7 +106,7 @@ export function GuestForm() {
           <span className="text-sm text-muted-foreground">
             Already have a full account?{" "}
             <Link
-              className="transition duration-300 hover:text-foreground hover:underline"
+              className="text-foreground transition duration-300 hover:underline"
               href="/login"
             >
               Log in
@@ -114,12 +115,16 @@ export function GuestForm() {
           <span className="text-sm text-muted-foreground">
             Already have a guest account?{" "}
             <Link
-              className="transition duration-300 hover:text-foreground hover:underline"
+              className="text-foreground transition duration-300 hover:underline"
               href="/recover"
             >
               Recover your account
             </Link>
           </span>
+          <HelpLink
+            label="What guest accounts can do"
+            path="/accounts/guest-accounts/"
+          />
         </Card.CardFooter>
       </form>
     </Card.Card>

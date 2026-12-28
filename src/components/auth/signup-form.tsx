@@ -62,7 +62,7 @@ export function SignUpForm() {
       <form
         method="post"
         onSubmit={handleSubmit}
-        className="flex flex-col gap-10"
+        className="flex flex-col gap-6"
       >
         <Card.CardHeader>
           <Card.CardTitle>
@@ -134,7 +134,7 @@ export function SignUpForm() {
           <span className="text-sm text-muted-foreground">
             Already have an account?{" "}
             <Link
-              className="transition duration-300 hover:text-foreground hover:underline"
+              className="text-foreground transition duration-300 hover:underline"
               href="/login"
             >
               Log in

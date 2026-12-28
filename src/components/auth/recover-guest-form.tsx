@@ -6,6 +6,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { recoverGuestAction } from "@/app/(auth)/recover/actions";
+import { HelpLink } from "@/components/help-link";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import * as Card from "@/components/ui/card";
@@ -49,7 +50,7 @@ export function RecoverGuestForm() {
       <form
         method="post"
         onSubmit={handleSubmit}
-        className="flex flex-col gap-10"
+        className="flex flex-col gap-6"
       >
         <Card.CardHeader>
           <Card.CardTitle>
@@ -93,12 +94,16 @@ export function RecoverGuestForm() {
           <span className="text-sm text-muted-foreground">
             Already have a full account?{" "}
             <Link
-              className="transition duration-300 hover:text-foreground hover:underline"
+              className="text-foreground transition duration-300 hover:underline"
               href="/login"
             >
               Log in
             </Link>
           </span>
+          <HelpLink
+            label="Lost your code?"
+            path="/accounts/recovery-codes/#if-you-lose-your-code"
+          />
         </Card.CardFooter>
       </form>
     </Card.Card>

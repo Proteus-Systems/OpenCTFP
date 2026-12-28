@@ -17,6 +17,7 @@ import {
   RecoveryCodeActions,
   RecoveryCodeBox,
 } from "@/components/auth/recovery-code-display";
+import { HelpLink } from "@/components/help-link";
 import { TimedConfirmButton } from "@/components/timed-confirm-button";
 import { Button } from "@/components/ui/button";
 import * as Dialog from "@/components/ui/dialog";
@@ -238,6 +239,13 @@ export function UserActions({
             after signing back in.`
               : `${name}'s new password is shown below, provide it to them. This password will expire in 1 hour.`}
           </Dialog.DialogDescription>
+          {passwordDialogState === "confirm" && (
+            <HelpLink
+              label="How password resets work"
+              path="/accounts/resetting-a-password/"
+              className="w-fit"
+            />
+          )}
           {passwordDialogState === "password" && tempPassword && (
             <div className="flex justify-center">
               <code className="w-fit rounded-md bg-muted px-1.5 py-0.5 text-center font-mono text-sm break-all select-all">
@@ -330,6 +338,13 @@ export function UserActions({
               ? `Give this code to ${name}. It won't be shown again.`
               : `${name}'s current code will stop working and they'll be logged out of every device. They'll need the new code to get back in.`}
           </Dialog.DialogDescription>
+          {!recoveryCode && (
+            <HelpLink
+              label="How recovery code resets work"
+              path="/accounts/recovery-codes/#resetting-a-guests-code"
+              className="w-fit"
+            />
+          )}
           {recoveryCode && <RecoveryCodeBox recoveryCode={recoveryCode} />}
           <Dialog.DialogFooter>
             {recoveryCode ? (
