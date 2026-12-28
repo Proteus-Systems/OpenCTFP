@@ -4,6 +4,7 @@ import {
   RecoveryCodeActions,
   RecoveryCodeBox,
 } from "@/components/auth/recovery-code-display";
+import { HelpLink } from "@/components/help-link";
 import { PageHeader } from "@/components/page-header";
 import * as Card from "@/components/ui/card";
 
@@ -34,6 +35,10 @@ export function RecoveryCodeView({
           recoveryCode={recoveryCode}
           name={name}
           onDone={onDone}
+        />
+        <HelpLink
+          label="How recovery codes work"
+          path="/accounts/recovery-codes/"
         />
       </Card.CardFooter>
     </Card.Card>

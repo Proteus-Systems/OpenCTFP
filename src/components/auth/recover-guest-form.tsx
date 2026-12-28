@@ -6,6 +6,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { recoverGuestAction } from "@/app/(auth)/recover/actions";
+import { HelpLink } from "@/components/help-link";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import * as Card from "@/components/ui/card";
@@ -99,6 +100,10 @@ export function RecoverGuestForm() {
               Log in
             </Link>
           </span>
+          <HelpLink
+            label="Lost your code?"
+            path="/accounts/recovery-codes/#if-you-lose-your-code"
+          />
         </Card.CardFooter>
       </form>
     </Card.Card>
