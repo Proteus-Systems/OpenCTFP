@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 
+import { HelpLink } from "@/components/help-link";
 import { PageHeader } from "@/components/page-header";
 import { PasswordInput } from "@/components/password-input";
 import { Button } from "@/components/ui/button";
@@ -110,7 +111,7 @@ export function LoginForm() {
           <span className="text-center text-sm text-muted-foreground">
             Don&apos;t have an account?{" "}
             <Link
-              className="transition duration-300 hover:text-foreground hover:underline"
+              className="text-foreground transition duration-300 hover:underline"
               href="/signup"
             >
               Sign up
@@ -119,15 +120,16 @@ export function LoginForm() {
           <span className="text-center text-sm text-muted-foreground">
             Have a guest account?{" "}
             <Link
-              className="transition duration-300 hover:text-foreground hover:underline"
+              className="text-foreground transition duration-300 hover:underline"
               href="/recover"
             >
               Recover your account
             </Link>
           </span>
-          <span className="text-center text-sm text-muted-foreground">
-            Forgotten your password? Ask whoever runs this platform to reset it.
-          </span>
+          <HelpLink
+            label="Forgotten your password?"
+            path="/playing/your-account/#if-you-cant-get-in"
+          />
         </Card.CardFooter>
       </form>
     </Card.Card>

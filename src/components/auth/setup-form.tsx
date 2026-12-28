@@ -5,6 +5,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { createOwner } from "@/app/(auth)/setup/actions";
+import { HelpLink } from "@/components/help-link";
 import { PageHeader } from "@/components/page-header";
 import { PasswordInput } from "@/components/password-input";
 import { Button } from "@/components/ui/button";
@@ -136,6 +137,10 @@ export function SetupForm() {
           >
             {pending ? "Creating owner account..." : "Create owner account"}
           </Button>
+          <HelpLink
+            label="Help with first-time setup"
+            path="/self-hosting/first-run/"
+          />
         </Card.CardFooter>
       </form>
     </Card.Card>
