@@ -7,7 +7,7 @@ sidebar:
 
 :::note[Updated for]
 
-`v0.2.2`
+`v0.2.3`
 
 :::
 
@@ -18,6 +18,15 @@ The project is currently in early alpha. It is fine for testing out, but it is n
 :::
 
 ## Released
+
+### v0.2.3: Account settings and admin improvements
+
+- Users can change their own password
+- Search for users by name or email
+- Navigation bar on the admin pages, and an Admin link in the user menu
+- Clearer help text and delete and ban popups
+
+[GitHub release](https://github.com/Proteus-Systems/OpenCTFP/releases/tag/v0.2.3)
 
 ### v0.2.2: Cloudflare Tunnel support
 

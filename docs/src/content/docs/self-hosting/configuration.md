@@ -31,7 +31,7 @@ Running `docker compose restart` does not re-read `.env`.
 
 The full address of the platform, e.g. `http://ctf.example.com`.
 
-### `PLATFORM_DOMAIN` :badge[v0.2.2]
+### `PLATFORM_DOMAIN`
 
 The domain name of the platform, with no `http://`, port or path. This is optional, and only needed when instances use a different domain, e.g.
 
