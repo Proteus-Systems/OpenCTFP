@@ -49,7 +49,7 @@ export function RecoverGuestForm() {
       <form
         method="post"
         onSubmit={handleSubmit}
-        className="flex flex-col gap-10"
+        className="flex flex-col gap-6"
       >
         <Card.CardHeader>
           <Card.CardTitle>
