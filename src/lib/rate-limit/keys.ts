@@ -17,3 +17,7 @@ export function getRecoverySignInIpKey(ip: string): string {
 export function getGuestUpgradeKey(userId: string): string {
   return `guest:upgrade:user:${userId}`;
 }
+
+export function getPasswordChangeKey(userId: string): string {
+  return `password:change:user:${userId}`;
+}
