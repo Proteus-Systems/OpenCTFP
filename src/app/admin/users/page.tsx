@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { UsersTable, UsersTableSkeleton } from "@/components/admin/users-table";
 import { HelpLink } from "@/components/help-link";
 import { PageHeader } from "@/components/page-header";
+import { RefreshButton } from "@/components/refresh-button";
 import { Search } from "@/components/search";
 import type { SearchParams } from "@/lib/admin/users-params";
 
@@ -24,7 +25,10 @@ export default function UsersAdminPage({
           label="How to manage users"
           path="/accounts/managing-users/"
         />
-        <Search placeholder="Search by name or email..." />
+        <div className="flex items-center gap-2">
+          <Search placeholder="Search by name or email..." />
+          <RefreshButton />
+        </div>
       </div>
       <Suspense fallback={<UsersTableSkeleton />}>
         <UsersTable searchParams={searchParams} />
