@@ -32,4 +32,4 @@ Changing an owner's role locks them out of the admin pages. If you demote yourse
 ## When you can't change a role
 
 - **They're the last active owner**: OpenCTFP requires at least one active owner to function correctly. If you attempt to demote the last active owner, the platform will refuse. Banned owners do not count as active.
-- **They're a guest**: `Change Role` doesn't show in their menu, as guests can only be a player. They need to upgrade to a full account first.
+- **They're a guest**: `Change Role` doesn't show in their menu, as guests can only be a player. They need to [upgrade to a full account](/accounts/upgrading-a-guest-account/) first.

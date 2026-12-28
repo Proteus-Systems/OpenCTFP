@@ -18,7 +18,7 @@ A guest account is an account with just a display name, no email or password, fo
 
 - Have any role except `player`.
 - Log in with an email and password. Use the recovery code to get back in instead.
-- Log in or sign up to another account while using a guest account. Upgrade the guest account to a full account, or save the recovery code and log out first.
+- Log in or sign up to another account while using a guest account. [Upgrade the guest account](/accounts/upgrading-a-guest-account/) to a full account, or save the recovery code and log out first.
 - Appear on the global leaderboard (planned feature).
 - Join more than one event (events arrive in v0.3.0).
 

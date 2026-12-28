@@ -5,7 +5,7 @@ sidebar:
   order: 5
 ---
 
-Guests have no email or password, so this 16-character code is how they get back into their accounts. Full accounts don't have a recovery code and when a guest upgrades their account, their recovery code is deleted.
+Guests have no email or password, so this 16-character code is how they get back into their accounts. Full accounts don't have a recovery code and when a guest [upgrades their account](/accounts/upgrading-a-guest-account/), their recovery code is deleted.
 
 :::note
 
