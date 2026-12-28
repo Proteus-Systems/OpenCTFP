@@ -7,7 +7,7 @@ sidebar:
 
 :::note[Updated for]
 
-`v0.2.3`
+`v0.2.4`
 
 :::
 
@@ -18,6 +18,13 @@ The project is currently in early alpha. It is fine for testing out, but it is n
 :::
 
 ## Released
+
+### v0.2.4: Help links
+
+- Links to the matching docs page on the users page, reset popups and account pages
+- Tidier login, sign-up and guest pages
+
+[GitHub release](https://github.com/Proteus-Systems/OpenCTFP/releases/tag/v0.2.4)
 
 ### v0.2.3: Account settings and admin improvements
 
