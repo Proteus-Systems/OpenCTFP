@@ -21,7 +21,7 @@ To change a user's role, follow the guide on the [Roles](/accounts/roles/#changi
 
 ## Resetting a password or recovery code
 
-Use [`Reset password`](/accounts/resetting-a-password/) or `Reset recovery code` in their menu. Full accounts have passwords, guests have recovery codes.
+Use [`Reset password`](/accounts/resetting-a-password/) or [`Reset recovery code`](/accounts/recovery-codes/#resetting-a-guests-code) in their menu. Full accounts have passwords, guests have recovery codes.
 
 ## Banning a user
 

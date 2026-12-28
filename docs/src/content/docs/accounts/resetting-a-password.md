@@ -35,7 +35,7 @@ Temporary passwords expire 1 hour after they are created. Users must have _chang
 ## When you can't reset a password
 
 - **Banned users**: banned accounts are considered disabled. To reset a banned user's password, you must first unban them.
-- **Guests**: guest accounts don't have passwords. Reset their recovery code instead.
+- **Guests**: guest accounts don't have passwords. [Reset their recovery code](/accounts/recovery-codes/#resetting-a-guests-code) instead.
 - **Your own**: you cannot reset your own password from the admin page. Use your account settings instead. You will need your current password.
 - **Other owners**: you cannot reset another owner's password. They should instead change their own password. If they have forgotten their password, follow [If an owner forgets their password](#if-an-owner-forgets-their-password).
 

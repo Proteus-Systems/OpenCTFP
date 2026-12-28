@@ -11,7 +11,7 @@ A guest account is an account with just a display name, no email or password, fo
 
 1. Go to `/guest`. This is a temporary page. From v0.3.0 players will be prompted to join events as a guest when joining without an account.
 2. Enter a display name (up to 50 characters) and click `Create guest account`.
-3. Save the recovery code with `Download .txt file` or by writing it down. This code is only shown once.
+3. Save the [recovery code](/accounts/recovery-codes/) with `Download .txt file` or by writing it down. This code is only shown once.
 4. Click `I've written it down`, which unlocks after 3 seconds. Users are automatically logged in.
 
 ## What guests can't do
