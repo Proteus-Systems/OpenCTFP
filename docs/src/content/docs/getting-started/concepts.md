@@ -11,7 +11,7 @@ A brief overview of the main concepts used throughout the docs. Many pages will 
 
 ### Owner
 
-A user who has full control over the platform and its users. They have the ability to ban, change roles, reset other users’ passwords and delete user accounts. The first one is created during the setup process. There can be more than one owner, but there must always be at least one active owner.
+A user who has full control over the platform and its users. They have the [ability](/accounts/managing-users/) to ban, change roles, reset other users’ passwords and delete user accounts. The first one is created during the setup process. There can be more than one owner, but there must always be at least one active owner.
 
 ### Organiser :badge[v0.3.0]
 
@@ -43,17 +43,17 @@ Accounts with a name, email and password. They keep their event history and appe
 
 :::note
 
-The email is only a login name; nothing is ever sent to it. If you forget your password, ask an owner to reset it for you.
+The email is only a login name; nothing is ever sent to it. If you forget your password, ask an owner to [reset it](/accounts/resetting-a-password/) for you.
 
 :::
 
 ### Guest account
 
-An account with a display name only, no email. These accounts do not show on the [global leaderboard](/getting-started/concepts/#global-leaderboard) and are linked to only one [event](/getting-started/concepts/#event). They can upgrade to a full account at any time, keeping their history. Guest accounts can only be [players](/getting-started/concepts/#player).
+An account with a display name only, no email. These accounts do not show on the [global leaderboard](/getting-started/concepts/#global-leaderboard) and are linked to only one [event](/getting-started/concepts/#event). They can [upgrade to a full account](/accounts/upgrading-a-guest-account/) at any time, keeping their history. Guest accounts can only be [players](/getting-started/concepts/#player).
 
 :::note
 
-Guests are shown a recovery code once when they create their account, which they should download to get back into their account from another device or if they clear their cookies.
+Guests are shown a [recovery code](/accounts/recovery-codes/) once when they create their account, which they should download to get back into their account from another device or if they clear their cookies.
 
 :::
 

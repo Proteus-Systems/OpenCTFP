@@ -37,6 +37,10 @@ export default defineConfig({
           items: [{ autogenerate: { directory: "self-hosting" } }],
         },
         {
+          label: "Accounts and users",
+          items: [{ autogenerate: { directory: "accounts" } }],
+        },
+        {
           label: "Running events",
           items: [{ autogenerate: { directory: "running-events" } }],
         },

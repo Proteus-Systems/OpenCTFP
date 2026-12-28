@@ -25,8 +25,8 @@ Until an owner exists, anyone who can reach the site can make the first owner ac
 
 ## After setup
 
-Once the initial setup has been completed, the setup page is disabled permanently and will show a `404` error. You will now be able to manage users and roles from the admin pages on your new account.
+Once the initial setup has been completed, the setup page is disabled permanently and will show a `404` error. You will now be able to [manage users and roles](/accounts/managing-users/) from the admin pages on your new account.
 
 ## Add a second owner
 
-Owners' passwords cannot be reset from the admin pages, so if you're the only owner and forget yours, there's no way back in through the site. To add one, have someone you trust sign up, then change their role to owner in the admin pages. Owners have full control, so choose carefully. If you do forget your password, another owner will have to demote you, reset your password and then promote you back to owner once you have reset the temporary password you are given.
+Owners' passwords cannot be reset from the admin pages, so if you're the only owner and forget yours, there's no way back in through the site. To add one, have someone you trust sign up, then change their role to owner in the admin pages. Owners have full control, so choose carefully. If you do forget your password, another owner will have to [reset it for you](/accounts/resetting-a-password/#if-an-owner-forgets-their-password).
