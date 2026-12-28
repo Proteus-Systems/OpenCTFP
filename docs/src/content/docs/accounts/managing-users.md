@@ -57,5 +57,5 @@ This action is irreversible and deletes the user's account permanently. If there
 ## What you can't do
 
 - **Ban or delete yourself**: the options don't show on your user row.
-- **Reset another owner's password**: owners can still ban, delete or demote each other.
+- **Reset another owner's password**: owners can still ban, delete or demote each other. If you must reset another owner's password follow [If an owner forgets their password](/accounts/resetting-a-password/#if-an-owner-forgets-their-password).
 - **Leave the platform with no active owner**: there must always be at least one, so the last active owner can't be demoted, banned or deleted. See [Roles](/accounts/roles/).
