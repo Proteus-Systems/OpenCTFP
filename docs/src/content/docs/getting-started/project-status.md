@@ -24,7 +24,7 @@ The project is currently in early alpha. It is fine for testing out, but it is n
 - Users can change their own password
 - Search for users by name or email
 - Navigation bar on the admin pages, and an Admin link in the user menu
-- Clearer help text and delete and ban popups
+- Clearer help text, and red confirm buttons for deleting and banning users
 
 [GitHub release](https://github.com/Proteus-Systems/OpenCTFP/releases/tag/v0.2.3)
 
