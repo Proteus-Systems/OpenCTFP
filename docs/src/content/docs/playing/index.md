@@ -6,4 +6,4 @@ sidebar:
   order: 0
 ---
 
-Start with [Your account](/playing/your-account) to create an account or get back into one. Joining events and submitting flags will follow in later releases.
+Start with [Your account](/playing/your-account/) to create an account or get back into one. Joining events and submitting flags will follow in later releases.
