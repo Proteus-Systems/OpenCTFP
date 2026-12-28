@@ -25,7 +25,7 @@ export default function UsersAdminPage({
           label="How to manage users"
           path="/accounts/managing-users/"
         />
-        <div className="flex items-center gap-2">
+        <div className="flex w-full items-center gap-2 sm:max-w-90">
           <Search placeholder="Search by name or email..." />
           <RefreshButton />
         </div>
