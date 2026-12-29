@@ -12,25 +12,60 @@ datasource db {
   provider = "postgresql"
 }
 
+enum EventState {
+  DRAFT
+  SCHEDULED
+  LIVE
+  PAUSED
+  ENDED
+  REVEALED
+
+  @@map("event_state")
+}
+
+enum JoinMode {
+  PUBLIC
+  CODE
+
+  @@map("join_mode")
+}
+
+enum HintMode {
+  FREE
+  COST
+
+  @@map("hint_mode")
+}
+
+enum MembershipStatus {
+  ACTIVE
+  KICKED
+  BANNED
+
+  @@map("membership_status")
+}
+
 model User {
-  id                        String        @id
+  id                        String            @id
   name                      String
-  email                     String        @unique
+  email                     String            @unique
   emailVerified             Boolean
   image                     String?
-  createdAt                 DateTime      @db.Timestamptz(3)
-  updatedAt                 DateTime      @db.Timestamptz(3)
+  createdAt                 DateTime          @db.Timestamptz(3)
+  updatedAt                 DateTime          @db.Timestamptz(3)
   sessions                  Session[]
   accounts                  Account[]
   role                      String?
   banned                    Boolean?
   banReason                 String?
-  banExpires                DateTime?     @db.Timestamptz(3)
-  mustChangePassword        Boolean       @default(false)
-  changePasswordExpiry      DateTime?     @db.Timestamptz(3)
-  hideFromGlobalLeaderboard Boolean       @default(false)
+  banExpires                DateTime?         @db.Timestamptz(3)
+  mustChangePassword        Boolean           @default(false)
+  changePasswordExpiry      DateTime?         @db.Timestamptz(3)
+  hideFromGlobalLeaderboard Boolean           @default(false)
   isAnonymous               Boolean?
   recoveryCode              RecoveryCode?
+  events                    Event[]
+  eventMemberships          EventMembership[]
 
   @@map("user")
 }
@@ -106,4 +141,78 @@ model RecoveryCode {
   createdAt DateTime @default(now()) @db.Timestamptz(3)
 
   @@map("recovery_code")
+}
+
+model Event {
+  id                  String            @id @default(uuid())
+  name                String
+  description         String            @default("")
+  organiserId         String
+  organiser           User              @relation(fields: [organiserId], references: [id], onDelete: Restrict)
+  joinCode            String            @unique
+  joinMode            JoinMode          @default(CODE)
+  allowGuests         Boolean           @default(true)
+  maxPlayers          Int?
+  state               EventState        @default(DRAFT)
+  startsAt            DateTime?         @db.Timestamptz(3)
+  endsAt              DateTime?         @db.Timestamptz(3)
+  durationMinutes     Int?
+  pausedAt            DateTime?         @db.Timestamptz(3)
+  totalPausedMs       Int               @default(0)
+  hintMode            HintMode          @default(FREE)
+  freezeMinutes       Int               @default(0)
+  countsTowardsGlobal Boolean           @default(true)
+  signingKey          String
+  archivedAt          DateTime?         @db.Timestamptz(3)
+  createdAt           DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt           DateTime          @updatedAt @db.Timestamptz(3)
+  challenges          Challenge[]
+  eventMemberships    EventMembership[]
+
+  @@index([organiserId])
+  @@map("event")
+}
+
+model Challenge {
+  id          String  @id @default(cuid())
+  eventId     String
+  event       Event   @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  manifestId  String?
+  order       Int
+  title       String
+  description String
+  category    String
+  points      Int
+  hidden      Boolean @default(false)
+  hints       Hint[]
+
+  @@unique([eventId, manifestId])
+  @@map("challenge")
+}
+
+model Hint {
+  id          String    @id @default(cuid())
+  challengeId String
+  challenge   Challenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+  order       Int
+  text        String
+  cost        Int       @default(0)
+
+  @@index([challengeId])
+  @@map("hint")
+}
+
+model EventMembership {
+  id        String           @id @default(cuid())
+  userId    String
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  eventId   String
+  event     Event            @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  joinedAt  DateTime         @default(now()) @db.Timestamptz(3)
+  status    MembershipStatus @default(ACTIVE)
+  finalRank Int?
+
+  @@unique([userId, eventId])
+  @@index([eventId])
+  @@map("event_membership")
 }
