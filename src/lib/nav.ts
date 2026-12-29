@@ -1,4 +1,4 @@
-import { LayoutDashboard, Users, type LucideIcon } from "lucide-react";
+import { Flag, LayoutDashboard, Users, type LucideIcon } from "lucide-react";
 
 export const links = [
   {
@@ -25,5 +25,10 @@ export const adminLinks: SectionLink[] = [
     name: "Users",
     href: "/admin/users",
     icon: Users,
+  },
+  {
+    name: "Events",
+    href: "/admin/events",
+    icon: Flag,
   },
 ];
