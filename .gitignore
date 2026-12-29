@@ -37,3 +37,9 @@ next-env.d.ts
 /src/generated/prisma
 
 .wrangler
+
+# other package managers (this project uses pnpm)
+package-lock.json
+yarn.lock
+bun.lock
+bun.lockb
