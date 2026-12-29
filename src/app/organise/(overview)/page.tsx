@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function OrganisePage() {
   return (
     <>
-      <PageHeader title="Your events" />
+      <PageHeader title="Your events" className="mb-8" />
       <EmptyState
         icon={Flag}
         title="No events yet"
