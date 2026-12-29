@@ -7,10 +7,19 @@ import { config } from "@/lib/config";
 
 function createPrismaClient() {
   const adapter = new PrismaPg({ connectionString: config.DATABASE_URL });
-  return new PrismaClient({ adapter });
+  return new PrismaClient({
+    adapter,
+    omit: {
+      event: {
+        signingKey: true,
+      },
+    },
+  });
 }
 
-const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
+const globalForPrisma = globalThis as unknown as {
+  prisma?: ReturnType<typeof createPrismaClient>;
+};
 
 export const db = globalForPrisma.prisma ?? createPrismaClient();
 
