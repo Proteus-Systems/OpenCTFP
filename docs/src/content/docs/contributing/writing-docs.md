@@ -27,7 +27,7 @@ Docs changes don't require a database or `.env` file.
 - Any pages with components need to be `.mdx` files, e.g. [`development-setup.mdx`](https://github.com/Proteus-Systems/OpenCTFP/blob/main/docs/src/content/docs/contributing/development-setup.mdx).
 - The frontmatter looks like so:
 
-```markdown
+```yaml
 ---
 title: The title of the page
 description: A short description of what the page covers, ending with a full stop.
