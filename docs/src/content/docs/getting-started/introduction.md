@@ -1,6 +1,6 @@
 ---
 title: Introduction
-description: What OpenCTFP is, who it's for and what makes it different
+description: What OpenCTFP is, who it's for and what makes it different.
 sidebar:
   order: 1
 ---

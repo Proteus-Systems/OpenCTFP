@@ -1,6 +1,6 @@
 ---
 title: Managing users
-description: How to manage users and what each action does
+description: How to manage users and what each action does.
 sidebar:
   order: 2
 ---

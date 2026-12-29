@@ -1,6 +1,6 @@
 ---
 title: Guest accounts
-description: What guest accounts are, how to create one and what they can't do
+description: What guest accounts are, how to create one and what they can't do.
 sidebar:
   order: 4
 ---

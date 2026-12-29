@@ -1,6 +1,6 @@
 ---
 title: Roles
-description: What each role can do, how to change someone's role and when you can't
+description: What each role can do, how to change someone's role and when you can't.
 sidebar:
   order: 1
 ---

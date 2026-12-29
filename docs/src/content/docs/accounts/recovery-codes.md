@@ -1,6 +1,6 @@
 ---
 title: Recovery codes
-description: How guests use a recovery code to get back into their account, and what to do if it's lost
+description: How guests use a recovery code to get back into their account, and what to do if it's lost.
 sidebar:
   order: 5
 ---
