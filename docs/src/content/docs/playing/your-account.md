@@ -1,6 +1,6 @@
 ---
 title: Your account
-description: How to create an account, change your password and get back in
+description: How to create an account, change your password and get back in.
 sidebar:
   order: 1
 ---

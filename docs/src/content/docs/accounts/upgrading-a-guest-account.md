@@ -1,6 +1,6 @@
 ---
 title: Upgrading a guest account
-description: How to turn a guest account into a full account and what's kept
+description: How to turn a guest account into a full account and what's kept.
 sidebar:
   order: 6
 ---

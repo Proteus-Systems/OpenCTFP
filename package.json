@@ -6,14 +6,15 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "format": "eslint --fix && prettier --write .",
-    "format:check": "prettier --check .",
+    "format": "eslint --fix && prettier --write . && pnpm db:format",
+    "format:check": "prettier --check . && prisma format --check",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "next typegen && tsc --noEmit",
     "postinstall": "prisma generate",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
+    "db:format": "prisma format",
     "db:studio": "prisma studio",
     "db:reset": "prisma migrate reset",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm check:docs && pnpm check:spelling",
@@ -72,7 +73,8 @@
       "eslint --fix",
       "prettier --write"
     ],
-    "!(*.{js,mjs,ts,tsx})": "prettier --write --ignore-unknown"
+    "!(*.{js,mjs,ts,tsx})": "prettier --write --ignore-unknown",
+    "*.prisma": "prisma format --schema"
   },
   "packageManager": "pnpm@12.21.0"
 }

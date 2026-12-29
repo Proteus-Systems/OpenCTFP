@@ -3,7 +3,17 @@
   "language": "en-GB",
   "import": ["@cspell/dict-en-gb/cspell-ext.json"],
   "files": ["src/content/**/*.md", "src/content/**/*.mdx"],
-  "words": ["OpenCTFP", "respawn", "popup", "popups"],
+  "words": [
+    "OpenCTFP",
+    "respawn",
+    "popup",
+    "popups",
+    "hoster",
+    "hosters",
+    "linted",
+    "frontmatter",
+    "GHCR"
+  ],
   "flagWords": [
     "color->colour",
     "colors->colours",

@@ -1,6 +1,6 @@
 ---
 title: Concepts
-description: A glossary of the terminology used across the documentation
+description: A glossary of the terminology used across the documentation.
 sidebar:
   order: 2
 ---

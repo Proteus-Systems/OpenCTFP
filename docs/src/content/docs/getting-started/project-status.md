@@ -1,6 +1,6 @@
 ---
 title: Project status
-description: The current status of the OpenCTFP project and upcoming changes
+description: The current status of the OpenCTFP project and upcoming changes.
 sidebar:
   order: 4
 ---

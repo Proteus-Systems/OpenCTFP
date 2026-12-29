@@ -1,6 +1,6 @@
 ---
 title: Accounts and users
-description: How accounts, roles and guests work, and where to find each guide
+description: How accounts, roles and guests work, and where to find each guide.
 sidebar:
   label: Overview
   order: 0

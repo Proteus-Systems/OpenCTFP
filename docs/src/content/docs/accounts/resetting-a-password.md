@@ -1,6 +1,6 @@
 ---
 title: Resetting a password
-description: How to reset a user's password
+description: How to reset a user's password.
 sidebar:
   order: 3
 ---
