@@ -53,12 +53,12 @@ export default defineConfig({
           items: [{ autogenerate: { directory: "writing-challenges" } }],
         },
         {
-          label: "Contributing",
-          items: [{ autogenerate: { directory: "contributing" } }],
-        },
-        {
           label: "Reference",
           items: [{ autogenerate: { directory: "reference" } }],
+        },
+        {
+          label: "Contributing",
+          items: [{ autogenerate: { directory: "contributing" } }],
         },
       ],
       components: {

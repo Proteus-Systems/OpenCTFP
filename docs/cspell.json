@@ -11,7 +11,8 @@
     "hoster",
     "hosters",
     "linted",
-    "frontmatter"
+    "frontmatter",
+    "GHCR"
   ],
   "flagWords": [
     "color->colour",
