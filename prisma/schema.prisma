@@ -64,7 +64,8 @@ model User {
   hideFromGlobalLeaderboard Boolean           @default(false)
   isAnonymous               Boolean?
   recoveryCode              RecoveryCode?
-  events                    Event[]
+  events                    Event[]           @relation("EventOrganiser")
+  createdEvents             Event[]           @relation("EventCreator")
   eventMemberships          EventMembership[]
 
   @@map("user")
@@ -148,7 +149,9 @@ model Event {
   name                String
   description         String            @default("")
   organiserId         String
-  organiser           User              @relation(fields: [organiserId], references: [id], onDelete: Restrict)
+  organiser           User              @relation("EventOrganiser", fields: [organiserId], references: [id], onDelete: Restrict)
+  createdById         String?
+  createdBy           User?             @relation("EventCreator", fields: [createdById], references: [id], onDelete: SetNull)
   joinCode            String            @unique
   joinMode            JoinMode          @default(CODE)
   allowGuests         Boolean           @default(true)
@@ -170,6 +173,7 @@ model Event {
   eventMemberships    EventMembership[]
 
   @@index([organiserId])
+  @@index([createdById])
   @@map("event")
 }
 
