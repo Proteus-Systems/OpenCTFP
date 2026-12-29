@@ -1,0 +1,101 @@
+import Link from "next/link";
+
+import { Badge } from "@/components/ui/badge";
+import { Skeleton } from "@/components/ui/skeleton";
+import * as Table from "@/components/ui/table";
+import type { listOwnEvents } from "@/lib/events/list-own-events";
+
+type EventListItem = Awaited<ReturnType<typeof listOwnEvents>>[number];
+
+export function EventsTable({
+  events,
+  showOrganiser = false,
+}: {
+  events: EventListItem[];
+  showOrganiser?: boolean;
+}) {
+  return (
+    <Table.Table>
+      <Table.TableHeader>
+        <Table.TableRow>
+          <Table.TableHead>Name</Table.TableHead>
+          <Table.TableHead>State</Table.TableHead>
+          {showOrganiser && <Table.TableHead>Organiser</Table.TableHead>}
+          <Table.TableHead>Challenges</Table.TableHead>
+          <Table.TableHead>Players</Table.TableHead>
+        </Table.TableRow>
+      </Table.TableHeader>
+
+      <Table.TableBody>
+        {events.map((event) => (
+          <Table.TableRow key={event.id}>
+            <Table.TableCell className="max-w-80 truncate">
+              <Link
+                href={`/organise/${event.id}`}
+                className="font-medium underline-offset-4 hover:underline"
+              >
+                {event.name}
+              </Link>
+            </Table.TableCell>
+            <Table.TableCell>
+              <Badge
+                variant={event.state === "DRAFT" ? "secondary" : "default"}
+              >
+                {event.state}
+              </Badge>
+            </Table.TableCell>
+            {showOrganiser && (
+              <Table.TableCell>{event.organiser.name}</Table.TableCell>
+            )}
+            <Table.TableCell>{event._count.challenges}</Table.TableCell>
+            <Table.TableCell>{event._count.eventMemberships}</Table.TableCell>
+          </Table.TableRow>
+        ))}
+      </Table.TableBody>
+    </Table.Table>
+  );
+}
+
+export function EventsTableSkeleton({
+  showOrganiser = false,
+}: {
+  showOrganiser?: boolean;
+}) {
+  return (
+    <Table.Table>
+      <Table.TableHeader>
+        <Table.TableRow>
+          <Table.TableHead>Name</Table.TableHead>
+          <Table.TableHead>State</Table.TableHead>
+          {showOrganiser && <Table.TableHead>Organiser</Table.TableHead>}
+          <Table.TableHead>Challenges</Table.TableHead>
+          <Table.TableHead>Players</Table.TableHead>
+        </Table.TableRow>
+      </Table.TableHeader>
+
+      <Table.TableBody>
+        {Array.from({ length: 3 }).map((_, i) => (
+          <Table.TableRow key={i}>
+            <Table.TableCell>
+              <Skeleton className="h-5 w-40" />
+            </Table.TableCell>
+            <Table.TableCell>
+              <Skeleton className="h-5 w-20" />
+            </Table.TableCell>
+            {showOrganiser && (
+              <Table.TableCell>
+                <Skeleton className="h-5 w-28" />
+              </Table.TableCell>
+            )}
+            <Table.TableCell>
+              <Skeleton className="h-5 w-6" />
+            </Table.TableCell>
+            <Table.TableCell>
+              <Skeleton className="h-5 w-6" />
+            </Table.TableCell>
+          </Table.TableRow>
+        ))}
+      </Table.TableBody>
+    </Table.Table>
+  );
+}
