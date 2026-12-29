@@ -2,6 +2,8 @@ import "server-only";
 
 import { notFound, redirect } from "next/navigation";
 
+import { db } from "@/lib/db";
+import { canManageEvent } from "@/lib/events/can-manage-event";
 import { hasRole, type Role } from "@/lib/roles";
 import { getSession } from "@/lib/session";
 
@@ -35,6 +37,27 @@ export async function requireRole(required: Role) {
   }
 
   return session;
+}
+
+export async function requireEventOrganiser(eventId: string) {
+  const session = await requireRole("organiser");
+
+  const event = await db.event.findUnique({
+    where: {
+      id: eventId,
+    },
+    select: {
+      id: true,
+      name: true,
+      organiserId: true,
+    },
+  });
+
+  if (!event || !canManageEvent(session.user, event)) {
+    notFound();
+  }
+
+  return { session, event };
 }
 
 export async function requireFlaggedUser() {

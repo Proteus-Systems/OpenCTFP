@@ -2,6 +2,7 @@
 
 import {
   ArrowUpCircle,
+  CalendarCog,
   KeyRound,
   LogOut,
   Shield,
@@ -117,6 +118,14 @@ export function UserDropdown({
               <Link href="/account">
                 <UserRound />
                 Account settings
+              </Link>
+            </Dropdown.DropdownMenuItem>
+          )}
+          {hasRole(role, "organiser") && (
+            <Dropdown.DropdownMenuItem className="cursor-pointer" asChild>
+              <Link href="/organise">
+                <CalendarCog />
+                Organise events
               </Link>
             </Dropdown.DropdownMenuItem>
           )}

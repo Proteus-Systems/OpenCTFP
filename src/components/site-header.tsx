@@ -16,7 +16,11 @@ export function SiteHeader() {
           <Logo />
         </Link>
         <div>
-          <MainNav />
+          <Suspense
+            fallback={<Skeleton className="hidden h-5 w-12 md:block" />}
+          >
+            <MainNav />
+          </Suspense>
         </div>
         <div className="hidden flex-row items-center justify-end gap-2 justify-self-end md:flex">
           <ThemeToggle />
@@ -24,13 +28,17 @@ export function SiteHeader() {
             <UserMenu />
           </Suspense>
         </div>
-        <MobileNav
-          userMenu={
-            <Suspense fallback={<Skeleton className="size-8 rounded-full" />}>
-              <UserMenu />
-            </Suspense>
-          }
-        />
+        <Suspense
+          fallback={<Skeleton className="size-8 justify-self-end md:hidden" />}
+        >
+          <MobileNav
+            userMenu={
+              <Suspense fallback={<Skeleton className="size-8 rounded-full" />}>
+                <UserMenu />
+              </Suspense>
+            }
+          />
+        </Suspense>
       </div>
     </header>
   );
