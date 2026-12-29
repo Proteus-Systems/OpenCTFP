@@ -32,6 +32,7 @@ Closes #
 
 - [ ] Branch is named `feature/`, `fix/` or `chore/` + `<issue>-<short-description>`
 - [ ] `pnpm check` passes
+- [ ] Maintainers: PR has a `type:` label
 
 <!-- Delete any of these that don't apply. -->
 

@@ -20,7 +20,8 @@ This page is for maintainers **only**. If you are a contributor, you do not need
 2. Update the project status page.
 3. Remove badges and notes for anything that's shipping.
 4. Update the README's feature list.
-5. Merge the PR **before** pushing the tag.
+5. Check every PR merged since the last release has a `type:` label, as this decides its section in the release notes.
+6. Merge the PR **before** pushing the tag.
 
 :::caution
 
