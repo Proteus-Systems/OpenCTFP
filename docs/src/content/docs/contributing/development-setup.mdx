@@ -1,0 +1,130 @@
+---
+title: Development setup
+description: Set up your development environment and get ready to contribute to OpenCTFP
+sidebar:
+  order: 1
+---
+
+import { TabItem, Tabs } from "@astrojs/starlight/components";
+
+This page helps you get the app and docs running locally. If you want to start running OpenCTFP for events, follow [Quick start](/getting-started/quick-start/).
+
+## What you need
+
+- Git
+- Node 22 or newer
+- pnpm (the only package manager this project supports). Install it with `npm install -g pnpm`
+- `openssl`
+- Docker/Podman with Compose or a hosted PostgreSQL server
+
+## Get the code
+
+1. Fork the repository on GitHub
+2. Run `git clone <your-fork-url>` locally
+3. Run `cd OpenCTFP`
+4. Run `pnpm install` in the root of the project folder
+
+## Create your `.env`
+
+Copy `.env.example` to `.env` and fill in the following fields (all other fields can be found in the [reference](/reference/environment-variables/)):
+
+| Setting                 | Required                    |
+| ----------------------- | --------------------------- |
+| `DATABASE_URL`          | Yes                         |
+| `POSTGRES_USER`         | If using dev Docker Compose |
+| `POSTGRES_PASSWORD`     | If using dev Docker Compose |
+| `POSTGRES_DB`           | If using dev Docker Compose |
+| `BASE_URL`              | Yes                         |
+| `BASE_DOMAIN`           | Yes                         |
+| `AUTH_SECRET`           | Yes                         |
+| `INSTANCE_TOKEN_SECRET` | Yes                         |
+
+For local development, set `BASE_URL` to `http://localhost:3000` and `BASE_DOMAIN` to `localhost`.
+
+The two secrets must each be separately generated with
+
+```bash
+openssl rand -hex 32
+```
+
+When using a local database, `DATABASE_URL` repeats the same username, password and database name as the `POSTGRES_*` values, without the angle brackets. With a hosted database, paste the direct (non-pooled) URL instead.
+
+:::caution
+
+You must set these values before starting the database for the first time. The `POSTGRES_*` values are only read the first time the database starts, so changing them later means deleting its data with `down -v`.
+
+:::
+
+## Start the database
+
+If you aren't using a hosted database, run
+
+<Tabs syncKey="container-tool">
+  <TabItem label="Docker">
+
+```bash frame="none"
+docker compose -f docker-compose.dev.yml up -d
+```
+
+  </TabItem>
+  <TabItem label="Podman">
+
+```bash frame="none"
+podman compose -f docker-compose.dev.yml up -d
+```
+
+  </TabItem>
+</Tabs>
+
+## Create the tables
+
+To run the Prisma migrations and create the tables on your database, run
+
+```bash
+pnpm db:migrate
+```
+
+## Run the app
+
+To start the app at `http://localhost:3000` run
+
+```bash
+pnpm dev
+```
+
+Set up the first owner account at `/setup` when running for the first time.
+
+## Run the docs
+
+To start the docs at `http://localhost:4321` run
+
+```bash
+pnpm dev:docs
+```
+
+:::note
+
+There is no database or `.env` file needed for the docs site. You only need those if running the app.
+
+:::
+
+## After pulling changes
+
+When pulling new changes from the remote, to ensure that your database and packages are up to date, you must always run
+
+```bash
+pnpm install
+pnpm db:migrate
+```
+
+## If something goes wrong
+
+- **`Invalid environment configuration`**: the error message names the setting to fix.
+- **Can't connect**: check the database is running, `DATABASE_URL` matches, and nothing else is using port 5432.
+- **Start again with an empty database**: run `pnpm db:reset`.
+
+:::caution
+
+Running `pnpm db:reset` will delete all data in the database. Only do this if you have to.
+
+:::
