@@ -1,15 +1,9 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
-
-const subscribe = () => () => {};
+import { useIsBrowser } from "@/hooks/use-is-browser";
 
 export function LocalTime({ date }: { date: Date }) {
-  const isBrowser = useSyncExternalStore(
-    subscribe,
-    () => true,
-    () => false,
-  );
+  const isBrowser = useIsBrowser();
 
   return (
     <time dateTime={date.toISOString()}>
