@@ -1,8 +1,17 @@
 import { Flag } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
 
 import { EmptyState } from "@/components/empty-state";
+import {
+  EventsTable,
+  EventsTableSkeleton,
+} from "@/components/organise/events-table";
 import { PageHeader } from "@/components/page-header";
+import { RefreshButton } from "@/components/refresh-button";
+import { Button } from "@/components/ui/button";
+import { listOwnEvents } from "@/lib/events/list-own-events";
 
 export const metadata: Metadata = {
   title: "Your events",
@@ -11,12 +20,34 @@ export const metadata: Metadata = {
 export default function OrganisePage() {
   return (
     <>
-      <PageHeader title="Your events" className="mb-8" />
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <PageHeader title="Your events" />
+        <div className="flex items-center justify-end gap-2">
+          <RefreshButton />
+          <Button asChild>
+            <Link href="/organise/new">New event</Link>
+          </Button>
+        </div>
+      </div>
+      <Suspense fallback={<EventsTableSkeleton />}>
+        <EventsList />
+      </Suspense>
+    </>
+  );
+}
+
+async function EventsList() {
+  const events = await listOwnEvents();
+
+  if (events.length < 1) {
+    return (
       <EmptyState
         icon={Flag}
         title="No events yet"
         description="Events you create will show up here"
       />
-    </>
-  );
+    );
+  }
+
+  return <EventsTable events={events} />;
 }

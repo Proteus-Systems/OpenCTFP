@@ -104,6 +104,7 @@ async function main() {
       name: "Sample CTF",
       description: EVENT_DESCRIPTION,
       organiserId: owner.id,
+      createdById: owner.id,
       joinCode: "SEED-DEMO",
       joinMode: "PUBLIC",
       startsAt: new Date(START_TIME),
