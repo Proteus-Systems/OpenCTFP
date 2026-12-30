@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
-import { EventParams } from "@/app/organise/[eventId]/layout";
+import type { EventParams } from "@/app/organise/[eventId]/layout";
 import { PageHeader } from "@/components/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
 import { requireEventOrganiser } from "@/lib/authz";
