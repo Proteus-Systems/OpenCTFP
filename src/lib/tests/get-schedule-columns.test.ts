@@ -1,6 +1,10 @@
 import { describe, expect, test } from "vitest";
 
-import { getScheduleColumns } from "@/lib/events/get-schedule-columns";
+import type { EventSettings } from "@/lib/events/event-schema";
+import {
+  getSchedule,
+  getScheduleColumns,
+} from "@/lib/events/get-schedule-columns";
 
 describe("Test getScheduleColumns", () => {
   test("Check no schedule returns all null", () => {
@@ -33,5 +37,19 @@ describe("Test getScheduleColumns", () => {
         durationMinutes: 15,
       },
     );
+  });
+});
+
+describe("Test getSchedule", () => {
+  test.each<EventSettings["schedule"]>([
+    { type: "none" },
+    {
+      type: "fixed",
+      startsAt: new Date("2027-01-10T18:00:00Z"),
+      endsAt: new Date("2027-01-10T20:00:00Z"),
+    },
+    { type: "manual", durationMinutes: 15 },
+  ])("Check there-and-back for %j", (schedule) => {
+    expect(getSchedule(getScheduleColumns(schedule))).toEqual(schedule);
   });
 });

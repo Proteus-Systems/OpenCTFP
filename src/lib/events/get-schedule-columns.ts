@@ -23,3 +23,30 @@ export function getScheduleColumns(schedule: EventSettings["schedule"]) {
     durationMinutes: null,
   };
 }
+
+export function getSchedule({
+  startsAt,
+  endsAt,
+  durationMinutes,
+}: {
+  startsAt: Date | null;
+  endsAt: Date | null;
+  durationMinutes: number | null;
+}): EventSettings["schedule"] {
+  if (startsAt && endsAt) {
+    return {
+      type: "fixed",
+      startsAt,
+      endsAt,
+    };
+  }
+  if (durationMinutes) {
+    return {
+      type: "manual",
+      durationMinutes,
+    };
+  }
+  return {
+    type: "none",
+  };
+}
