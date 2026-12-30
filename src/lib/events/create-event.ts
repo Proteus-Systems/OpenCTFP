@@ -30,6 +30,7 @@ export async function createEvent({
       data: {
         name,
         organiserId: userId,
+        createdById: userId,
         signingKey: generateSigningKey(),
         joinCode: generateCode(2),
       },
