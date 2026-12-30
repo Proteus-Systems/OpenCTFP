@@ -1,6 +1,7 @@
 import "server-only";
 
 import { notFound, redirect } from "next/navigation";
+import { cache } from "react";
 
 import { db } from "@/lib/db";
 import { canManageEvent } from "@/lib/events/can-manage-event";
@@ -39,7 +40,7 @@ export async function requireRole(required: Role) {
   return session;
 }
 
-export async function requireEventOrganiser(eventId: string) {
+export const requireEventOrganiser = cache(async (eventId: string) => {
   const session = await requireRole("organiser");
 
   const event = await db.event.findUnique({
@@ -58,7 +59,7 @@ export async function requireEventOrganiser(eventId: string) {
   }
 
   return { session, event };
-}
+});
 
 export async function requireFlaggedUser() {
   const session = await requireLogin();
