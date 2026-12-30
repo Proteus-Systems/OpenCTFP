@@ -39,7 +39,12 @@ export function EventsTable({
             </Table.TableCell>
             <Table.TableCell>
               <Badge
-                variant={event.state === "DRAFT" ? "secondary" : "default"}
+                variant={
+                  event.state === "DRAFT" || event.state === "PAUSED"
+                    ? "secondary"
+                    : "default"
+                }
+                className="font-mono"
               >
                 {event.state}
               </Badge>
