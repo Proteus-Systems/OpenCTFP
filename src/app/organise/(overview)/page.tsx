@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function OrganisePage() {
   return (
-    <>
+    <div className="mx-auto max-w-7xl">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <PageHeader title="Your events" />
         <div className="flex items-center justify-end gap-2">
@@ -32,7 +32,7 @@ export default function OrganisePage() {
       <Suspense fallback={<EventsTableSkeleton />}>
         <EventsList />
       </Suspense>
-    </>
+    </div>
   );
 }
 
