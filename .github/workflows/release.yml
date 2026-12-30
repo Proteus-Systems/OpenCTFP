@@ -16,6 +16,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Check if this is the highest version
+        id: version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -o pipefail
+          HIGHEST=$(git ls-remote --tags --refs origin 'v*.*.*' | sed 's|.*refs/tags/||' | grep -v -- '-' | sort -V | tail -n 1)
+          if [[ "$TAG" == "$HIGHEST" ]]; then LATEST=true; else LATEST=false; fi
+          echo "latest=$LATEST" >> "$GITHUB_OUTPUT"
+
       - name: QEMU
         uses: docker/setup-qemu-action@v4
 
@@ -35,6 +45,7 @@ jobs:
         with:
           images: ghcr.io/proteus-systems/openctfp
           tags: type=semver,pattern={{version}}
+          flavor: latest=${{ steps.version.outputs.latest }}
 
       - name: Build and Push
         uses: docker/build-push-action@v7
