@@ -3,9 +3,9 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
 import { ChangePasswordForm } from "@/components/account/change-password-form";
-import { SettingsSection } from "@/components/account/settings-section";
 import { PageContainer } from "@/components/page-container";
 import { PageHeader } from "@/components/page-header";
+import { SettingsSection } from "@/components/settings-section";
 import { Skeleton } from "@/components/ui/skeleton";
 import { requireUser } from "@/lib/authz";
 
