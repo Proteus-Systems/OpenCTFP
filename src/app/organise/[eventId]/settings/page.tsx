@@ -21,9 +21,10 @@ export default function EventSettingsPage({ params }: { params: EventParams }) {
     </>
   );
 }
+
 async function EventSettings({ params }: { params: EventParams }) {
   const { eventId } = await params;
-  const { settings } = await getEventSettings(eventId);
+  const settings = await getEventSettings(eventId);
 
   return <EventSettingsForm eventId={eventId} settings={settings} />;
 }

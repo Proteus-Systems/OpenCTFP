@@ -7,7 +7,7 @@ import { getSchedule } from "@/lib/events/get-schedule-columns";
 
 export async function getEventSettings(
   eventId: string,
-): Promise<{ settings: EventSettings; joinCode: string }> {
+): Promise<EventSettings> {
   await requireEventOrganiser(eventId);
 
   const event = await db.event.findUniqueOrThrow({
@@ -26,17 +26,13 @@ export async function getEventSettings(
       startsAt: true,
       endsAt: true,
       durationMinutes: true,
-      joinCode: true,
     },
   });
 
-  const { joinCode, startsAt, endsAt, durationMinutes, ...fields } = event;
+  const { startsAt, endsAt, durationMinutes, ...fields } = event;
 
   return {
-    settings: {
-      ...fields,
-      schedule: getSchedule({ startsAt, endsAt, durationMinutes }),
-    },
-    joinCode,
+    ...fields,
+    schedule: getSchedule({ startsAt, endsAt, durationMinutes }),
   };
 }

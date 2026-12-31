@@ -53,7 +53,7 @@ export async function updateEvent({
         : "Settings saved",
     };
   } catch (err) {
-    console.error("Failed to update event", err);
+    console.error("Failed to update event", { eventId, err });
 
     return {
       success: false,
