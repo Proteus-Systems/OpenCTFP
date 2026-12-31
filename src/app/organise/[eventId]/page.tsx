@@ -12,6 +12,7 @@ import { Suspense } from "react";
 import type { EventParams } from "@/app/organise/[eventId]/layout";
 import { CopyButton } from "@/components/copy-button";
 import { LocalTime } from "@/components/local-time";
+import { NewJoinCodeButton } from "@/components/organise/new-join-code-button";
 import { PageHeader } from "@/components/page-header";
 import { Badge } from "@/components/ui/badge";
 import * as Card from "@/components/ui/card";
@@ -56,7 +57,10 @@ async function EventDetails({ params }: { params: EventParams }) {
             <span className="font-mono text-3xl font-semibold tracking-wider select-all">
               {event.joinCode}
             </span>
-            <CopyButton text={event.joinCode} label="Copy join code" />
+            <div className="flex items-center">
+              <NewJoinCodeButton eventId={eventId} />
+              <CopyButton text={event.joinCode} label="Copy join code" />
+            </div>
           </div>
           <p className="mt-1 text-sm text-muted-foreground">
             {event.joinMode === "PUBLIC"
