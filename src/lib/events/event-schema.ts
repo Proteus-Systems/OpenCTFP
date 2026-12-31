@@ -13,8 +13,8 @@ export const eventScheduleSchema = z.discriminatedUnion("type", [
   z
     .object({
       type: z.literal("fixed"),
-      startsAt: z.date(),
-      endsAt: z.date(),
+      startsAt: z.date("Choose a start date and time."),
+      endsAt: z.date("Choose an end date and time."),
     })
     .refine((data) => data.endsAt > data.startsAt, {
       error: "End time must be after start time.",
