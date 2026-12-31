@@ -18,7 +18,7 @@ export default function OrganiseLayout({
   children: React.ReactNode;
 }) {
   return (
-    <PageContainer>
+    <PageContainer className="max-w-full">
       <Suspense fallback={<Skeleton className="h-96 w-full" />}>
         <OrganiseGate>{children}</OrganiseGate>
       </Suspense>

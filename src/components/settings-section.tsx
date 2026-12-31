@@ -1,10 +1,14 @@
+import { cn } from "cn";
+
 export function SettingsSection({
   title,
   description,
+  className,
   children,
 }: {
   title: string;
   description?: string;
+  className?: string;
   children: React.ReactNode;
 }) {
   return (
@@ -15,7 +19,7 @@ export function SettingsSection({
           <p className="text-sm text-muted-foreground">{description}</p>
         )}
       </div>
-      <div className="max-w-md">{children}</div>
+      <div className={cn("max-w-md", className)}>{children}</div>
     </section>
   );
 }

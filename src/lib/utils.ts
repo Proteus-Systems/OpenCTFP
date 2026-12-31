@@ -82,3 +82,11 @@ export function getClientIp(headers: Headers, headerName?: string): string {
   // Behind Traefik, x-forwarded-for is always set, so 'unknown' in production means the proxy setup has changed.
   return "unknown";
 }
+
+function pad(value: number) {
+  return String(value).padStart(2, "0");
+}
+
+export function toDateTimeInput(date: Date) {
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
