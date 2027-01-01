@@ -21,10 +21,10 @@ export async function UserMenu() {
   const userInitials = getInitials(user.name);
   return (
     <UserDropdown
-      name={user.name}
       email={user.email}
-      role={user.role}
       isAnonymous={user.isAnonymous}
+      name={user.name}
+      role={user.role}
       userInitials={userInitials}
     />
   );

@@ -35,16 +35,16 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en-GB"
       className={`${inter.variable} ${jetbrains.variable} ${spaceGrotesk.variable} h-full antialiased`}
+      lang="en-GB"
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
-          enableSystem
           disableTransitionOnChange
+          enableSystem
         >
           <SiteHeader />
           <main className="flex-1">{children}</main>

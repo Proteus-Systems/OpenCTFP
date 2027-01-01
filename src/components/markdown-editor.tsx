@@ -45,17 +45,22 @@ export function MarkdownEditor({
           <p className="px-2 py-1 text-sm text-muted-foreground">Markdown</p>
         )}
         <div
-          role="group"
           aria-label="Editor view"
           className="ml-auto flex shrink-0 rounded-lg bg-muted p-0.5"
+          role="group"
         >
           <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            title="Visual editor"
             aria-label="Visual editor"
             aria-pressed={view === "visual"}
+            className={cn(
+              "h-7 cursor-pointer",
+              view === "visual" &&
+                "bg-background shadow-sm hover:bg-background",
+            )}
+            size="icon"
+            title="Visual editor"
+            type="button"
+            variant="ghost"
             onClick={() => {
               if (editor && value !== editor.getMarkdown()) {
                 editor.commands.setContent(value, {
@@ -65,41 +70,36 @@ export function MarkdownEditor({
               }
               setView("visual");
             }}
-            className={cn(
-              "h-7 cursor-pointer",
-              view === "visual" &&
-                "bg-background shadow-sm hover:bg-background",
-            )}
           >
             <Eye />
           </Button>
           <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            title="Markdown code"
             aria-label="Markdown code"
             aria-pressed={view === "code"}
-            onClick={() => setView("code")}
             className={cn(
               "h-7 cursor-pointer",
               view === "code" && "bg-background shadow-sm hover:bg-background",
             )}
+            size="icon"
+            title="Markdown code"
+            type="button"
+            variant="ghost"
+            onClick={() => setView("code")}
           >
             <FileCode />
           </Button>
         </div>
       </div>
       <EditorContent
-        editor={editor}
         className={cn(view === "code" && "hidden")}
+        editor={editor}
       />
       {view === "code" && (
         <Textarea
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
           aria-labelledby={labelId}
           className="min-h-40 rounded-none border-0 font-mono focus-visible:ring-0 dark:bg-transparent"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
         />
       )}
     </div>

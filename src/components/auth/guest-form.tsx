@@ -50,8 +50,8 @@ export function GuestForm() {
   if (recoveryCode) {
     return (
       <RecoveryCodeView
-        recoveryCode={recoveryCode}
         name={name.trim()}
+        recoveryCode={recoveryCode}
         onDone={() => {
           router.push("/");
           router.refresh();
@@ -63,15 +63,15 @@ export function GuestForm() {
   return (
     <Card.Card>
       <form
+        className="flex flex-col gap-6"
         method="post"
         onSubmit={handleSubmit}
-        className="flex flex-col gap-6"
       >
         <Card.CardHeader>
           <Card.CardTitle>
             <PageHeader
-              title="Create a guest account"
               description="A guest account with no email or password; you'll get a recovery code to get back in from another device"
+              title="Create a guest account"
             />
           </Card.CardTitle>
         </Card.CardHeader>
@@ -79,27 +79,27 @@ export function GuestForm() {
           <div className="grid gap-2">
             <Label htmlFor="name">Display name</Label>
             <Input
-              type="text"
-              name="name"
-              id="name"
-              placeholder="Alex Smith"
               autoComplete="name"
-              onChange={(e) => setName(e.target.value)}
+              id="name"
               maxLength={50}
+              name="name"
+              placeholder="Alex Smith"
               required
+              type="text"
+              onChange={(e) => setName(e.target.value)}
             />
           </div>
         </Card.CardContent>
         <Card.CardFooter className="flex flex-col items-center justify-center gap-3 text-center">
           {error && (
-            <p role="alert" className="text-destructive">
+            <p className="text-destructive" role="alert">
               {error}
             </p>
           )}
           <Button
-            type="submit"
-            disabled={pending}
             className="w-full cursor-pointer"
+            disabled={pending}
+            type="submit"
           >
             {pending ? "Creating account..." : "Create guest account"}
           </Button>

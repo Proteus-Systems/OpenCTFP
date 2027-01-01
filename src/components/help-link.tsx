@@ -14,13 +14,13 @@ export function HelpLink({
 }) {
   return (
     <a
-      href={getDocsUrl(path)}
-      target="_blank"
-      rel="noreferrer"
       className={cn(
         "inline-flex items-center gap-1 text-sm text-muted-foreground transition duration-300 hover:text-foreground hover:underline",
         className,
       )}
+      href={getDocsUrl(path)}
+      rel="noreferrer"
+      target="_blank"
     >
       {label}
       <ExternalLink className="size-3.5" />

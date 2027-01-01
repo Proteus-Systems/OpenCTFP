@@ -12,13 +12,13 @@ export function RefreshButton() {
 
   return (
     <Button
-      type="button"
-      variant="outline"
+      className="cursor-pointer"
+      disabled={isPending}
       size="icon"
       title="Refresh"
-      disabled={isPending}
+      type="button"
+      variant="outline"
       onClick={() => startRefresh(refresh)}
-      className="cursor-pointer"
     >
       <RefreshCw className={isPending ? "animate-spin" : undefined} />
       <span className="sr-only">Refresh</span>

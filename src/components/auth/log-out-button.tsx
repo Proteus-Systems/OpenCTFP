@@ -49,10 +49,10 @@ export function LogOutButton({
 
   return (
     <Button
-      variant="destructive"
-      disabled={pending}
-      onClick={logOut}
       className={cn("cursor-pointer", className)}
+      disabled={pending}
+      variant="destructive"
+      onClick={logOut}
     >
       <LogOut />
       {pending ? "Logging out..." : "Log out"}

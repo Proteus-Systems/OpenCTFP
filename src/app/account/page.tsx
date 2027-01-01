@@ -17,9 +17,9 @@ export default function AccountPage() {
   return (
     <PageContainer className="max-w-3xl">
       <PageHeader
-        title="Account"
-        description="Manage your account settings"
         className="mb-8"
+        description="Manage your account settings"
+        title="Account"
       />
       <Suspense fallback={<Skeleton className="h-50 w-full" />}>
         <AccountPageGate />
@@ -37,8 +37,8 @@ async function AccountPageGate() {
   return (
     <>
       <SettingsSection
-        title="Change password"
         description="You'll be logged out of all other devices"
+        title="Change password"
       >
         <ChangePasswordForm />
       </SettingsSection>

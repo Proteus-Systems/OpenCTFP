@@ -52,22 +52,22 @@ export function Search({
       <Input
         type="text"
         {...props}
+        className={cn("px-10", className)}
         value={value}
         onChange={(e) => {
           setValue(e.target.value);
           debouncedUpdate(e.target.value);
         }}
-        className={cn("px-10", className)}
       />
       <SearchIcon className="absolute inset-y-0 left-2 my-auto max-w-5 text-muted-foreground" />
       {value && (
         <Button
+          aria-label="Clear search field"
+          className="absolute inset-y-0 right-1 my-auto cursor-pointer"
+          size="icon"
           type="button"
           variant="ghost"
-          size="icon"
-          aria-label="Clear search field"
           onClick={clearParams}
-          className="absolute inset-y-0 right-1 my-auto cursor-pointer"
         >
           <X className="text-muted-foreground" />
         </Button>

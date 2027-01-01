@@ -42,10 +42,10 @@ export function DateTimeInput({
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <Button
-            type="button"
-            id={id}
-            variant="outline"
             className="flex-1 cursor-pointer justify-start font-normal"
+            id={id}
+            type="button"
+            variant="outline"
           >
             <CalendarDays />
             {selected
@@ -53,24 +53,24 @@ export function DateTimeInput({
               : "Pick a date"}
           </Button>
         </PopoverTrigger>
-        <PopoverContent className="w-auto p-0" align="start">
+        <PopoverContent align="start" className="w-auto p-0">
           <Calendar
+            defaultMonth={selected}
             mode="single"
             required
             selected={selected}
-            defaultMonth={selected}
-            onSelect={handleSelect}
             weekStartsOn={1}
+            onSelect={handleSelect}
           />
         </PopoverContent>
       </Popover>
       <Input
-        type="time"
         aria-label={`${label} time`}
-        value={time}
-        onChange={(e) => onChange(`${date}T${e.target.value}`)}
         className="w-28"
         required
+        type="time"
+        value={time}
+        onChange={(e) => onChange(`${date}T${e.target.value}`)}
       />
     </div>
   );

@@ -38,11 +38,11 @@ export function NewJoinCodeButton({ eventId }: { eventId: string }) {
   return (
     <>
       <Button
-        variant="ghost"
+        className="cursor-pointer"
         size="icon"
         title="New join code"
+        variant="ghost"
         onClick={() => setDialogOpen(true)}
-        className="cursor-pointer"
       >
         <RefreshCw className="size-4" />
         <span className="sr-only">New join code</span>
@@ -58,14 +58,14 @@ export function NewJoinCodeButton({ eventId }: { eventId: string }) {
           </Dialog.DialogHeader>
           <Dialog.DialogFooter>
             <Dialog.DialogClose asChild>
-              <Button variant="secondary" className="cursor-pointer">
+              <Button className="cursor-pointer" variant="secondary">
                 Cancel
               </Button>
             </Dialog.DialogClose>
             <Button
-              onClick={regenerateCode}
-              disabled={pending}
               className="cursor-pointer"
+              disabled={pending}
+              onClick={regenerateCode}
             >
               {pending ? "Generating..." : "Get a new code"}
             </Button>

@@ -12,7 +12,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-2xl">
       <div className="mx-auto grid h-16 max-w-full grid-cols-[1fr_auto_1fr] items-center border-b px-5 py-2">
-        <Link href="/" className="flex justify-self-start text-2xl">
+        <Link className="flex justify-self-start text-2xl" href="/">
           <Logo />
         </Link>
         <div>

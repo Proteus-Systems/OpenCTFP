@@ -12,17 +12,17 @@ export default function AdminPage() {
   const releaseUrl = getReleaseUrl(appVersion);
   return (
     <>
-      <PageHeader title="Overview" className="mb-8" />
+      <PageHeader className="mb-8" title="Overview" />
       <dl className="flex flex-col gap-2 text-sm">
         <div className="flex gap-4">
           <dt className="w-20 text-muted-foreground">Version</dt>
           <dd className="font-mono">
             {releaseUrl ? (
               <a
-                href={releaseUrl}
-                target="_blank"
-                rel="noreferrer"
                 className="underline underline-offset-4"
+                href={releaseUrl}
+                rel="noreferrer"
+                target="_blank"
               >
                 {appVersion}
               </a>

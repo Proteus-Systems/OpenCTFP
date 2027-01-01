@@ -15,10 +15,10 @@ export default function NotFoundPage() {
       <div className="flex min-h-[60vh] flex-col items-center justify-center">
         <span className="font-mono text-7xl text-muted-foreground">404</span>
         <PageHeader
-          title="Page not found"
-          description="The page you are looking for doesn't exist or has moved. No flags here!"
           centered
           className="mb-4"
+          description="The page you are looking for doesn't exist or has moved. No flags here!"
+          title="Page not found"
         />
         <Button asChild>
           <Link href="/">Go home</Link>

@@ -48,15 +48,15 @@ export function RecoverGuestForm() {
   return (
     <Card.Card>
       <form
+        className="flex flex-col gap-6"
         method="post"
         onSubmit={handleSubmit}
-        className="flex flex-col gap-6"
       >
         <Card.CardHeader>
           <Card.CardTitle>
             <PageHeader
-              title="Recover your guest account"
               description="Use your recovery code to log in to your guest account. If you've lost your recovery code, ask whoever runs this platform for a new one"
+              title="Recover your guest account"
             />
           </Card.CardTitle>
         </Card.CardHeader>
@@ -64,30 +64,30 @@ export function RecoverGuestForm() {
           <div className="grid gap-2">
             <Label htmlFor="code">Recovery code</Label>
             <Input
-              type="text"
-              name="code"
-              id="code"
-              placeholder="xxxx-xxxx-xxxx-xxxx"
-              onChange={(e) => setCode(e.target.value)}
-              autoComplete="off"
-              maxLength={100}
-              spellCheck={false}
               autoCapitalize="characters"
-              required
+              autoComplete="off"
               className="font-mono uppercase"
+              id="code"
+              maxLength={100}
+              name="code"
+              placeholder="xxxx-xxxx-xxxx-xxxx"
+              required
+              spellCheck={false}
+              type="text"
+              onChange={(e) => setCode(e.target.value)}
             />
           </div>
         </Card.CardContent>
         <Card.CardFooter className="flex flex-col items-center justify-center gap-3 text-center">
           {error && (
-            <p role="alert" className="text-destructive">
+            <p className="text-destructive" role="alert">
               {error}
             </p>
           )}
           <Button
-            type="submit"
-            disabled={pending}
             className="w-full cursor-pointer"
+            disabled={pending}
+            type="submit"
           >
             {pending ? "Recovering..." : "Recover account"}
           </Button>

@@ -58,15 +58,15 @@ export function LoginForm() {
   return (
     <Card.Card>
       <form
+        className="flex flex-col gap-6"
         method="post"
         onSubmit={handleSubmit}
-        className="flex flex-col gap-6"
       >
         <Card.CardHeader>
           <Card.CardTitle>
             <PageHeader
-              title="Log in"
               description="Sign back in to your OpenCTFP account"
+              title="Log in"
             />
           </Card.CardTitle>
         </Card.CardHeader>
@@ -74,37 +74,37 @@ export function LoginForm() {
           <div className="grid gap-2">
             <Label htmlFor="email">Email</Label>
             <Input
-              type="email"
-              name="email"
-              id="email"
-              placeholder="alex@example.com"
               autoComplete="email"
-              onChange={(e) => setEmail(e.target.value)}
+              id="email"
+              name="email"
+              placeholder="alex@example.com"
               required
+              type="email"
+              onChange={(e) => setEmail(e.target.value)}
             />
           </div>
           <div className="grid gap-2">
             <Label htmlFor="password">Password</Label>
             <PasswordInput
-              name="password"
-              id="password"
-              placeholder="********"
               autoComplete="current-password"
-              onChange={(e) => setPassword(e.target.value)}
+              id="password"
+              name="password"
+              placeholder="********"
               required
+              onChange={(e) => setPassword(e.target.value)}
             />
           </div>
         </Card.CardContent>
         <Card.CardFooter className="flex flex-col items-center justify-center gap-3">
           {error && (
-            <p role="alert" className="text-destructive">
+            <p className="text-destructive" role="alert">
               {error}
             </p>
           )}
           <Button
-            type="submit"
-            disabled={pending}
             className="w-full cursor-pointer"
+            disabled={pending}
+            type="submit"
           >
             {pending ? "Logging in..." : "Log in"}
           </Button>

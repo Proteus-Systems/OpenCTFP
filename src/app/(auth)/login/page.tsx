@@ -30,8 +30,8 @@ async function LoginGate() {
         <Card.CardHeader>
           <Card.CardTitle>
             <PageHeader
-              title="Log in"
               description="You're using a guest account"
+              title="Log in"
             />
           </Card.CardTitle>
         </Card.CardHeader>
@@ -46,8 +46,8 @@ async function LoginGate() {
             <Link href="/upgrade">Upgrade account</Link>
           </Button>
           <LogOutButton
-            displayName={session.user.name}
             className="min-w-40"
+            displayName={session.user.name}
             signOutMessage={`${session.user.name}, you have been logged out successfully`}
           />
         </Card.CardFooter>
