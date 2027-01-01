@@ -16,11 +16,13 @@ import { CopyButton } from "@/components/copy-button";
 import { LocalTime } from "@/components/local-time";
 import { Markdown } from "@/components/markdown";
 import { NewJoinCodeButton } from "@/components/organise/new-join-code-button";
+import { PublishCard } from "@/components/organise/publish-card";
 import { PageHeader } from "@/components/page-header";
 import { Badge } from "@/components/ui/badge";
 import * as Card from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getEventOverview } from "@/lib/events/get-event-overview";
+import { getPublishChecks } from "@/lib/events/get-publish-checks";
 
 export const metadata: Metadata = {
   title: "Manage event",
@@ -38,6 +40,14 @@ async function EventDetails({ params }: { params: EventParams }) {
   const { eventId } = await params;
 
   const event = await getEventOverview(eventId);
+  const checks = getPublishChecks({
+    startsAt: event.startsAt,
+    endsAt: event.endsAt,
+    durationMinutes: event.durationMinutes,
+    description: event.description,
+    challengeCount: event._count.challenges,
+    now: new Date(),
+  });
 
   return (
     <>
@@ -54,6 +64,13 @@ async function EventDetails({ params }: { params: EventParams }) {
           {event.state}
         </Badge>
       </div>
+      {event.state === "DRAFT" && !event.archivedAt && (
+        <PublishCard
+          checks={checks}
+          eventId={eventId}
+          joinMode={event.joinMode}
+        />
+      )}
       <div className="grid gap-4 sm:grid-cols-2">
         <OverviewCard Icon={Ticket} label="Join code">
           <div className="flex items-center justify-between">
