@@ -3,6 +3,7 @@
 import { EditorContent, useEditor } from "@tiptap/react";
 
 import { markdownStyles } from "@/components/markdown";
+import { MarkdownToolbar } from "@/components/markdown-toolbar";
 import { editorExtensions } from "@/lib/markdown/editor-extensions";
 
 export function MarkdownEditor({
@@ -29,6 +30,7 @@ export function MarkdownEditor({
   });
   return (
     <div className="rounded-lg border border-input focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 dark:bg-input/30">
+      {editor && <MarkdownToolbar editor={editor} />}
       <EditorContent editor={editor} />
     </div>
   );

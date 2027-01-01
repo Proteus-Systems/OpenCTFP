@@ -1,7 +1,13 @@
+import { cn } from "cn";
 import ReactMarkdown, { type Components } from "react-markdown";
 
-export const markdownStyles =
-  "prose dark:prose-invert max-w-none wrap-break-word prose-code:before:content-none prose-code:after:content-none";
+export const markdownStyles = cn(
+  "prose dark:prose-invert max-w-none wrap-break-word",
+  "prose-code:before:content-none prose-code:after:content-none",
+  "prose-headings:mt-5 prose-headings:mb-2 prose-p:my-2",
+  "prose-ul:my-2 prose-ol:my-2 prose-li:my-0.5 prose-pre:my-3",
+  "[&_li>p]:my-0 [&>:first-child]:mt-0 [&>:last-child]:mb-0",
+);
 
 export function Markdown({ children }: { children: string }) {
   const components: Components = {
