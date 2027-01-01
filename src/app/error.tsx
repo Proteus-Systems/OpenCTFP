@@ -26,10 +26,10 @@ export default function ErrorPage({
           <TriangleAlert className="size-16 text-muted-foreground" />
         </span>
         <PageHeader
-          title="Something went wrong"
-          description="An unexpected error occurred"
           centered
           className="mb-4"
+          description="An unexpected error occurred"
+          title="Something went wrong"
         />
         {error.digest && (
           <span className="mb-4 text-sm text-muted-foreground">
@@ -37,7 +37,7 @@ export default function ErrorPage({
           </span>
         )}
         <div className="flex gap-2">
-          <Button onClick={reset} className="cursor-pointer">
+          <Button className="cursor-pointer" onClick={reset}>
             Retry
           </Button>
           <Button asChild variant="outline">

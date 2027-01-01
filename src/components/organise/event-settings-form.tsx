@@ -129,40 +129,40 @@ function SettingsFields({
     }
   }
   return (
-    <form onSubmit={handleSubmit} className="mt-4">
+    <form className="mt-4" onSubmit={handleSubmit}>
       <SettingsSection
-        title="Details"
-        description="What players see when they find your event"
         className="max-w-2xl"
+        description="What players see when they find your event"
+        title="Details"
       >
         <div className="flex flex-col gap-6">
           <div className="grid gap-2">
             <Label htmlFor="name">Name</Label>
             <Input
-              type="text"
               id="name"
               maxLength={100}
+              required
+              type="text"
+              value={name}
               onChange={(e) => {
                 setName(e.target.value);
               }}
-              value={name}
-              required
             />
           </div>
           <div className="grid gap-2">
             <Label id="description-label">Description</Label>
             <MarkdownEditor
+              labelId="description-label"
               value={description}
               onChange={setDescription}
-              labelId="description-label"
             />
           </div>
         </div>
       </SettingsSection>
       <SettingsSection
-        title="Schedule"
-        description="When your event runs, in your own time zone"
         className="max-w-2xl"
+        description="When your event runs, in your own time zone"
+        title="Schedule"
       >
         <RadioGroup
           value={scheduleType}
@@ -171,16 +171,16 @@ function SettingsFields({
           }
         >
           <div className="flex items-center gap-2">
-            <RadioGroupItem value="none" id="schedule-none" />
+            <RadioGroupItem id="schedule-none" value="none" />
             <Label htmlFor="schedule-none">Not scheduled yet</Label>
           </div>
 
           <div className="flex items-center gap-2">
-            <RadioGroupItem value="manual" id="schedule-manual" />
+            <RadioGroupItem id="schedule-manual" value="manual" />
             <Label htmlFor="schedule-manual">Manual start</Label>
           </div>
           <div className="flex items-center gap-2">
-            <RadioGroupItem value="fixed" id="schedule-fixed" />
+            <RadioGroupItem id="schedule-fixed" value="fixed" />
             <Label htmlFor="schedule-fixed">Set start and end</Label>
           </div>
         </RadioGroup>
@@ -210,21 +210,21 @@ function SettingsFields({
           <div className="mt-6 grid gap-2">
             <Label htmlFor="duration">Duration (in minutes)</Label>
             <Input
-              type="number"
               id="duration"
-              min={5}
               max={10_080}
+              min={5}
+              required
+              type="number"
               value={durationMinutes}
               onChange={(e) => setDurationMinutes(e.target.value)}
-              required
             />
           </div>
         )}
       </SettingsSection>
       <SettingsSection
-        title="Joining"
-        description="Who can take part, and how they get in"
         className="max-w-2xl"
+        description="Who can take part, and how they get in"
+        title="Joining"
       >
         <div className="flex flex-col gap-6">
           <div className="grid gap-2">
@@ -237,7 +237,7 @@ function SettingsFields({
               }
             >
               <div className="flex items-start gap-2">
-                <RadioGroupItem value="PUBLIC" id="join-mode-public" />
+                <RadioGroupItem id="join-mode-public" value="PUBLIC" />
                 <div className="grid gap-1">
                   <Label htmlFor="join-mode-public">Public</Label>
                   <p className="text-sm text-muted-foreground">
@@ -246,7 +246,7 @@ function SettingsFields({
                 </div>
               </div>
               <div className="flex items-start gap-2">
-                <RadioGroupItem value="CODE" id="join-mode-code" />
+                <RadioGroupItem id="join-mode-code" value="CODE" />
                 <div className="grid gap-1">
                   <Label htmlFor="join-mode-code">Code only</Label>
                   <p className="text-sm text-muted-foreground">
@@ -270,8 +270,8 @@ function SettingsFields({
               </p>
             </div>
             <Switch
-              id="allow-guests"
               checked={allowGuests}
+              id="allow-guests"
               onCheckedChange={setAllowGuests}
             />
           </div>
@@ -283,22 +283,22 @@ function SettingsFields({
               </p>
             </div>
             <Input
-              type="number"
               id="max-players"
+              max={1_000}
+              min={1}
+              type="number"
               value={maxPlayers}
               onChange={(e) => {
                 setMaxPlayers(e.target.value);
               }}
-              min={1}
-              max={1_000}
             />
           </div>
         </div>
       </SettingsSection>
       <SettingsSection
-        title="Scoring"
-        description="How hints, the leaderboard and points work"
         className="max-w-2xl"
+        description="How hints, the leaderboard and points work"
+        title="Scoring"
       >
         <div className="flex flex-col gap-6">
           <div className="grid gap-2">
@@ -311,7 +311,7 @@ function SettingsFields({
               }
             >
               <div className="flex items-start gap-2">
-                <RadioGroupItem value="FREE" id="hint-mode-free" />
+                <RadioGroupItem id="hint-mode-free" value="FREE" />
                 <div className="grid gap-1">
                   <Label htmlFor="hint-mode-free">Free</Label>
                   <p className="text-sm text-muted-foreground">
@@ -320,7 +320,7 @@ function SettingsFields({
                 </div>
               </div>
               <div className="flex items-start gap-2">
-                <RadioGroupItem value="COST" id="hint-mode-cost" />
+                <RadioGroupItem id="hint-mode-cost" value="COST" />
                 <div className="grid gap-1">
                   <Label htmlFor="hint-mode-cost">Costs points</Label>
                   <p className="text-sm text-muted-foreground">
@@ -341,14 +341,14 @@ function SettingsFields({
               </p>
             </div>
             <Input
-              type="number"
               id="freeze-minutes"
+              min={0}
+              required
+              type="number"
               value={freezeMinutes}
               onChange={(e) => {
                 setFreezeMinutes(e.target.value);
               }}
-              min={0}
-              required
             />
           </div>
           <div className="flex items-center justify-between gap-4">
@@ -361,8 +361,8 @@ function SettingsFields({
               </p>
             </div>
             <Switch
-              id="counts-towards-global"
               checked={countsTowardsGlobal}
+              id="counts-towards-global"
               onCheckedChange={setCountsTowardsGlobal}
             />
           </div>
@@ -370,11 +370,11 @@ function SettingsFields({
       </SettingsSection>
       <div className="flex flex-col items-end gap-3 border-t pt-6">
         {error && (
-          <p role="alert" className="text-destructive">
+          <p className="text-destructive" role="alert">
             {error}
           </p>
         )}
-        <Button type="submit" disabled={pending} className="cursor-pointer">
+        <Button className="cursor-pointer" disabled={pending} type="submit">
           {pending ? "Saving..." : "Save changes"}
         </Button>
       </div>

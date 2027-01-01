@@ -48,14 +48,14 @@ export function RecoveryCodeActions({
   return (
     <div className="flex w-full flex-col gap-3">
       <Button
+        className="w-full cursor-pointer"
         variant="outline"
         onClick={handleDownload}
-        className="w-full cursor-pointer"
       >
         <Download />
         Download .txt file
       </Button>
-      <TimedConfirmButton label={label} onConfirm={onDone} className="w-full" />
+      <TimedConfirmButton className="w-full" label={label} onConfirm={onDone} />
     </div>
   );
 }

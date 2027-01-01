@@ -48,7 +48,7 @@ export function MarkdownToolbar({ editor }: { editor: Editor }) {
     <div className="flex flex-wrap items-center gap-1">
       <Dropdown.DropdownMenu>
         <Dropdown.DropdownMenuTrigger asChild>
-          <Button variant="ghost" className="cursor-pointer">
+          <Button className="cursor-pointer" variant="ghost">
             {state.heading
               ? "Heading"
               : state.subheading
@@ -64,86 +64,86 @@ export function MarkdownToolbar({ editor }: { editor: Editor }) {
           }}
         >
           <Dropdown.DropdownMenuItem
-            onSelect={() => editor.chain().focus().setParagraph().run()}
             className="cursor-pointer"
+            onSelect={() => editor.chain().focus().setParagraph().run()}
           >
             Normal text
           </Dropdown.DropdownMenuItem>
           <Dropdown.DropdownMenuItem
+            className="cursor-pointer font-semibold"
             onSelect={() =>
               editor.chain().focus().setHeading({ level: 3 }).run()
             }
-            className="cursor-pointer font-semibold"
           >
             Subheading
           </Dropdown.DropdownMenuItem>
           <Dropdown.DropdownMenuItem
+            className="cursor-pointer text-lg font-semibold"
             onSelect={() =>
               editor.chain().focus().setHeading({ level: 2 }).run()
             }
-            className="cursor-pointer text-lg font-semibold"
           >
             Heading
           </Dropdown.DropdownMenuItem>
         </Dropdown.DropdownMenuContent>
       </Dropdown.DropdownMenu>
       <ToolbarButton
-        label="Bold"
-        Icon={Bold}
         active={state.bold}
+        Icon={Bold}
+        label="Bold"
         onClick={() => editor.chain().focus().toggleBold().run()}
       />
       <ToolbarButton
-        label="Italic"
-        Icon={Italic}
         active={state.italic}
+        Icon={Italic}
+        label="Italic"
         onClick={() => editor.chain().focus().toggleItalic().run()}
       />
       <MarkdownLinkButton
-        editor={editor}
         active={state.link}
         disabled={state.code || state.codeBlock}
+        editor={editor}
       />
       <ToolbarButton
-        label="Bullet list"
-        Icon={List}
         active={state.bulletList}
+        Icon={List}
+        label="Bullet list"
         onClick={() => editor.chain().focus().toggleBulletList().run()}
       />
       <ToolbarButton
-        label="Numbered list"
-        Icon={ListOrdered}
         active={state.orderedList}
+        Icon={ListOrdered}
+        label="Numbered list"
         onClick={() => editor.chain().focus().toggleOrderedList().run()}
       />
       <ToolbarButton
-        label="Quote"
-        Icon={TextQuote}
         active={state.blockquote}
+        Icon={TextQuote}
+        label="Quote"
         onClick={() => editor.chain().focus().toggleBlockquote().run()}
       />
       <ToolbarButton
-        label="Inline code"
-        Icon={Code}
         active={state.code}
+        Icon={Code}
+        label="Inline code"
         onClick={() => editor.chain().focus().toggleCode().run()}
       />
       <ToolbarButton
-        label="Code block"
-        Icon={SquareCode}
         active={state.codeBlock}
+        Icon={SquareCode}
+        label="Code block"
         onClick={() => editor.chain().focus().toggleCodeBlock().run()}
       />
       <ToolbarButton
-        label="Undo"
-        Icon={Undo2}
         disabled={!state.canUndo}
+        Icon={Undo2}
+        label="Undo"
         onClick={() => editor.chain().focus().undo().run()}
       />
       <ToolbarButton
-        label="Redo"
-        Icon={Redo2}
         disabled={!state.canRedo}
+        Icon={Redo2}
+        label="Redo"
         onClick={() => editor.chain().focus().redo().run()}
       />
     </div>
@@ -165,15 +165,15 @@ function ToolbarButton({
 }) {
   return (
     <Button
-      type="button"
-      variant="ghost"
-      size="icon-sm"
-      title={label}
-      disabled={disabled}
       aria-label={label}
       aria-pressed={active}
-      onClick={onClick}
       className={cn("cursor-pointer", active && "bg-muted")}
+      disabled={disabled}
+      size="icon-sm"
+      title={label}
+      type="button"
+      variant="ghost"
+      onClick={onClick}
     >
       <Icon className="size-4" />
     </Button>

@@ -30,8 +30,8 @@ async function ChangePasswordGate() {
         <Card.CardHeader>
           <Card.CardTitle>
             <PageHeader
-              title="Change password"
               description="This password has expired"
+              title="Change password"
             />
           </Card.CardTitle>
         </Card.CardHeader>
@@ -42,8 +42,8 @@ async function ChangePasswordGate() {
         </Card.CardContent>
         <Card.CardFooter className="flex justify-center">
           <LogOutButton
-            displayName={session.user.name}
             className="min-w-40"
+            displayName={session.user.name}
             signOutMessage={`${session.user.name}, you have been logged out successfully`}
           />
         </Card.CardFooter>

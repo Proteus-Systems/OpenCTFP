@@ -95,8 +95,8 @@ export async function UsersTable({
                   <Table.TableCell>
                     {isAnonymous ? (
                       <Badge
-                        variant="secondary"
                         className="font-mono uppercase"
+                        variant="secondary"
                       >
                         Guest account
                       </Badge>
@@ -117,10 +117,10 @@ export async function UsersTable({
                   <Table.TableCell>{user.banned && <Check />}</Table.TableCell>
                   <Table.TableCell>
                     <UserActions
-                      name={user.name}
-                      userId={user.id}
-                      role={isRole(user.role) ? user.role : "player"}
                       banned={user.banned}
+                      canBan={!isSelf}
+                      canChangeRole={!isAnonymous}
+                      canDelete={!isSelf}
                       canResetPassword={
                         user.role !== "owner" &&
                         !user.banned &&
@@ -128,9 +128,9 @@ export async function UsersTable({
                         !isSelf
                       }
                       canResetRecoveryCode={isAnonymous && !user.banned}
-                      canChangeRole={!isAnonymous}
-                      canBan={!isSelf}
-                      canDelete={!isSelf}
+                      name={user.name}
+                      role={isRole(user.role) ? user.role : "player"}
+                      userId={user.id}
                     />
                   </Table.TableCell>
                 </Table.TableRow>
@@ -142,12 +142,12 @@ export async function UsersTable({
           <Pagination.PaginationContent>
             <Pagination.PaginationItem>
               <Pagination.PaginationPrevious
+                aria-disabled={page <= 1}
+                className={page <= 1 ? "pointer-events-none opacity-50" : ""}
                 href={`?${new URLSearchParams({
                   ...(q && { q }),
                   page: String(Math.max(1, page - 1)),
                 })}`}
-                aria-disabled={page <= 1}
-                className={page <= 1 ? "pointer-events-none opacity-50" : ""}
               />
             </Pagination.PaginationItem>
 
@@ -171,14 +171,14 @@ export async function UsersTable({
 
             <Pagination.PaginationItem>
               <Pagination.PaginationNext
-                href={`?${new URLSearchParams({
-                  ...(q && { q }),
-                  page: String(Math.min(totalPages, page + 1)),
-                })}`}
                 aria-disabled={page >= totalPages}
                 className={
                   page >= totalPages ? "pointer-events-none opacity-50" : ""
                 }
+                href={`?${new URLSearchParams({
+                  ...(q && { q }),
+                  page: String(Math.min(totalPages, page + 1)),
+                })}`}
               />
             </Pagination.PaginationItem>
           </Pagination.PaginationContent>
@@ -188,9 +188,9 @@ export async function UsersTable({
   }
   return (
     <EmptyState
+      description="Try searching for something else"
       icon={UsersRound}
       title="No users found"
-      description="Try searching for something else"
     />
   );
 }

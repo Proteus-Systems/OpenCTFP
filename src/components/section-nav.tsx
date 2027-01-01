@@ -36,7 +36,6 @@ export function SectionNav({
         return (
           <Link
             key={link.href}
-            href={link.href}
             aria-current={isActive ? "page" : undefined}
             className={cn(
               "flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium whitespace-nowrap",
@@ -44,6 +43,7 @@ export function SectionNav({
                 ? "bg-muted text-foreground"
                 : "text-muted-foreground hover:bg-muted/50 hover:text-foreground",
             )}
+            href={link.href}
           >
             <Icon className="size-4" />
             {link.name}

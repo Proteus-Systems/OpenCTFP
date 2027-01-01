@@ -19,7 +19,7 @@ export default function UsersAdminPage({
 }) {
   return (
     <>
-      <PageHeader title="Users" description="View and manage users here" />
+      <PageHeader description="View and manage users here" title="Users" />
       <div className="mt-4 mb-10 flex flex-wrap items-center justify-between gap-4">
         <HelpLink
           label="How to manage users"

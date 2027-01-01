@@ -12,11 +12,11 @@ export const metadata: Metadata = {
 export default function EventsPage() {
   return (
     <PageContainer>
-      <PageHeader title="Events" className="mb-8" />
+      <PageHeader className="mb-8" title="Events" />
       <EmptyState
+        description="Events will show up here when published"
         icon={Flag}
         title="No events found"
-        description="Events will show up here when published"
       />
     </PageContainer>
   );

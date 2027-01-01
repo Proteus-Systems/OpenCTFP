@@ -26,7 +26,7 @@ export function MobileNav({ userMenu }: { userMenu: React.ReactNode }) {
     <div className="justify-self-end md:hidden">
       <Sheet.Sheet open={open} onOpenChange={setOpen}>
         <Sheet.SheetTrigger asChild>
-          <Button variant="ghost" size="icon">
+          <Button size="icon" variant="ghost">
             <MenuIcon />
             <span className="sr-only">Open menu</span>
           </Button>
@@ -50,14 +50,14 @@ export function MobileNav({ userMenu }: { userMenu: React.ReactNode }) {
               return (
                 <Link
                   key={link.href}
-                  href={link.href}
+                  aria-current={isActive ? "page" : undefined}
                   className={cn(
                     "text-sm font-medium",
                     isActive
                       ? "text-foreground"
                       : "text-muted-foreground hover:text-foreground",
                   )}
-                  aria-current={isActive ? "page" : undefined}
+                  href={link.href}
                 >
                   {link.name}
                 </Link>

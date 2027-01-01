@@ -38,13 +38,13 @@ async function EventSidebar({ params }: { params: EventParams }) {
   return (
     <>
       <Link
-        href={backHref}
         className="mb-4 flex items-center gap-2 px-3 text-sm text-muted-foreground hover:text-foreground"
+        href={backHref}
       >
         <ArrowLeft className="size-4" />
         {backLabel}
       </Link>
-      <EventNav eventName={event.name} eventId={eventId} />
+      <EventNav eventId={eventId} eventName={event.name} />
     </>
   );
 }

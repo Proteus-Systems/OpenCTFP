@@ -20,12 +20,12 @@ export function PasswordInput({
         className={cn("pr-10", className)}
       />
       <Button
+        aria-label={visibility ? "Hide password" : "Show password"}
+        className="absolute inset-y-0 right-1 my-auto cursor-pointer"
+        size="icon"
         type="button"
         variant="ghost"
-        size="icon"
-        aria-label={visibility ? "Hide password" : "Show password"}
         onClick={() => setVisibility((prev) => !prev)}
-        className="absolute inset-y-0 right-1 my-auto cursor-pointer"
       >
         {visibility ? <EyeOff /> : <Eye />}
       </Button>

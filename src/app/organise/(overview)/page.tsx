@@ -42,9 +42,9 @@ async function EventsList() {
   if (events.length < 1) {
     return (
       <EmptyState
+        description="Events you create will show up here"
         icon={Flag}
         title="No events yet"
-        description="Events you create will show up here"
       />
     );
   }

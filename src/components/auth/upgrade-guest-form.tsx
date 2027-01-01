@@ -55,15 +55,15 @@ export function UpgradeGuestForm() {
   return (
     <Card.Card>
       <form
+        className="flex flex-col gap-6"
         method="post"
         onSubmit={handleSubmit}
-        className="flex flex-col gap-6"
       >
         <Card.CardHeader>
           <Card.CardTitle>
             <PageHeader
-              title="Upgrade your account"
               description="Add an email and password to keep your progress and appear on the global leaderboard"
+              title="Upgrade your account"
             />
           </Card.CardTitle>
         </Card.CardHeader>
@@ -71,46 +71,46 @@ export function UpgradeGuestForm() {
           <div className="grid gap-2">
             <Label htmlFor="email">Email</Label>
             <Input
-              type="email"
-              name="email"
-              id="email"
-              placeholder="alex@example.com"
-              autoComplete="email"
-              onChange={(e) => setEmail(e.target.value)}
               aria-describedby="email-hint"
+              autoComplete="email"
+              id="email"
+              name="email"
+              placeholder="alex@example.com"
               required
+              type="email"
+              onChange={(e) => setEmail(e.target.value)}
             />
-            <span id="email-hint" className="text-sm text-muted-foreground">
+            <span className="text-sm text-muted-foreground" id="email-hint">
               Only used to log in. We never send emails
             </span>
           </div>
           <div className="grid gap-2">
             <Label htmlFor="password">Password</Label>
             <PasswordInput
-              name="password"
-              id="password"
-              placeholder="********"
               autoComplete="new-password"
-              onChange={(e) => setPassword(e.target.value)}
+              id="password"
               minLength={8}
+              name="password"
+              placeholder="********"
               required
+              onChange={(e) => setPassword(e.target.value)}
             />
           </div>
           <div className="grid gap-2">
             <Label htmlFor="password-rep">Repeat password</Label>
             <PasswordInput
-              name="password-rep"
-              id="password-rep"
-              placeholder="********"
               autoComplete="new-password"
-              onChange={(e) => setPasswordRep(e.target.value)}
+              id="password-rep"
+              name="password-rep"
+              placeholder="********"
               required
+              onChange={(e) => setPasswordRep(e.target.value)}
             />
           </div>
         </Card.CardContent>
         <Card.CardFooter className="flex flex-col items-center justify-center gap-3">
           {error && (
-            <p role="alert" className="text-destructive">
+            <p className="text-destructive" role="alert">
               {error}
             </p>
           )}
@@ -119,9 +119,9 @@ export function UpgradeGuestForm() {
             logged out
           </span>
           <Button
-            type="submit"
-            disabled={pending}
             className="w-full cursor-pointer"
+            disabled={pending}
+            type="submit"
           >
             {pending ? "Upgrading..." : "Upgrade account"}
           </Button>

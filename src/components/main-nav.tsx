@@ -15,14 +15,14 @@ export function MainNav() {
         return (
           <Link
             key={link.href}
-            href={link.href}
+            aria-current={isActive ? "page" : undefined}
             className={cn(
               "text-sm font-medium",
               isActive
                 ? "text-foreground"
                 : "text-muted-foreground hover:text-foreground",
             )}
-            aria-current={isActive ? "page" : undefined}
+            href={link.href}
           >
             {link.name}
           </Link>

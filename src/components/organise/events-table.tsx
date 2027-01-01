@@ -31,20 +31,20 @@ export function EventsTable({
           <Table.TableRow key={event.id}>
             <Table.TableCell className="max-w-80 truncate">
               <Link
-                href={`/organise/${event.id}`}
                 className="font-medium underline-offset-4 hover:underline"
+                href={`/organise/${event.id}`}
               >
                 {event.name}
               </Link>
             </Table.TableCell>
             <Table.TableCell>
               <Badge
+                className="font-mono"
                 variant={
                   event.state === "DRAFT" || event.state === "PAUSED"
                     ? "secondary"
                     : "default"
                 }
-                className="font-mono"
               >
                 {event.state}
               </Badge>

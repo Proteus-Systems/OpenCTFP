@@ -20,9 +20,9 @@ export function TimedConfirmButton({
 
   return (
     <Button
+      className={cn("cursor-pointer", className)}
       disabled={remaining > 0}
       onClick={onConfirm}
-      className={cn("cursor-pointer", className)}
     >
       {label} {remaining > 0 && `(${remaining})`}
     </Button>

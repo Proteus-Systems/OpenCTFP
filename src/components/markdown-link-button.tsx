@@ -69,14 +69,14 @@ export function MarkdownLinkButton({
     <Popover.Popover open={open} onOpenChange={handleOpenChange}>
       <Popover.PopoverTrigger asChild>
         <Button
-          type="button"
-          variant="ghost"
-          size="icon-sm"
-          title="Link"
-          disabled={disabled}
           aria-label="Link"
           aria-pressed={active}
           className={cn("cursor-pointer", active && "bg-muted")}
+          disabled={disabled}
+          size="icon-sm"
+          title="Link"
+          type="button"
+          variant="ghost"
         >
           <Link className="size-4" />
         </Button>
@@ -90,10 +90,10 @@ export function MarkdownLinkButton({
         <div className="grid gap-2">
           <Label htmlFor="link-url">Link address</Label>
           <Input
-            type="text"
             id="link-url"
-            value={url}
             placeholder="example.com"
+            type="text"
+            value={url}
             onChange={(e) => setUrl(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Enter") {
@@ -103,26 +103,26 @@ export function MarkdownLinkButton({
             }}
           />
           {error && (
-            <p role="alert" className="text-sm text-destructive">
+            <p className="text-sm text-destructive" role="alert">
               {error}
             </p>
           )}
           <div className="flex gap-2">
             {active && (
               <Button
+                className="cursor-pointer"
+                size="sm"
                 type="button"
                 variant="outline"
-                size="sm"
-                className="cursor-pointer"
                 onClick={remove}
               >
                 Remove
               </Button>
             )}
             <Button
-              type="button"
-              size="sm"
               className="cursor-pointer"
+              size="sm"
+              type="button"
               onClick={save}
             >
               Save

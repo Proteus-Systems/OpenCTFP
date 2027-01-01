@@ -44,12 +44,12 @@ async function EventDetails({ params }: { params: EventParams }) {
       <div className="mb-8 flex flex-wrap items-center gap-5">
         <PageHeader title={event.name} />
         <Badge
+          className="font-mono"
           variant={
             event.state === "DRAFT" || event.state === "PAUSED"
               ? "secondary"
               : "default"
           }
-          className="font-mono"
         >
           {event.state}
         </Badge>
@@ -62,7 +62,7 @@ async function EventDetails({ params }: { params: EventParams }) {
             </span>
             <div className="flex items-center">
               <NewJoinCodeButton eventId={eventId} />
-              <CopyButton text={event.joinCode} label="Copy join code" />
+              <CopyButton label="Copy join code" text={event.joinCode} />
             </div>
           </div>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -73,10 +73,10 @@ async function EventDetails({ params }: { params: EventParams }) {
         </OverviewCard>
         <OverviewCard Icon={CalendarDays} label="Schedule">
           <Schedule
-            startsAt={event.startsAt}
-            endsAt={event.endsAt}
             durationMinutes={event.durationMinutes}
+            endsAt={event.endsAt}
             eventId={eventId}
+            startsAt={event.startsAt}
           />
         </OverviewCard>
         <OverviewCard Icon={Flag} label="Challenges">
@@ -104,9 +104,9 @@ async function EventDetails({ params }: { params: EventParams }) {
             Description
           </span>
           <Link
-            href={`/organise/${eventId}/settings`}
             aria-label="Edit description"
             className="flex items-center gap-1 underline underline-offset-4"
+            href={`/organise/${eventId}/settings`}
           >
             <PencilIcon className="size-3" />
             Edit
@@ -182,8 +182,8 @@ function Schedule({
     <div className="flex flex-col items-start gap-1">
       <span>Not scheduled yet.</span>
       <Link
-        href={`/organise/${eventId}/settings`}
         className="underline underline-offset-4"
+        href={`/organise/${eventId}/settings`}
       >
         Set a schedule in settings
       </Link>

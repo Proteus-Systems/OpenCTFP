@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 export default function HomePage() {
   return (
     <PageContainer>
-      <PageHeader title="Home" className="mb-8" />
+      <PageHeader className="mb-8" title="Home" />
       <Button asChild>
         <Link href="/events">Events</Link>
       </Button>

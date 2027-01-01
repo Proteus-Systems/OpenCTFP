@@ -54,62 +54,62 @@ export function ChangePasswordForm() {
   }
 
   return (
-    <form method="post" onSubmit={handleSubmit} className="flex flex-col gap-4">
+    <form className="flex flex-col gap-4" method="post" onSubmit={handleSubmit}>
       <div className="grid gap-2">
         <Label htmlFor="current-password">Current password</Label>
         <PasswordInput
-          name="current-password"
-          id="current-password"
-          value={currentPassword}
-          placeholder="********"
           autoComplete="current-password"
-          onChange={(e) => setCurrentPassword(e.target.value)}
+          id="current-password"
+          name="current-password"
+          placeholder="********"
           required
+          value={currentPassword}
+          onChange={(e) => setCurrentPassword(e.target.value)}
         />
       </div>
       <div className="grid gap-2">
         <Label htmlFor="password">New password</Label>
         <PasswordInput
-          name="password"
-          id="password"
-          value={password}
-          placeholder="********"
           autoComplete="new-password"
+          id="password"
+          maxLength={128}
+          minLength={8}
+          name="password"
+          placeholder="********"
+          required
+          value={password}
           onChange={(e) => {
             if (error === "Passwords must be the same.") {
               setError("");
             }
             setPassword(e.target.value);
           }}
-          minLength={8}
-          maxLength={128}
-          required
         />
       </div>
       <div className="grid gap-2">
         <Label htmlFor="password-rep">Repeat new password</Label>
         <PasswordInput
-          name="password-rep"
-          id="password-rep"
-          value={passwordRep}
-          placeholder="********"
           autoComplete="new-password"
+          id="password-rep"
+          name="password-rep"
+          placeholder="********"
+          required
+          value={passwordRep}
           onChange={(e) => {
             if (error === "Passwords must be the same.") {
               setError("");
             }
             setPasswordRep(e.target.value);
           }}
-          required
         />
       </div>
       <div className="flex flex-col items-start justify-center gap-3">
         {error && (
-          <p role="alert" className="text-destructive">
+          <p className="text-destructive" role="alert">
             {error}
           </p>
         )}
-        <Button type="submit" disabled={pending} className="cursor-pointer">
+        <Button className="cursor-pointer" disabled={pending} type="submit">
           {pending ? "Changing..." : "Change password"}
         </Button>
       </div>

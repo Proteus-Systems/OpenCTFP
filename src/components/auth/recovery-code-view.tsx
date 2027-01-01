@@ -22,8 +22,8 @@ export function RecoveryCodeView({
       <Card.CardHeader>
         <Card.CardTitle>
           <PageHeader
-            title="Your account recovery code"
             description="This code will allow you to recover your progress on another device or after clearing your browser data; it will not be shown again"
+            title="Your account recovery code"
           />
         </Card.CardTitle>
       </Card.CardHeader>
@@ -36,8 +36,8 @@ export function RecoveryCodeView({
       </Card.CardContent>
       <Card.CardFooter>
         <RecoveryCodeActions
-          recoveryCode={recoveryCode}
           name={name}
+          recoveryCode={recoveryCode}
           onDone={onDone}
         />
       </Card.CardFooter>

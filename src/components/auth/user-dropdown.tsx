@@ -91,9 +91,9 @@ export function UserDropdown({
       <Dropdown.DropdownMenu>
         <Dropdown.DropdownMenuTrigger asChild>
           <Button
-            variant="ghost"
-            size="icon"
             className="cursor-pointer rounded-full"
+            size="icon"
+            variant="ghost"
           >
             <Avatar>
               <AvatarFallback>{userInitials}</AvatarFallback>
@@ -104,7 +104,7 @@ export function UserDropdown({
           <Dropdown.DropdownMenuLabel className="flex flex-col gap-1">
             <p className="text-base font-medium text-foreground">{name}</p>
             {isAnonymous ? (
-              <Badge variant="secondary" className="font-mono uppercase">
+              <Badge className="font-mono uppercase" variant="secondary">
                 Guest account
               </Badge>
             ) : (
@@ -114,7 +114,7 @@ export function UserDropdown({
             )}
           </Dropdown.DropdownMenuLabel>
           {!isAnonymous && (
-            <Dropdown.DropdownMenuItem className="cursor-pointer" asChild>
+            <Dropdown.DropdownMenuItem asChild className="cursor-pointer">
               <Link href="/account">
                 <UserRound />
                 Account settings
@@ -122,7 +122,7 @@ export function UserDropdown({
             </Dropdown.DropdownMenuItem>
           )}
           {hasRole(role, "organiser") && (
-            <Dropdown.DropdownMenuItem className="cursor-pointer" asChild>
+            <Dropdown.DropdownMenuItem asChild className="cursor-pointer">
               <Link href="/organise">
                 <CalendarCog />
                 Organise events
@@ -130,7 +130,7 @@ export function UserDropdown({
             </Dropdown.DropdownMenuItem>
           )}
           {hasRole(role, "owner") && (
-            <Dropdown.DropdownMenuItem className="cursor-pointer" asChild>
+            <Dropdown.DropdownMenuItem asChild className="cursor-pointer">
               <Link href="/admin">
                 <Shield />
                 Admin
@@ -140,8 +140,8 @@ export function UserDropdown({
           {isAnonymous && (
             <>
               <Dropdown.DropdownMenuItem
-                className="cursor-pointer items-start"
                 asChild
+                className="cursor-pointer items-start"
               >
                 <Link href="/upgrade">
                   <ArrowUpCircle className="mt-0.5" />
@@ -154,12 +154,12 @@ export function UserDropdown({
                 </Link>
               </Dropdown.DropdownMenuItem>
               <Dropdown.DropdownMenuItem
+                className="cursor-pointer"
                 disabled={regenPending}
                 onSelect={() => {
                   setNewCode(null);
                   setDialogState("regenerate");
                 }}
-                className="cursor-pointer"
               >
                 <KeyRound />
                 New recovery code
@@ -168,8 +168,9 @@ export function UserDropdown({
           )}
           <Dropdown.DropdownMenuSeparator />
           <Dropdown.DropdownMenuItem
-            variant="destructive"
+            className="cursor-pointer"
             disabled={logoutPending}
+            variant="destructive"
             onSelect={() => {
               if (isAnonymous) {
                 setDialogState("logout");
@@ -177,7 +178,6 @@ export function UserDropdown({
                 logOut();
               }
             }}
-            className="cursor-pointer"
           >
             <LogOut />
             {logoutPending ? "Logging out..." : "Log out"}
@@ -209,8 +209,8 @@ export function UserDropdown({
           <Dialog.DialogFooter className={newCode ? "sm:flex-col" : undefined}>
             {newCode ? (
               <RecoveryCodeActions
-                recoveryCode={newCode}
                 name={name}
+                recoveryCode={newCode}
                 onDone={() => {
                   setDialogState(null);
                 }}
@@ -219,18 +219,18 @@ export function UserDropdown({
               <>
                 <Dialog.DialogClose asChild>
                   <Button
-                    variant="outline"
-                    disabled={regenPending}
                     className="cursor-pointer"
+                    disabled={regenPending}
+                    variant="outline"
                   >
                     Cancel
                   </Button>
                 </Dialog.DialogClose>
                 <Button
+                  className="cursor-pointer"
+                  disabled={regenPending}
                   variant="destructive"
                   onClick={regenerateCode}
-                  disabled={regenPending}
-                  className="cursor-pointer"
                 >
                   {regenPending ? "Creating..." : "Create code"}
                 </Button>
@@ -261,18 +261,18 @@ export function UserDropdown({
           <Dialog.DialogFooter>
             <Dialog.DialogClose asChild>
               <Button
-                variant="outline"
-                disabled={logoutPending}
                 className="cursor-pointer"
+                disabled={logoutPending}
+                variant="outline"
               >
                 Cancel
               </Button>
             </Dialog.DialogClose>
             <Button
+              className="cursor-pointer"
+              disabled={logoutPending}
               variant="destructive"
               onClick={logOut}
-              disabled={logoutPending}
-              className="cursor-pointer"
             >
               {logoutPending ? "Logging out..." : "Log out"}
             </Button>

@@ -74,7 +74,7 @@ export function UserActions({
     <>
       <Dropdown.DropdownMenu>
         <Dropdown.DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="icon" className="size-8 cursor-pointer">
+          <Button className="size-8 cursor-pointer" size="icon" variant="ghost">
             <MoreHorizontalIcon />
             <span className="sr-only">Open menu</span>
           </Button>
@@ -82,46 +82,46 @@ export function UserActions({
         <Dropdown.DropdownMenuContent>
           {canChangeRole && (
             <Dropdown.DropdownMenuItem
+              className="cursor-pointer"
               onSelect={() => {
                 setSelectedRole(role);
                 setRoleDialogOpen(true);
               }}
-              className="cursor-pointer"
             >
               Change Role
             </Dropdown.DropdownMenuItem>
           )}
           {canResetPassword && (
             <Dropdown.DropdownMenuItem
+              className="cursor-pointer"
               onSelect={() => {
                 setPasswordDialogState("confirm");
                 setTempPassword("");
                 setPasswordDialogOpen(true);
               }}
-              className="cursor-pointer"
             >
               Reset password
             </Dropdown.DropdownMenuItem>
           )}
           {canResetRecoveryCode && (
             <Dropdown.DropdownMenuItem
+              className="cursor-pointer"
               onSelect={() => {
                 setCodeDialogOpen(true);
                 setRecoveryCode(null);
               }}
-              className="cursor-pointer"
             >
               Reset recovery code
             </Dropdown.DropdownMenuItem>
           )}
           {canBan && (
             <Dropdown.DropdownMenuItem
+              className="cursor-pointer"
               variant={banned ? "default" : "destructive"}
               onSelect={() => {
                 setBanReason("");
                 setBanDialogOpen(true);
               }}
-              className="cursor-pointer"
             >
               {banned ? "Unban" : "Ban"}
             </Dropdown.DropdownMenuItem>
@@ -130,11 +130,11 @@ export function UserActions({
             <>
               <Dropdown.DropdownMenuSeparator />
               <Dropdown.DropdownMenuItem
+                className="cursor-pointer"
                 variant="destructive"
                 onSelect={() => {
                   setDeleteDialogOpen(true);
                 }}
-                className="cursor-pointer"
               >
                 Delete
               </Dropdown.DropdownMenuItem>
@@ -155,13 +155,13 @@ export function UserActions({
             onValueChange={(value) => setSelectedRole(value as Role)}
           >
             {ROLES.map((role) => (
-              <div className="flex items-center gap-2" key={role}>
+              <div key={role} className="flex items-center gap-2">
                 <RadioGroup.RadioGroupItem
-                  value={role}
-                  id={role}
                   className="cursor-pointer"
+                  id={role}
+                  value={role}
                 />
-                <label htmlFor={role} className="cursor-pointer capitalize">
+                <label className="cursor-pointer capitalize" htmlFor={role}>
                   {role}
                 </label>
               </div>
@@ -170,14 +170,16 @@ export function UserActions({
           <Dialog.DialogFooter>
             <Dialog.DialogClose asChild>
               <Button
-                variant="outline"
-                disabled={isSaving}
                 className="cursor-pointer"
+                disabled={isSaving}
+                variant="outline"
               >
                 Cancel
               </Button>
             </Dialog.DialogClose>
             <Button
+              className="cursor-pointer"
+              disabled={isSaving}
               type="submit"
               onClick={async () => {
                 setIsSaving(true);
@@ -201,8 +203,6 @@ export function UserActions({
                   setIsSaving(false);
                 }
               }}
-              disabled={isSaving}
-              className="cursor-pointer"
             >
               {isSaving ? (
                 <>
@@ -241,9 +241,9 @@ export function UserActions({
           </Dialog.DialogDescription>
           {passwordDialogState === "confirm" && (
             <HelpLink
+              className="w-fit"
               label="How password resets work"
               path="/accounts/resetting-a-password/"
-              className="w-fit"
             />
           )}
           {passwordDialogState === "password" && tempPassword && (
@@ -258,17 +258,17 @@ export function UserActions({
               <>
                 <Dialog.DialogClose asChild>
                   <Button
-                    variant="outline"
-                    disabled={isSaving}
                     className="cursor-pointer"
+                    disabled={isSaving}
+                    variant="outline"
                   >
                     Cancel
                   </Button>
                 </Dialog.DialogClose>
                 <Button
-                  type="submit"
-                  disabled={isSaving}
                   className="cursor-pointer"
+                  disabled={isSaving}
+                  type="submit"
                   onClick={async () => {
                     setIsSaving(true);
                     try {
@@ -340,32 +340,34 @@ export function UserActions({
           </Dialog.DialogDescription>
           {!recoveryCode && (
             <HelpLink
+              className="w-fit"
               label="How recovery code resets work"
               path="/accounts/recovery-codes/#resetting-a-guests-code"
-              className="w-fit"
             />
           )}
           {recoveryCode && <RecoveryCodeBox recoveryCode={recoveryCode} />}
           <Dialog.DialogFooter>
             {recoveryCode ? (
               <RecoveryCodeActions
-                recoveryCode={recoveryCode}
-                name={name}
                 label="I've passed it on"
+                name={name}
+                recoveryCode={recoveryCode}
                 onDone={() => setCodeDialogOpen(false)}
               />
             ) : (
               <>
                 <Dialog.DialogClose asChild>
                   <Button
-                    variant="outline"
-                    disabled={isSaving}
                     className="cursor-pointer"
+                    disabled={isSaving}
+                    variant="outline"
                   >
                     Cancel
                   </Button>
                 </Dialog.DialogClose>
                 <Button
+                  className="cursor-pointer"
+                  disabled={isSaving}
                   type="submit"
                   onClick={async () => {
                     setIsSaving(true);
@@ -386,8 +388,6 @@ export function UserActions({
                       setIsSaving(false);
                     }
                   }}
-                  disabled={isSaving}
-                  className="cursor-pointer"
                 >
                   {isSaving ? (
                     <>
@@ -417,10 +417,10 @@ export function UserActions({
             <>
               <Label htmlFor="ban-reason">Why are you banning {name}?</Label>
               <Input
-                type="text"
                 id="ban-reason"
                 name="ban-reason"
                 placeholder="Ban reason..."
+                type="text"
                 value={banReason}
                 onChange={(e) => setBanReason(e.target.value)}
               />
@@ -429,18 +429,18 @@ export function UserActions({
           <Dialog.DialogFooter>
             <Dialog.DialogClose asChild>
               <Button
-                variant="outline"
-                disabled={isSaving}
                 className="cursor-pointer"
+                disabled={isSaving}
+                variant="outline"
               >
                 Cancel
               </Button>
             </Dialog.DialogClose>
             <Button
+              className="cursor-pointer"
+              disabled={isSaving}
               type="submit"
               variant={banned ? "default" : "destructive"}
-              disabled={isSaving}
-              className="cursor-pointer"
               onClick={async () => {
                 setIsSaving(true);
                 try {
@@ -491,14 +491,16 @@ export function UserActions({
           <Dialog.DialogFooter>
             <Dialog.DialogClose asChild>
               <Button
-                variant="outline"
-                disabled={isSaving}
                 className="cursor-pointer"
+                disabled={isSaving}
+                variant="outline"
               >
                 Cancel
               </Button>
             </Dialog.DialogClose>
             <Button
+              className="cursor-pointer"
+              disabled={isSaving}
               type="submit"
               variant="destructive"
               onClick={async () => {
@@ -522,8 +524,6 @@ export function UserActions({
                   setIsSaving(false);
                 }
               }}
-              disabled={isSaving}
-              className="cursor-pointer"
             >
               {isSaving ? (
                 <>

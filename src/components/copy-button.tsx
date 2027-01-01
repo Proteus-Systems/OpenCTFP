@@ -45,13 +45,13 @@ export function CopyButton({ text, label }: { text: string; label: string }) {
 
   return (
     <Button
-      variant="ghost"
-      size="icon"
-      onClick={handleClick}
-      title={label}
       aria-label={label}
-      disabled={copied}
       className="cursor-pointer"
+      disabled={copied}
+      size="icon"
+      title={label}
+      variant="ghost"
+      onClick={handleClick}
     >
       {copied ? <Check /> : <Copy />}
     </Button>
