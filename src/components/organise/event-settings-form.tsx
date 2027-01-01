@@ -6,6 +6,7 @@ import { toast } from "sonner";
 
 import { updateEventAction } from "@/app/organise/[eventId]/settings/actions";
 import { DateTimeInput } from "@/components/date-time-input";
+import { MarkdownEditor } from "@/components/markdown-editor";
 import { SettingsSection } from "@/components/settings-section";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,7 +14,6 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
-import { Textarea } from "@/components/ui/textarea";
 import { useIsBrowser } from "@/hooks/use-is-browser";
 import type { EventSettings } from "@/lib/events/event-schema";
 import { toDateTimeInput } from "@/lib/utils";
@@ -150,14 +150,11 @@ function SettingsFields({
             />
           </div>
           <div className="grid gap-2">
-            <Label htmlFor="description">Description</Label>
-            <Textarea
-              id="description"
-              onChange={(e) => {
-                setDescription(e.target.value);
-              }}
+            <Label id="description-label">Description</Label>
+            <MarkdownEditor
               value={description}
-              className="min-h-40"
+              onChange={setDescription}
+              labelId="description-label"
             />
           </div>
         </div>
