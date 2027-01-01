@@ -7,6 +7,8 @@ export const markdownStyles = cn(
   "prose-headings:mt-5 prose-headings:mb-2 prose-p:my-2",
   "prose-ul:my-2 prose-ol:my-2 prose-li:my-0.5 prose-pre:my-3",
   "[&_li>p]:my-0 [&>:first-child]:mt-0 [&>:last-child]:mb-0",
+  "[&_:not(pre)>code]:rounded-md [&_:not(pre)>code]:bg-muted",
+  "[&_:not(pre)>code]:px-1.5 [&_:not(pre)>code]:py-0.5",
 );
 
 export function Markdown({ children }: { children: string }) {

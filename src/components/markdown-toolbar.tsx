@@ -16,6 +16,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import { MarkdownLinkButton } from "@/components/markdown-link-button";
 import { Button } from "@/components/ui/button";
 import * as Dropdown from "@/components/ui/dropdown-menu";
 
@@ -25,6 +26,7 @@ export function MarkdownToolbar({ editor }: { editor: Editor }) {
     selector: ({ editor }) => ({
       bold: editor.isActive("bold"),
       italic: editor.isActive("italic"),
+      link: editor.isActive("link"),
       bulletList: editor.isActive("bulletList"),
       orderedList: editor.isActive("orderedList"),
       blockquote: editor.isActive("blockquote"),
@@ -96,6 +98,11 @@ export function MarkdownToolbar({ editor }: { editor: Editor }) {
         Icon={Italic}
         active={state.italic}
         onClick={() => editor.chain().focus().toggleItalic().run()}
+      />
+      <MarkdownLinkButton
+        editor={editor}
+        active={state.link}
+        disabled={state.code || state.codeBlock}
       />
       <ToolbarButton
         label="Bullet list"

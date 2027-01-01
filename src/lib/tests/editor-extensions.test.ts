@@ -3,15 +3,17 @@ import { describe, expect, test } from "vitest";
 
 import { editorExtensions } from "@/lib/markdown/editor-extensions";
 
-function roundTrip(markdown: string) {
-  const editor = new Editor({
+function createEditor(markdown: string) {
+  return new Editor({
     element: null,
     extensions: editorExtensions,
     content: markdown,
     contentType: "markdown",
   });
+}
 
-  return editor.getMarkdown();
+function roundTrip(markdown: string) {
+  return createEditor(markdown).getMarkdown();
 }
 
 describe("Test editorExtensions", () => {
@@ -50,4 +52,22 @@ describe("Test editorExtensions", () => {
       expect(roundTrip(once)).toBe(once);
     },
   );
+
+  test.each([
+    ["bold", "**text**"],
+    ["italic", "*text*"],
+    ["inline code", "`text`"],
+    ["bold in a list", "- **text**"],
+  ])("turns off %s on a new line", (_name, markdown) => {
+    const editor = createEditor(markdown);
+
+    editor.commands.setTextSelection(editor.state.doc.content.size);
+    editor.commands.first(({ commands }) => [
+      () => commands.splitListItem("listItem"),
+      () => commands.splitBlock(),
+    ]);
+
+    expect(editor.state.storedMarks ?? []).toEqual([]);
+    expect(editor.state.selection.$from.marks()).toEqual([]);
+  });
 });
