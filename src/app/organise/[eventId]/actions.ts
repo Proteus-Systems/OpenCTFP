@@ -3,6 +3,11 @@
 import z from "zod";
 
 import {
+  archiveEvent,
+  type ArchiveEventResult,
+} from "@/lib/events/archive-event";
+import { deleteEvent, type DeleteEventResult } from "@/lib/events/delete-event";
+import {
   publishEvent,
   type PublishEventResult,
 } from "@/lib/events/publish-event";
@@ -10,6 +15,10 @@ import {
   regenerateJoinCode,
   type RegenerateJoinCodeResult,
 } from "@/lib/events/regenerate-join-code";
+import {
+  restoreEvent,
+  type RestoreEventResult,
+} from "@/lib/events/restore-event";
 
 const eventIdSchema = z.object({
   eventId: z.string().trim().min(1),
@@ -43,4 +52,47 @@ export async function publishEventAction(
   }
 
   return publishEvent(checkResult.data);
+}
+
+export async function deleteEventAction(
+  params: z.infer<typeof eventIdSchema>,
+): Promise<DeleteEventResult> {
+  const checkResult = eventIdSchema.safeParse(params);
+
+  if (!checkResult.success) {
+    return {
+      success: false,
+      message: checkResult.error.issues[0]?.message ?? "Invalid input",
+    };
+  }
+
+  return deleteEvent(checkResult.data);
+}
+export async function archiveEventAction(
+  params: z.infer<typeof eventIdSchema>,
+): Promise<ArchiveEventResult> {
+  const checkResult = eventIdSchema.safeParse(params);
+
+  if (!checkResult.success) {
+    return {
+      success: false,
+      message: checkResult.error.issues[0]?.message ?? "Invalid input",
+    };
+  }
+
+  return archiveEvent(checkResult.data);
+}
+export async function restoreEventAction(
+  params: z.infer<typeof eventIdSchema>,
+): Promise<RestoreEventResult> {
+  const checkResult = eventIdSchema.safeParse(params);
+
+  if (!checkResult.success) {
+    return {
+      success: false,
+      message: checkResult.error.issues[0]?.message ?? "Invalid input",
+    };
+  }
+
+  return restoreEvent(checkResult.data);
 }

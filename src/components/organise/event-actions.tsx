@@ -1,0 +1,181 @@
+"use client";
+
+import { MoreHorizontalIcon } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { toast } from "sonner";
+
+import {
+  archiveEventAction,
+  deleteEventAction,
+  restoreEventAction,
+} from "@/app/organise/[eventId]/actions";
+import { Button } from "@/components/ui/button";
+import * as Dialog from "@/components/ui/dialog";
+import * as Dropdown from "@/components/ui/dropdown-menu";
+
+export function EventActions({
+  eventId,
+  name,
+  backHref,
+  canDelete,
+  canArchive,
+  canRestore,
+}: {
+  eventId: string;
+  name: string;
+  backHref: string;
+  canDelete: boolean;
+  canArchive: boolean;
+  canRestore: boolean;
+}) {
+  const router = useRouter();
+
+  const [pending, setPending] = useState(false);
+
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [archiveDialogOpen, setArchiveDialogOpen] = useState(false);
+
+  async function runAction(
+    callAction: ({ eventId }: { eventId: string }) => Promise<{
+      success: boolean;
+      message: string;
+    }>,
+    callback: () => void,
+  ) {
+    setPending(true);
+    try {
+      const result = await callAction({ eventId });
+      if (result.success) {
+        toast.success(result.message);
+        callback();
+      } else {
+        toast.error(result.message);
+      }
+    } catch {
+      toast.error("An unexpected error occurred, please try again later");
+    } finally {
+      setPending(false);
+    }
+  }
+
+  return (
+    <>
+      <Dropdown.DropdownMenu>
+        <Dropdown.DropdownMenuTrigger asChild>
+          <Button className="size-8 cursor-pointer" size="icon" variant="ghost">
+            <MoreHorizontalIcon />
+            <span className="sr-only">Open menu</span>
+          </Button>
+        </Dropdown.DropdownMenuTrigger>
+        <Dropdown.DropdownMenuContent>
+          {canDelete && (
+            <Dropdown.DropdownMenuItem
+              className="cursor-pointer"
+              variant="destructive"
+              onSelect={() => {
+                setDeleteDialogOpen(true);
+              }}
+            >
+              Delete event
+            </Dropdown.DropdownMenuItem>
+          )}
+          {canArchive && (
+            <Dropdown.DropdownMenuItem
+              className="cursor-pointer"
+              onSelect={() => {
+                setArchiveDialogOpen(true);
+              }}
+            >
+              Archive event
+            </Dropdown.DropdownMenuItem>
+          )}
+          {canRestore && (
+            <Dropdown.DropdownMenuItem
+              className="cursor-pointer"
+              disabled={pending}
+              onSelect={() => {
+                runAction(restoreEventAction, () => {
+                  router.refresh();
+                });
+              }}
+            >
+              Restore event
+            </Dropdown.DropdownMenuItem>
+          )}
+        </Dropdown.DropdownMenuContent>
+      </Dropdown.DropdownMenu>
+      <Dialog.Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+        <Dialog.DialogContent>
+          <Dialog.DialogHeader>
+            <Dialog.DialogTitle>Delete {name}?</Dialog.DialogTitle>
+            <Dialog.DialogDescription>
+              This can&apos;t be undone
+            </Dialog.DialogDescription>
+          </Dialog.DialogHeader>
+          <Dialog.DialogFooter>
+            <Dialog.DialogClose asChild>
+              <Button
+                className="cursor-pointer"
+                disabled={pending}
+                variant="outline"
+              >
+                Cancel
+              </Button>
+            </Dialog.DialogClose>
+            <Button
+              className="cursor-pointer"
+              disabled={pending}
+              variant="destructive"
+              onClick={() =>
+                runAction(deleteEventAction, () => {
+                  setDeleteDialogOpen(false);
+                  router.push(backHref);
+                })
+              }
+            >
+              {pending ? "Deleting..." : "Delete"}
+            </Button>
+          </Dialog.DialogFooter>
+        </Dialog.DialogContent>
+      </Dialog.Dialog>
+      <Dialog.Dialog
+        open={archiveDialogOpen}
+        onOpenChange={setArchiveDialogOpen}
+      >
+        <Dialog.DialogContent>
+          <Dialog.DialogHeader>
+            <Dialog.DialogTitle>Archive {name}?</Dialog.DialogTitle>
+            <Dialog.DialogDescription>
+              It will be hidden from your events. Nothing is deleted, and you
+              can restore it later.
+            </Dialog.DialogDescription>
+          </Dialog.DialogHeader>
+          <Dialog.DialogFooter>
+            <Dialog.DialogClose asChild>
+              <Button
+                className="cursor-pointer"
+                disabled={pending}
+                variant="outline"
+              >
+                Cancel
+              </Button>
+            </Dialog.DialogClose>
+            <Button
+              className="cursor-pointer"
+              disabled={pending}
+              onClick={() =>
+                runAction(archiveEventAction, () => {
+                  setArchiveDialogOpen(false);
+                  router.refresh();
+                })
+              }
+            >
+              {pending ? "Archiving..." : "Archive"}
+            </Button>
+          </Dialog.DialogFooter>
+        </Dialog.DialogContent>
+      </Dialog.Dialog>
+    </>
+  );
+}
