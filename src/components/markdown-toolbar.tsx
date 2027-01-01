@@ -45,7 +45,7 @@ export function MarkdownToolbar({ editor }: { editor: Editor }) {
   });
 
   return (
-    <div className="flex flex-wrap items-center gap-1 border-b p-1">
+    <div className="flex flex-wrap items-center gap-1">
       <Dropdown.DropdownMenu>
         <Dropdown.DropdownMenuTrigger asChild>
           <Button variant="ghost" className="cursor-pointer">
