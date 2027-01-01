@@ -21,6 +21,15 @@ const eslintConfig = defineConfig([
     plugins: { "unused-imports": unusedImports },
     rules: { "unused-imports/no-unused-imports": "error" },
   },
+  {
+    files: ["**/*.tsx"],
+    rules: {
+      "react/jsx-sort-props": [
+        "error",
+        { reservedFirst: true, callbacksLast: true, ignoreCase: true },
+      ],
+    },
+  },
   prettier,
 ]);
 
