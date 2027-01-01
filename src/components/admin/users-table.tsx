@@ -225,10 +225,10 @@ export function UsersTableSkeleton() {
               <Skeleton className="h-4 w-36" />
             </Table.TableCell>
             <Table.TableCell>
-              <Skeleton className="h-8 w-8" />
+              <Skeleton className="size-8" />
             </Table.TableCell>
             <Table.TableCell>
-              <Skeleton className="h-8 w-8" />
+              <Skeleton className="size-8" />
             </Table.TableCell>
           </Table.TableRow>
         ))}

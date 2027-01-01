@@ -1,6 +1,7 @@
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 import prettier from "eslint-config-prettier/flat";
+import betterTailwind from "eslint-plugin-better-tailwindcss";
 import unusedImports from "eslint-plugin-unused-imports";
 import { defineConfig, globalIgnores } from "eslint/config";
 
@@ -29,6 +30,14 @@ const eslintConfig = defineConfig([
         { reservedFirst: true, callbacksLast: true, ignoreCase: true },
       ],
     },
+  },
+  {
+    files: ["**/*.tsx"],
+    plugins: { "better-tailwindcss": betterTailwind },
+    settings: {
+      "better-tailwindcss": { entryPoint: "src/app/globals.css" },
+    },
+    rules: { "better-tailwindcss/enforce-canonical-classes": "error" },
   },
   prettier,
 ]);
