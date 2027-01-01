@@ -12,6 +12,7 @@ export async function getEventOverview(eventId: string) {
     },
     select: {
       name: true,
+      description: true,
       state: true,
       joinCode: true,
       joinMode: true,
