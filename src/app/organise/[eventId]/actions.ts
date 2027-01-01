@@ -3,18 +3,22 @@
 import z from "zod";
 
 import {
+  publishEvent,
+  type PublishEventResult,
+} from "@/lib/events/publish-event";
+import {
   regenerateJoinCode,
   type RegenerateJoinCodeResult,
 } from "@/lib/events/regenerate-join-code";
 
-const regenerateJoinCodeSchema = z.object({
+const eventIdSchema = z.object({
   eventId: z.string().trim().min(1),
 });
 
 export async function regenerateJoinCodeAction(
-  params: z.infer<typeof regenerateJoinCodeSchema>,
+  params: z.infer<typeof eventIdSchema>,
 ): Promise<RegenerateJoinCodeResult> {
-  const checkResult = regenerateJoinCodeSchema.safeParse(params);
+  const checkResult = eventIdSchema.safeParse(params);
 
   if (!checkResult.success) {
     return {
@@ -24,4 +28,19 @@ export async function regenerateJoinCodeAction(
   }
 
   return regenerateJoinCode(checkResult.data);
+}
+
+export async function publishEventAction(
+  params: z.infer<typeof eventIdSchema>,
+): Promise<PublishEventResult> {
+  const checkResult = eventIdSchema.safeParse(params);
+
+  if (!checkResult.success) {
+    return {
+      success: false,
+      message: checkResult.error.issues[0]?.message ?? "Invalid input",
+    };
+  }
+
+  return publishEvent(checkResult.data);
 }
