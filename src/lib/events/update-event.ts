@@ -27,24 +27,39 @@ export async function updateEvent({
       },
       select: {
         joinMode: true,
+        state: true,
       },
     });
+
+    if (current.state !== "DRAFT" && settings.schedule.type === "none") {
+      return {
+        success: false,
+        message: "A published event needs a schedule",
+      };
+    }
 
     const needsNewCode =
       current.joinMode === "PUBLIC" && settings.joinMode === "CODE";
     const { schedule, ...fields } = settings;
 
-    await db.event.update({
+    const updatedEvent = await db.event.updateMany({
       where: {
         id: eventId,
+        state: current.state,
       },
       data: {
         ...fields,
         ...getScheduleColumns(schedule),
         ...(needsNewCode && { joinCode: generateCode(2) }),
       },
-      select: { id: true },
     });
+
+    if (updatedEvent.count !== 1) {
+      return {
+        success: false,
+        message: "This event has changed, refresh and try again",
+      };
+    }
 
     return {
       success: true,
