@@ -1,6 +1,8 @@
 import {
   CalendarDays,
+  FileText,
   Flag,
+  PencilIcon,
   Ticket,
   Users,
   type LucideIcon,
@@ -12,6 +14,7 @@ import { Suspense } from "react";
 import type { EventParams } from "@/app/organise/[eventId]/layout";
 import { CopyButton } from "@/components/copy-button";
 import { LocalTime } from "@/components/local-time";
+import { Markdown } from "@/components/markdown";
 import { NewJoinCodeButton } from "@/components/organise/new-join-code-button";
 import { PageHeader } from "@/components/page-header";
 import { Badge } from "@/components/ui/badge";
@@ -94,6 +97,29 @@ async function EventDetails({ params }: { params: EventParams }) {
           </div>
         </OverviewCard>
       </div>
+      <Card.Card className="mt-4">
+        <Card.CardHeader className="flex items-center justify-between gap-2 text-sm text-muted-foreground">
+          <span className="flex items-center gap-2">
+            <FileText className="size-4" />
+            Description
+          </span>
+          <Link
+            href={`/organise/${eventId}/settings`}
+            aria-label="Edit description"
+            className="flex items-center gap-1 underline underline-offset-4"
+          >
+            <PencilIcon className="size-3" />
+            Edit
+          </Link>
+        </Card.CardHeader>
+        <Card.CardContent>
+          {event.description ? (
+            <Markdown>{event.description}</Markdown>
+          ) : (
+            <p className="text-muted-foreground">No description yet</p>
+          )}
+        </Card.CardContent>
+      </Card.Card>
     </>
   );
 }
