@@ -47,14 +47,14 @@ export function MarkdownEditor({
         <div
           role="group"
           aria-label="Editor view"
-          className="flex shrink-0 rounded-lg bg-muted p-0.5"
+          className="ml-auto flex shrink-0 rounded-lg bg-muted p-0.5"
         >
           <Button
             type="button"
             variant="ghost"
             size="icon"
-            title="Visual"
-            aria-label="Visual"
+            title="Visual editor"
+            aria-label="Visual editor"
             aria-pressed={view === "visual"}
             onClick={() => {
               if (editor && value !== editor.getMarkdown()) {
@@ -77,8 +77,8 @@ export function MarkdownEditor({
             type="button"
             variant="ghost"
             size="icon"
-            title="Code"
-            aria-label="Code"
+            title="Markdown code"
+            aria-label="Markdown code"
             aria-pressed={view === "code"}
             onClick={() => setView("code")}
             className={cn(
