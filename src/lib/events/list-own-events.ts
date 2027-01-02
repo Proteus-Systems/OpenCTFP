@@ -8,6 +8,7 @@ export const eventListSelect = {
   id: true,
   name: true,
   state: true,
+  archivedAt: true,
   organiser: { select: { name: true } },
   _count: {
     select: {
@@ -28,7 +29,6 @@ export async function listOwnEvents() {
 
   return db.event.findMany({
     where: {
-      archivedAt: null,
       organiserId: userId,
     },
     select: eventListSelect,

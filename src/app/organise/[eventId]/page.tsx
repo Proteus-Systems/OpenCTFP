@@ -15,12 +15,17 @@ import type { EventParams } from "@/app/organise/[eventId]/layout";
 import { CopyButton } from "@/components/copy-button";
 import { LocalTime } from "@/components/local-time";
 import { Markdown } from "@/components/markdown";
+import { EventActions } from "@/components/organise/event-actions";
 import { NewJoinCodeButton } from "@/components/organise/new-join-code-button";
+import { PublishCard } from "@/components/organise/publish-card";
 import { PageHeader } from "@/components/page-header";
 import { Badge } from "@/components/ui/badge";
 import * as Card from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { requireEventOrganiser } from "@/lib/authz";
+import { getEventActions } from "@/lib/events/get-event-actions";
 import { getEventOverview } from "@/lib/events/get-event-overview";
+import { getPublishChecks } from "@/lib/events/get-publish-checks";
 
 export const metadata: Metadata = {
   title: "Manage event",
@@ -37,23 +42,63 @@ export default function OrganiseEventPage({ params }: { params: EventParams }) {
 async function EventDetails({ params }: { params: EventParams }) {
   const { eventId } = await params;
 
+  const { session, event: managedEvent } = await requireEventOrganiser(eventId);
   const event = await getEventOverview(eventId);
+  const checks = getPublishChecks({
+    startsAt: event.startsAt,
+    endsAt: event.endsAt,
+    durationMinutes: event.durationMinutes,
+    description: event.description,
+    challengeCount: event._count.challenges,
+    now: new Date(),
+  });
+
+  const isOwn = managedEvent.organiserId === session.user.id;
+  const backHref = isOwn ? "/organise" : "/admin/events";
+  const { canDelete, canArchive, canRestore, canUnpublish } = getEventActions({
+    state: event.state,
+    archivedAt: event.archivedAt,
+    playerCount: event._count.eventMemberships,
+  });
 
   return (
     <>
-      <div className="mb-8 flex flex-wrap items-center gap-5">
-        <PageHeader title={event.name} />
-        <Badge
-          className="font-mono"
-          variant={
-            event.state === "DRAFT" || event.state === "PAUSED"
-              ? "secondary"
-              : "default"
-          }
-        >
-          {event.state}
-        </Badge>
+      <div className="mb-8 flex items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center gap-5">
+          <PageHeader title={event.name} />
+          <Badge
+            className="font-mono"
+            variant={
+              event.state === "DRAFT" || event.state === "PAUSED"
+                ? "secondary"
+                : "default"
+            }
+          >
+            {event.state}
+          </Badge>
+          {event.archivedAt !== null && (
+            <Badge className="font-mono" variant="outline">
+              ARCHIVED
+            </Badge>
+          )}
+        </div>
+        <EventActions
+          backHref={backHref}
+          canArchive={canArchive}
+          canDelete={canDelete}
+          canRestore={canRestore}
+          canUnpublish={canUnpublish}
+          eventId={eventId}
+          name={event.name}
+        />
       </div>
+      {event.state === "DRAFT" && !event.archivedAt && (
+        <PublishCard
+          checks={checks}
+          eventId={eventId}
+          joinMode={event.joinMode}
+        />
+      )}
       <div className="grid gap-4 sm:grid-cols-2">
         <OverviewCard Icon={Ticket} label="Join code">
           <div className="flex items-center justify-between">

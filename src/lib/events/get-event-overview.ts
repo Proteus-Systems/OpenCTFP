@@ -20,6 +20,7 @@ export async function getEventOverview(eventId: string) {
       endsAt: true,
       durationMinutes: true,
       maxPlayers: true,
+      archivedAt: true,
       _count: {
         select: {
           challenges: true,

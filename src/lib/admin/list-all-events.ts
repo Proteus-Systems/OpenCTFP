@@ -11,9 +11,6 @@ export async function listAllEvents() {
   await requireRole("owner");
 
   return db.event.findMany({
-    where: {
-      archivedAt: null,
-    },
     select: eventListSelect,
     orderBy: eventListOrderBy,
   });
