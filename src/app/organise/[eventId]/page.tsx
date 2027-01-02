@@ -22,6 +22,7 @@ import { PageHeader } from "@/components/page-header";
 import { Badge } from "@/components/ui/badge";
 import * as Card from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { listOrganisers } from "@/lib/admin/list-organisers";
 import { requireEventOrganiser } from "@/lib/authz";
 import { getEventActions } from "@/lib/events/get-event-actions";
 import { getEventOverview } from "@/lib/events/get-event-overview";
@@ -52,6 +53,12 @@ async function EventDetails({ params }: { params: EventParams }) {
     challengeCount: event._count.challenges,
     now: new Date(),
   });
+  let organisers;
+  if (session.user.role === "owner") {
+    organisers = (await listOrganisers()).filter(
+      (organiser) => organiser.id !== managedEvent.organiserId,
+    );
+  }
 
   const isOwn = managedEvent.organiserId === session.user.id;
   const backHref = isOwn ? "/organise" : "/admin/events";
@@ -88,8 +95,10 @@ async function EventDetails({ params }: { params: EventParams }) {
           canDelete={canDelete}
           canRestore={canRestore}
           canUnpublish={canUnpublish}
+          currentOrganiser={event.organiser.name}
           eventId={eventId}
           name={event.name}
+          organiserOptions={organisers}
         />
       </div>
       {event.state === "DRAFT" && !event.archivedAt && (

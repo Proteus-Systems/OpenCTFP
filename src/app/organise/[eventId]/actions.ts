@@ -3,6 +3,10 @@
 import z from "zod";
 
 import {
+  reassignEvent,
+  type ReassignEventResult,
+} from "@/lib/admin/reassign-event";
+import {
   archiveEvent,
   type ArchiveEventResult,
 } from "@/lib/events/archive-event";
@@ -30,6 +34,10 @@ import {
 
 const eventIdSchema = z.object({
   eventId: z.string().trim().min(1),
+});
+
+const reassignEventSchema = eventIdSchema.extend({
+  organiserId: z.string().trim().min(1),
 });
 
 export async function regenerateJoinCodeAction(
@@ -135,4 +143,19 @@ export async function unpublishEventAction(
   }
 
   return unpublishEvent(checkResult.data);
+}
+
+export async function reassignEventAction(
+  params: z.infer<typeof reassignEventSchema>,
+): Promise<ReassignEventResult> {
+  const checkResult = reassignEventSchema.safeParse(params);
+
+  if (!checkResult.success) {
+    return {
+      success: false,
+      message: checkResult.error.issues[0]?.message ?? "Invalid input",
+    };
+  }
+
+  return reassignEvent(checkResult.data);
 }

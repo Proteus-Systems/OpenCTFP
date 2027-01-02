@@ -12,6 +12,7 @@ import {
   restoreEventAction,
   unpublishEventAction,
 } from "@/app/organise/[eventId]/actions";
+import { ChangeOrganiserDialog } from "@/components/organise/change-organiser-dialog";
 import { Button } from "@/components/ui/button";
 import * as Dialog from "@/components/ui/dialog";
 import * as Dropdown from "@/components/ui/dropdown-menu";
@@ -24,6 +25,8 @@ export function EventActions({
   canArchive,
   canRestore,
   canUnpublish,
+  organiserOptions = [],
+  currentOrganiser,
 }: {
   eventId: string;
   name: string;
@@ -32,6 +35,13 @@ export function EventActions({
   canArchive: boolean;
   canRestore: boolean;
   canUnpublish: boolean;
+  organiserOptions?: {
+    id: string;
+    name: string;
+    email: string;
+    role: string | null;
+  }[];
+  currentOrganiser?: string;
 }) {
   const router = useRouter();
 
@@ -39,6 +49,8 @@ export function EventActions({
 
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [archiveDialogOpen, setArchiveDialogOpen] = useState(false);
+  const [changeOrganiserDialogOpen, setChangeOrganiserDialogOpen] =
+    useState(false);
 
   async function runAction(
     callAction: ({ eventId }: { eventId: string }) => Promise<{
@@ -87,6 +99,16 @@ export function EventActions({
           >
             Duplicate event
           </Dropdown.DropdownMenuItem>
+          {currentOrganiser && organiserOptions.length > 0 && (
+            <Dropdown.DropdownMenuItem
+              className="cursor-pointer"
+              onSelect={() => {
+                setChangeOrganiserDialogOpen(true);
+              }}
+            >
+              Change organiser
+            </Dropdown.DropdownMenuItem>
+          )}
           {canDelete && (
             <Dropdown.DropdownMenuItem
               className="cursor-pointer"
@@ -211,6 +233,16 @@ export function EventActions({
           </Dialog.DialogFooter>
         </Dialog.DialogContent>
       </Dialog.Dialog>
+      {currentOrganiser && organiserOptions.length > 0 && (
+        <ChangeOrganiserDialog
+          currentOrganiser={currentOrganiser}
+          eventId={eventId}
+          name={name}
+          open={changeOrganiserDialogOpen}
+          options={organiserOptions}
+          onOpenChange={setChangeOrganiserDialogOpen}
+        />
+      )}
     </>
   );
 }

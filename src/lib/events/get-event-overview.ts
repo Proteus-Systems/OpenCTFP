@@ -21,6 +21,7 @@ export async function getEventOverview(eventId: string) {
       durationMinutes: true,
       maxPlayers: true,
       archivedAt: true,
+      organiser: { select: { name: true } },
       _count: {
         select: {
           challenges: true,
