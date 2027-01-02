@@ -90,3 +90,10 @@ function pad(value: number) {
 export function toDateTimeInput(date: Date) {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
+
+export function formatCount(count: number, noun: string) {
+  if (count === 1) {
+    return `${count} ${noun}`;
+  }
+  return `${count} ${noun}s`;
+}

@@ -2,8 +2,10 @@ import "server-only";
 
 import { requireRole } from "@/lib/authz";
 import { db } from "@/lib/db";
+import { handOffEvents } from "@/lib/events/hand-off-events";
 import { OWNER_PROTECTION_LOCK_ID } from "@/lib/locks";
 import { isRole, type Role } from "@/lib/roles";
+import { formatCount } from "@/lib/utils";
 
 export async function changeRole({
   targetId,
@@ -69,6 +71,30 @@ export async function changeRole({
       }
     }
 
+    let eventsReassigned = 0;
+    if (newRole === "player") {
+      if (targetId === actorId) {
+        const events = await tx.event.count({
+          where: {
+            organiserId: targetId,
+          },
+        });
+
+        if (events > 0) {
+          return {
+            success: false,
+            message:
+              "Move your events to someone else before becoming a player",
+          };
+        }
+      }
+      eventsReassigned = await handOffEvents(tx, {
+        fromId: targetId,
+        toId: actorId,
+        reason: "organiser demoted",
+      });
+    }
+
     await tx.user.update({
       where: {
         id: targetId,
@@ -88,7 +114,13 @@ export async function changeRole({
       },
     });
 
-    return { success: true, message: "Role updated successfully" };
+    return {
+      success: true,
+      message:
+        eventsReassigned > 0
+          ? `Role updated. ${formatCount(eventsReassigned, "event")} moved to you`
+          : "Role updated",
+    };
   });
 
   return result;
