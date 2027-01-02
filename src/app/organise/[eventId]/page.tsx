@@ -23,6 +23,7 @@ import { Badge } from "@/components/ui/badge";
 import * as Card from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { requireEventOrganiser } from "@/lib/authz";
+import { getEventActions } from "@/lib/events/get-event-actions";
 import { getEventOverview } from "@/lib/events/get-event-overview";
 import { getPublishChecks } from "@/lib/events/get-publish-checks";
 
@@ -54,11 +55,10 @@ async function EventDetails({ params }: { params: EventParams }) {
 
   const isOwn = managedEvent.organiserId === session.user.id;
   const backHref = isOwn ? "/organise" : "/admin/events";
-  const canDelete = event.state === "DRAFT";
-  const canArchive =
-    event.archivedAt === null &&
-    ["SCHEDULED", "ENDED", "REVEALED"].includes(event.state);
-  const canRestore = event.archivedAt !== null;
+  const { canDelete, canArchive, canRestore } = getEventActions({
+    state: event.state,
+    archivedAt: event.archivedAt,
+  });
   const showMenu = canDelete || canArchive || canRestore;
 
   return (

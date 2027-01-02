@@ -24,7 +24,7 @@ export function EventActions({
 }: {
   eventId: string;
   name: string;
-  backHref: string;
+  backHref?: string;
   canDelete: boolean;
   canArchive: boolean;
   canRestore: boolean;
@@ -65,7 +65,7 @@ export function EventActions({
         <Dropdown.DropdownMenuTrigger asChild>
           <Button className="size-8 cursor-pointer" size="icon" variant="ghost">
             <MoreHorizontalIcon />
-            <span className="sr-only">Open menu</span>
+            <span className="sr-only">Actions for {name}</span>
           </Button>
         </Dropdown.DropdownMenuTrigger>
         <Dropdown.DropdownMenuContent>
@@ -130,7 +130,11 @@ export function EventActions({
               onClick={() =>
                 runAction(deleteEventAction, () => {
                   setDeleteDialogOpen(false);
-                  router.push(backHref);
+                  if (backHref) {
+                    router.push(backHref);
+                  } else {
+                    router.refresh();
+                  }
                 })
               }
             >
@@ -147,7 +151,7 @@ export function EventActions({
           <Dialog.DialogHeader>
             <Dialog.DialogTitle>Archive {name}?</Dialog.DialogTitle>
             <Dialog.DialogDescription>
-              It will be hidden from your events. Nothing is deleted, and you
+              It will move to your archived events. Nothing is deleted, and you
               can restore it later.
             </Dialog.DialogDescription>
           </Dialog.DialogHeader>
