@@ -42,6 +42,11 @@ export async function listUsers({ q, page }: { q: string; page: number }) {
             id: true,
           },
         },
+        _count: {
+          select: {
+            events: true,
+          },
+        },
       },
     }),
     db.user.count({

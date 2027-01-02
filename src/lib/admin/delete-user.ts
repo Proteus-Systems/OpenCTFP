@@ -2,7 +2,9 @@ import "server-only";
 
 import { requireRole } from "@/lib/authz";
 import { db } from "@/lib/db";
+import { handOffEvents } from "@/lib/events/hand-off-events";
 import { OWNER_PROTECTION_LOCK_ID } from "@/lib/locks";
+import { formatCount } from "@/lib/utils";
 
 export async function deleteUser({
   targetId,
@@ -57,6 +59,12 @@ export async function deleteUser({
       }
     }
 
+    const eventsReassigned = await handOffEvents(tx, {
+      fromId: targetId,
+      toId: actorId,
+      reason: "organiser deleted",
+    });
+
     await tx.user.delete({
       where: {
         id: targetId,
@@ -76,7 +84,13 @@ export async function deleteUser({
       },
     });
 
-    return { success: true, message: "User deleted successfully" };
+    return {
+      success: true,
+      message:
+        eventsReassigned > 0
+          ? `User deleted. ${formatCount(eventsReassigned, "event")} moved to you`
+          : "User deleted",
+    };
   });
 
   return result;

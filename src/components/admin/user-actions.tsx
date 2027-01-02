@@ -1,6 +1,7 @@
 "use client";
 
 import { MoreHorizontalIcon } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -27,6 +28,7 @@ import { Label } from "@/components/ui/label";
 import * as RadioGroup from "@/components/ui/radio-group";
 import { Spinner } from "@/components/ui/spinner";
 import { ROLES, type Role } from "@/lib/roles";
+import { formatCount } from "@/lib/utils";
 
 export function UserActions({
   name,
@@ -38,6 +40,8 @@ export function UserActions({
   canResetRecoveryCode,
   canBan,
   canDelete,
+  eventCount,
+  isSelf,
 }: {
   name: string;
   userId: string;
@@ -48,6 +52,8 @@ export function UserActions({
   canResetRecoveryCode: boolean;
   canBan: boolean;
   canDelete: boolean;
+  eventCount: number;
+  isSelf: boolean;
 }) {
   const router = useRouter();
 
@@ -167,6 +173,14 @@ export function UserActions({
               </div>
             ))}
           </RadioGroup.RadioGroup>
+          {selectedRole === "player" && role !== "player" && eventCount > 0 && (
+            <p className="text-sm text-muted-foreground">
+              {isSelf
+                ? `Transfer your ${formatCount(eventCount, "event")} to
+              someone else before demoting yourself to player.`
+                : `Their ${formatCount(eventCount, "event")} will be transferred to you.`}
+            </p>
+          )}
           <Dialog.DialogFooter>
             <Dialog.DialogClose asChild>
               <Button
@@ -179,7 +193,10 @@ export function UserActions({
             </Dialog.DialogClose>
             <Button
               className="cursor-pointer"
-              disabled={isSaving}
+              disabled={
+                isSaving ||
+                (isSelf && eventCount > 0 && selectedRole === "player")
+              }
               type="submit"
               onClick={async () => {
                 setIsSaving(true);
@@ -426,6 +443,19 @@ export function UserActions({
               />
             </>
           )}
+          {!banned && eventCount > 0 && (
+            <p className="text-sm text-muted-foreground">
+              Their {formatCount(eventCount, "event")} will stay with them. You
+              can still manage them from{" "}
+              <Link
+                className="underline underline-offset-4"
+                href="/admin/events"
+              >
+                All events
+              </Link>
+              .
+            </p>
+          )}
           <Dialog.DialogFooter>
             <Dialog.DialogClose asChild>
               <Button
@@ -486,7 +516,9 @@ export function UserActions({
             <Dialog.DialogTitle>Delete {name}</Dialog.DialogTitle>
           </Dialog.DialogHeader>
           <Dialog.DialogDescription>
-            Are you sure you want to delete {name}? This cannot be undone.
+            Are you sure you want to delete {name}? This cannot be undone.{" "}
+            {eventCount > 0 &&
+              `Their ${formatCount(eventCount, "event")} will be transferred to you.`}
           </Dialog.DialogDescription>
           <Dialog.DialogFooter>
             <Dialog.DialogClose asChild>

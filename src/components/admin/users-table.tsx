@@ -128,6 +128,8 @@ export async function UsersTable({
                         !isSelf
                       }
                       canResetRecoveryCode={isAnonymous && !user.banned}
+                      eventCount={user._count.events}
+                      isSelf={isSelf}
                       name={user.name}
                       role={isRole(user.role) ? user.role : "player"}
                       userId={user.id}
