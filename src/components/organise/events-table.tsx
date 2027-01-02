@@ -5,7 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import * as Table from "@/components/ui/table";
 import type { listOwnEvents } from "@/lib/events/list-own-events";
 
-type EventListItem = Awaited<ReturnType<typeof listOwnEvents>>[number];
+export type EventListItem = Awaited<ReturnType<typeof listOwnEvents>>[number];
 
 export function EventsTable({
   events,

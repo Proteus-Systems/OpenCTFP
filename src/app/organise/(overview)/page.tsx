@@ -1,13 +1,9 @@
-import { Flag } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
-import { EmptyState } from "@/components/empty-state";
-import {
-  EventsTable,
-  EventsTableSkeleton,
-} from "@/components/organise/events-table";
+import { EventsSections } from "@/components/organise/events-sections";
+import { EventsTableSkeleton } from "@/components/organise/events-table";
 import { PageHeader } from "@/components/page-header";
 import { RefreshButton } from "@/components/refresh-button";
 import { Button } from "@/components/ui/button";
@@ -39,15 +35,10 @@ export default function OrganisePage() {
 async function EventsList() {
   const events = await listOwnEvents();
 
-  if (events.length < 1) {
-    return (
-      <EmptyState
-        description="Events you create will show up here"
-        icon={Flag}
-        title="No events yet"
-      />
-    );
-  }
-
-  return <EventsTable events={events} />;
+  return (
+    <EventsSections
+      emptyDescription="Events you create will show up here"
+      events={events}
+    />
+  );
 }

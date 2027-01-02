@@ -1,12 +1,8 @@
-import { Flag } from "lucide-react";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
-import { EmptyState } from "@/components/empty-state";
-import {
-  EventsTable,
-  EventsTableSkeleton,
-} from "@/components/organise/events-table";
+import { EventsSections } from "@/components/organise/events-sections";
+import { EventsTableSkeleton } from "@/components/organise/events-table";
 import { PageHeader } from "@/components/page-header";
 import { RefreshButton } from "@/components/refresh-button";
 import { listAllEvents } from "@/lib/admin/list-all-events";
@@ -32,15 +28,11 @@ export default function AdminEventsPage() {
 async function EventsList() {
   const events = await listAllEvents();
 
-  if (events.length < 1) {
-    return (
-      <EmptyState
-        description="Events people create will show up here"
-        icon={Flag}
-        title="No events yet"
-      />
-    );
-  }
-
-  return <EventsTable events={events} showOrganiser={true} />;
+  return (
+    <EventsSections
+      emptyDescription="Events people create will show up here"
+      events={events}
+      showOrganiser={true}
+    />
+  );
 }
