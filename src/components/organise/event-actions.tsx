@@ -10,6 +10,7 @@ import {
   deleteEventAction,
   duplicateEventAction,
   restoreEventAction,
+  unpublishEventAction,
 } from "@/app/organise/[eventId]/actions";
 import { Button } from "@/components/ui/button";
 import * as Dialog from "@/components/ui/dialog";
@@ -22,6 +23,7 @@ export function EventActions({
   canDelete,
   canArchive,
   canRestore,
+  canUnpublish,
 }: {
   eventId: string;
   name: string;
@@ -29,6 +31,7 @@ export function EventActions({
   canDelete: boolean;
   canArchive: boolean;
   canRestore: boolean;
+  canUnpublish: boolean;
 }) {
   const router = useRouter();
 
@@ -70,7 +73,7 @@ export function EventActions({
             <span className="sr-only">Actions for {name}</span>
           </Button>
         </Dropdown.DropdownMenuTrigger>
-        <Dropdown.DropdownMenuContent>
+        <Dropdown.DropdownMenuContent align="end" className="min-w-48">
           <Dropdown.DropdownMenuItem
             className="cursor-pointer"
             disabled={pending}
@@ -93,6 +96,19 @@ export function EventActions({
               }}
             >
               Delete event
+            </Dropdown.DropdownMenuItem>
+          )}
+          {canUnpublish && (
+            <Dropdown.DropdownMenuItem
+              className="cursor-pointer"
+              disabled={pending}
+              onSelect={() => {
+                runAction(unpublishEventAction, () => {
+                  router.refresh();
+                });
+              }}
+            >
+              Move back to draft
             </Dropdown.DropdownMenuItem>
           )}
           {canArchive && (

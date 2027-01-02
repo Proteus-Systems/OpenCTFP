@@ -55,11 +55,12 @@ async function EventDetails({ params }: { params: EventParams }) {
 
   const isOwn = managedEvent.organiserId === session.user.id;
   const backHref = isOwn ? "/organise" : "/admin/events";
-  const { canDelete, canArchive, canRestore } = getEventActions({
+  const { canDelete, canArchive, canRestore, canUnpublish } = getEventActions({
     state: event.state,
     archivedAt: event.archivedAt,
+    playerCount: event._count.eventMemberships,
   });
-  const showMenu = canDelete || canArchive || canRestore;
+  const showMenu = canDelete || canArchive || canRestore || canUnpublish;
 
   return (
     <>
@@ -88,6 +89,7 @@ async function EventDetails({ params }: { params: EventParams }) {
             canArchive={canArchive}
             canDelete={canDelete}
             canRestore={canRestore}
+            canUnpublish={canUnpublish}
             eventId={eventId}
             name={event.name}
           />

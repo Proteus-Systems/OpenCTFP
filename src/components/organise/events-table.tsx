@@ -31,11 +31,14 @@ export function EventsTable({
 
       <Table.TableBody>
         {events.map((event) => {
-          const { canDelete, canArchive, canRestore } = getEventActions({
-            state: event.state,
-            archivedAt: event.archivedAt,
-          });
-          const showActions = canDelete || canArchive || canRestore;
+          const { canDelete, canArchive, canRestore, canUnpublish } =
+            getEventActions({
+              state: event.state,
+              archivedAt: event.archivedAt,
+              playerCount: event._count.eventMemberships,
+            });
+          const showActions =
+            canDelete || canArchive || canRestore || canUnpublish;
           return (
             <Table.TableRow key={event.id}>
               <Table.TableCell className="max-w-80 truncate">
@@ -69,6 +72,7 @@ export function EventsTable({
                     canArchive={canArchive}
                     canDelete={canDelete}
                     canRestore={canRestore}
+                    canUnpublish={canUnpublish}
                     eventId={event.id}
                     name={event.name}
                   />
