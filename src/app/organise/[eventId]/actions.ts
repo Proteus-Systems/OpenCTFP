@@ -7,6 +7,7 @@ import {
   type ArchiveEventResult,
 } from "@/lib/events/archive-event";
 import { deleteEvent, type DeleteEventResult } from "@/lib/events/delete-event";
+import { duplicateEvent } from "@/lib/events/duplicate-event";
 import {
   publishEvent,
   type PublishEventResult,
@@ -68,6 +69,7 @@ export async function deleteEventAction(
 
   return deleteEvent(checkResult.data);
 }
+
 export async function archiveEventAction(
   params: z.infer<typeof eventIdSchema>,
 ): Promise<ArchiveEventResult> {
@@ -82,6 +84,7 @@ export async function archiveEventAction(
 
   return archiveEvent(checkResult.data);
 }
+
 export async function restoreEventAction(
   params: z.infer<typeof eventIdSchema>,
 ): Promise<RestoreEventResult> {
@@ -95,4 +98,19 @@ export async function restoreEventAction(
   }
 
   return restoreEvent(checkResult.data);
+}
+
+export async function duplicateEventAction(
+  params: z.infer<typeof eventIdSchema>,
+): Promise<RestoreEventResult> {
+  const checkResult = eventIdSchema.safeParse(params);
+
+  if (!checkResult.success) {
+    return {
+      success: false,
+      message: checkResult.error.issues[0]?.message ?? "Invalid input",
+    };
+  }
+
+  return duplicateEvent(checkResult.data);
 }

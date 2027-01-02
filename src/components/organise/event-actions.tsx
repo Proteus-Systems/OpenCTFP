@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import {
   archiveEventAction,
   deleteEventAction,
+  duplicateEventAction,
   restoreEventAction,
 } from "@/app/organise/[eventId]/actions";
 import { Button } from "@/components/ui/button";
@@ -40,15 +41,16 @@ export function EventActions({
     callAction: ({ eventId }: { eventId: string }) => Promise<{
       success: boolean;
       message: string;
+      eventId?: string;
     }>,
-    callback: () => void,
+    callback: (newEventId?: string) => void,
   ) {
     setPending(true);
     try {
       const result = await callAction({ eventId });
       if (result.success) {
         toast.success(result.message);
-        callback();
+        callback(result.eventId);
       } else {
         toast.error(result.message);
       }
@@ -69,6 +71,19 @@ export function EventActions({
           </Button>
         </Dropdown.DropdownMenuTrigger>
         <Dropdown.DropdownMenuContent>
+          <Dropdown.DropdownMenuItem
+            className="cursor-pointer"
+            disabled={pending}
+            onSelect={() => {
+              runAction(duplicateEventAction, (newEventId?: string) => {
+                if (newEventId) {
+                  router.push(`/organise/${newEventId}`);
+                }
+              });
+            }}
+          >
+            Duplicate event
+          </Dropdown.DropdownMenuItem>
           {canDelete && (
             <Dropdown.DropdownMenuItem
               className="cursor-pointer"
