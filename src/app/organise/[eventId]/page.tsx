@@ -60,7 +60,6 @@ async function EventDetails({ params }: { params: EventParams }) {
     archivedAt: event.archivedAt,
     playerCount: event._count.eventMemberships,
   });
-  const showMenu = canDelete || canArchive || canRestore || canUnpublish;
 
   return (
     <>
@@ -83,17 +82,15 @@ async function EventDetails({ params }: { params: EventParams }) {
             </Badge>
           )}
         </div>
-        {showMenu && (
-          <EventActions
-            backHref={backHref}
-            canArchive={canArchive}
-            canDelete={canDelete}
-            canRestore={canRestore}
-            canUnpublish={canUnpublish}
-            eventId={eventId}
-            name={event.name}
-          />
-        )}
+        <EventActions
+          backHref={backHref}
+          canArchive={canArchive}
+          canDelete={canDelete}
+          canRestore={canRestore}
+          canUnpublish={canUnpublish}
+          eventId={eventId}
+          name={event.name}
+        />
       </div>
       {event.state === "DRAFT" && !event.archivedAt && (
         <PublishCard

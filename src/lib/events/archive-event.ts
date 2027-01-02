@@ -36,7 +36,7 @@ export async function archiveEvent({
       message: "Event archived",
     };
   } catch (err) {
-    console.error("Failed to delete event", { eventId, err });
+    console.error("Failed to archive event", { eventId, err });
 
     return {
       success: false,

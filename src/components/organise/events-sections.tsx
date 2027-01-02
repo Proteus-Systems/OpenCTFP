@@ -1,7 +1,10 @@
 import { Flag } from "lucide-react";
 
 import { EmptyState } from "@/components/empty-state";
-import { EventListItem, EventsTable } from "@/components/organise/events-table";
+import {
+  EventsTable,
+  type EventListItem,
+} from "@/components/organise/events-table";
 
 export function EventsSections({
   events,
@@ -29,17 +32,17 @@ export function EventsSections({
         <EventsTable events={activeEvents} showOrganiser={showOrganiser} />
       )}
       {archivedEvents.length > 0 && (
-        <div className="mt-4">
-          <details className="mt-8">
-            <summary className="cursor-pointer text-sm text-muted-foreground">
-              Archived ({archivedEvents.length})
-            </summary>
+        <details className="mt-8">
+          <summary className="cursor-pointer text-sm text-muted-foreground">
+            Archived ({archivedEvents.length})
+          </summary>
+          <div className="mt-4">
             <EventsTable
               events={archivedEvents}
               showOrganiser={showOrganiser}
             />
-          </details>
-        </div>
+          </div>
+        </details>
       )}
     </>
   );

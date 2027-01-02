@@ -7,7 +7,10 @@ import {
   type ArchiveEventResult,
 } from "@/lib/events/archive-event";
 import { deleteEvent, type DeleteEventResult } from "@/lib/events/delete-event";
-import { duplicateEvent } from "@/lib/events/duplicate-event";
+import {
+  duplicateEvent,
+  type DuplicateEventResult,
+} from "@/lib/events/duplicate-event";
 import {
   publishEvent,
   type PublishEventResult,
@@ -106,7 +109,7 @@ export async function restoreEventAction(
 
 export async function duplicateEventAction(
   params: z.infer<typeof eventIdSchema>,
-): Promise<RestoreEventResult> {
+): Promise<DuplicateEventResult> {
   const checkResult = eventIdSchema.safeParse(params);
 
   if (!checkResult.success) {

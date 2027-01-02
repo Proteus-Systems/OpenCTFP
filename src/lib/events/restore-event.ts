@@ -38,7 +38,7 @@ export async function restoreEvent({
       message: "Event restored",
     };
   } catch (err) {
-    console.error("Failed to delete event", { eventId, err });
+    console.error("Failed to restore event", { eventId, err });
 
     return {
       success: false,

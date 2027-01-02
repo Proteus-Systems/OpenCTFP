@@ -37,8 +37,6 @@ export function EventsTable({
               archivedAt: event.archivedAt,
               playerCount: event._count.eventMemberships,
             });
-          const showActions =
-            canDelete || canArchive || canRestore || canUnpublish;
           return (
             <Table.TableRow key={event.id}>
               <Table.TableCell className="max-w-80 truncate">
@@ -67,16 +65,14 @@ export function EventsTable({
               <Table.TableCell>{event._count.challenges}</Table.TableCell>
               <Table.TableCell>{event._count.eventMemberships}</Table.TableCell>
               <Table.TableCell>
-                {showActions && (
-                  <EventActions
-                    canArchive={canArchive}
-                    canDelete={canDelete}
-                    canRestore={canRestore}
-                    canUnpublish={canUnpublish}
-                    eventId={event.id}
-                    name={event.name}
-                  />
-                )}
+                <EventActions
+                  canArchive={canArchive}
+                  canDelete={canDelete}
+                  canRestore={canRestore}
+                  canUnpublish={canUnpublish}
+                  eventId={event.id}
+                  name={event.name}
+                />
               </Table.TableCell>
             </Table.TableRow>
           );
@@ -125,7 +121,7 @@ export function EventsTableSkeleton({
               <Skeleton className="h-5 w-6" />
             </Table.TableCell>
             <Table.TableCell>
-              <Skeleton className="ml-auto size-8" />
+              <Skeleton className="size-8" />
             </Table.TableCell>
           </Table.TableRow>
         ))}
